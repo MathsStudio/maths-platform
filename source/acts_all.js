@@ -8,7 +8,7 @@
   var fr = function (n, d) { return n + '/' + d; };
   var simp = function (n, d) { var g = gcd(n, d); return fr(n / g, d / g); };
   var mixed = function (n, d) { var w = Math.floor(n / d), r = n % d; return r ? (w ? w + ' ' : '') + simp(r, d) : String(w); };
-  var big = function (t) { return '<div style="font-size:clamp(26px,7vw,40px);font-weight:900">' + t + '</div>'; };
+  var big = function (t) { return '<div style="font-size:clamp(20px,5.5vw,26px);font-weight:800">' + t + '</div>'; };
   function R(make, rounds) { return BT.rounds({ make: make, rounds: rounds || 6 }); }
   var REG = {};
   function lab(ns, id, label, lead, makeFor) { REG[id] = { label: label, lead: lead, mk: makeFor }; ns.forEach(function (n, v) { if (n !== null) BT.addLab(n, id, label, lead[v] || lead[0], R(makeFor(v))); }); }
