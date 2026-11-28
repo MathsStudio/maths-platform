@@ -1127,7 +1127,7 @@ var SLIDE_MORE = {"1.learn1": [{"more": ["Our number system uses only ten digits
       for (i = c.length - 1; i > 0; i--) { t = Math.floor(Math.random() * (i + 1)); var x = c[i]; c[i] = c[t]; c[t] = x; }
       return c;
     };
-    var seen = store.warmHistory[key] || {}, usedHere = Object.create(null), out = [], target = 4;
+    var seen = store.warmHistory[key] || {}, usedHere = Object.create(null), out = [], target = (wb && wb.length) ? wb.length : 4;
     function gather(allowPrevious, batches) {
       for (var b = 0; b < batches && out.length < target; b++) {
         var batch = make() || [];
@@ -1692,7 +1692,9 @@ var SLIDE_MORE = {"1.learn1": [{"more": ["Our number system uses only ten digits
 
   function mountStepQuiz(pane, t, step) {
     var lv = store.settings.difficulty || 'medium';
-    pane.innerHTML = head(step.tag, step.title, step.lead) +
+    var wbk = step.id === 'warm' && window.WARM_BANK && window.WARM_BANK[t.n] && window.WARM_BANK[t.n][lv];
+    var leadTxt = wbk && wbk.length ? String(step.lead || '').replace(/\bfour\b/i, function (m) { return m.charAt(0) === 'F' ? 'Ten' : 'ten'; }) : step.lead;
+    pane.innerHTML = head(step.tag, step.title, leadTxt) +
       '<div class="level-switch in-quiz" role="group" aria-label="Choose your level"><span class="level-switch-label">Choose your level</span>' +
       ['low', 'medium', 'high'].map(function (l) { return '<button class="level-pill" type="button" data-qlevel="' + l + '" aria-pressed="' + (l === lv) + '">' + l.charAt(0).toUpperCase() + l.slice(1) + '</button>'; }).join('') +
       '</div><p class="note" style="min-height:0;margin:6px 0 10px">The level changes the questions, not the explanations.</p><div id="quizHost"></div>';
