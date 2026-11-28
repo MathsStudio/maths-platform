@@ -48415,11 +48415,11 @@ S.extraMakers = function (n, level) {
   function css() {
     if (document.getElementById('msKpCss')) return;
     var s = document.createElement('style'); s.id = 'msKpCss';
-    s.textContent = '#msKp{position:fixed;left:0;right:0;bottom:0;z-index:99999;padding:10px max(10px,env(safe-area-inset-right)) calc(10px + env(safe-area-inset-bottom,0px)) max(10px,env(safe-area-inset-left));background:var(--card,#16224a);border-top:2px solid var(--line,#2c3d7a);box-shadow:0 -6px 20px rgba(0,0,0,.25);touch-action:manipulation;user-select:none;-webkit-user-select:none}' +
+    s.textContent = '#msKp{position:fixed;left:0;right:0;bottom:0;z-index:99999;padding:10px max(10px,env(safe-area-inset-right)) calc(10px + env(safe-area-inset-bottom,0px)) max(10px,env(safe-area-inset-left));background:#0a1c54;border-top:2px solid #2c4a9a;box-shadow:0 -6px 20px rgba(5,15,50,.45);touch-action:manipulation;user-select:none;-webkit-user-select:none}' +
       '#msKp .g{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;max-width:520px;margin:0 auto}' +
-      '#msKp button{font:800 1.5rem system-ui,sans-serif;min-height:54px;border-radius:14px;border:0;background:var(--surface,#2a4080);color:var(--fg,#fff);cursor:pointer}' +
-      '#msKp button.f{background:var(--line,#1c3068)}#msKp button:active{filter:brightness(1.25)}' +
-      '#msKp button.go{background:var(--accent,#6eebe4);color:#0a1c54;font-size:1.15rem}#msKp .w2{grid-column:span 2}';
+      '#msKp button{font:800 1.5rem system-ui,sans-serif;min-height:54px;border-radius:14px;border:0;background:#28407f;color:#fff;cursor:pointer}' +
+      '#msKp button.f{background:#1c3270}#msKp button:active{filter:brightness(1.3)}' +
+      '#msKp button.go{background:#6eebe4;color:#0a1c54;font-size:1.15rem}#msKp .w2{grid-column:span 2}';
     document.head.appendChild(s);
   }
   function K(l, c, act, v) { return '<button type="button" class="' + (c || '') + '" data-a="' + act + '" data-v="' + (v || l) + '" aria-label="' + (l === '-' ? 'minus' : l) + '">' + (l === '-' ? '−' : l) + '</button>'; }
@@ -48450,7 +48450,14 @@ S.extraMakers = function (n, level) {
     }
     pad.innerHTML = build(m); pad.hidden = false;
     document.body.style.paddingBottom = (pad.offsetHeight + 12) + 'px';
-    setTimeout(function () { try { el.scrollIntoView({ block: 'center', behavior: 'smooth' }); } catch (e) {} }, 50);
+    setTimeout(function () {
+      try {
+        var r = el.getBoundingClientRect(), f = (el.form || el.parentElement || el).getBoundingClientRect(), top = pad.getBoundingClientRect().top;
+        var bottom = Math.max(r.bottom, f.bottom) + 16;
+        if (bottom > top) window.scrollBy({ top: bottom - top, behavior: 'smooth' });
+        else if (r.top < 8) window.scrollBy({ top: r.top - 80, behavior: 'smooth' });
+      } catch (e) {}
+    }, 60);
   }
   function hide() {
     cur = null; if (pad) pad.hidden = true; document.body.style.paddingBottom = '';
