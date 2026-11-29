@@ -61,7 +61,7 @@
           ['Counting back', 'Down by 100', [["Nine hundred, eight hundred, seven hundred. The rule is take away one hundred.", E('900, 800, 700, 600', 'g')]]]],
         real: ['Seats', "In the lab theatre, each row has four more seats than the row in front: twelve, sixteen, twenty, twenty-four.", V.rule("Each row has 4 more seats than the row in front. The first row has 12. What are the next rows?") + E('12, 16, 20, 24', 'b')],
         turn: ["Your turn! What comes next: forty, eighty, one hundred and twenty? Pause and try it.", E('40, 80, 120, ?'), "The rule is add forty. One hundred and sixty.", E('160', 'g')],
-        rec: ["Find the rule between each pair, check it every time, then continue or fill gaps.", ['Find the rule', 'Check every pair', 'Up or down?', 'Continue or fill gaps']],
+        rec: ["Find the rule between each pair, check it every time, then continue or fill gaps.", ['Find the rule', 'Check every pair']],
         deep: ['Patterns in 3s and 4s are the 3 and 4 times tables.', 'Some patterns go down, past zero, into negative numbers.']
       }),
       LS('What is the value of each digit in a 3-digit number?', 'how hundreds, tens and ones make up numbers to 1000.', {
@@ -71,7 +71,7 @@
           ['Digit value', 'Where is the 7?', [["In seven hundred and sixteen, the seven is in the hundreds. It is worth seven hundred.", E('716: the 7 is worth 700', 'g')]]]],
         real: ['Steps', "Professor Owl climbed nine hundred and twenty-five steps up the lighthouse.", V.rule("Professor Owl climbed 925 steps. Show the number.") + E('925 steps', 'b')],
         turn: ["Your turn! What is the value of the three in five hundred and thirty-one? Pause and try it.", E('531'), "It is in the tens column: thirty.", E('30', 'g')],
-        rec: ["Each column is worth ten times the column to its right.", ['H, T, O', '10 tens = 1 hundred', 'Zero holds a place', 'Value depends on the column']],
+        rec: ["Each column is worth ten times the column to its right.", ['H, T, O', '10 tens = 1 hundred']],
         deep: ['1000 is ten hundreds, or a hundred tens.', 'Read numbers from the biggest column.']
       }),
       LS('How do I round to the nearest 10 and 100?', 'how to round numbers to the nearest 10 or 100.', {
@@ -81,7 +81,7 @@
           ['Round down', '630', [["To the nearest hundred, six hundred and thirty: look at the tens, three, so round down. Six hundred.", E('630 → 600', 'g')]]]],
         real: ['Crowd', "Four hundred and eighty people came to the show. That is about five hundred.", V.rule("480 people came to the show. About how many?") + E('480 → 500', 'b')],
         turn: ["Your turn! Round seven hundred and forty-nine to the nearest hundred. Pause and try it.", E('749 → ?'), "Look at the tens: four. Round down to seven hundred.", E('700', 'g')],
-        rec: ["To round to 100, look at the tens digit. 5 or more rounds up.", ['Find the two 10s or 100s', 'Look at the next digit', '5 or more: up', '4 or less: down']],
+        rec: ["To round to 100, look at the tens digit. 5 or more rounds up.", ['Find the two 10s or 100s', 'Look at the next digit']],
         deep: ['Rounding helps to estimate and check answers.', 'For the nearest 100, only the tens digit decides.']
       }),
       LS('How can a thermometer help me understand negative numbers?', 'how numbers continue below zero.', {
@@ -91,7 +91,7 @@
           ['Colder', 'From 3 down 6', [["From three, count down six: two, one, zero, minus one, minus two, minus three.", E('3 − 6 = −3', 'g')]]]],
         real: ['Freezer', "Professor Owl's freezer is minus eighteen degrees. Much colder than the kitchen!", V.rule("The freezer is −18 °C. Is it warmer or colder than 0 °C?") + E('−18°C', 'b')],
         turn: ["Your turn! It is two degrees. It falls by five degrees. What is it now? Pause and try it.", thermo(2), "Two, one, zero, minus one, minus two, minus three.", E('−3°C', 'g')],
-        rec: ["Numbers below zero are negative. Count through zero carefully.", ['Zero is the middle', 'Below zero: negative', 'Up is warmer', 'Count through zero']],
+        rec: ["Numbers below zero are negative. Count through zero carefully.", ['Zero is the middle', 'Below zero: negative']],
         deep: ['−5 is colder than −2.', 'Negative numbers are used for temperatures, lifts and sea levels.']
       })
     ],
@@ -136,7 +136,7 @@
           ['Subtract 29', '85 − 29', [["Eighty-five take away thirty is fifty-five. We took one too many, so add one back: fifty-six.", E('85 − 30 + 1 = 56', 'g')]]]],
         real: ['Fuel', "Ruby has one hundred and twenty-three litres of fuel and adds ninety-nine more. One hundred and twenty-three plus one hundred, take away one: two hundred and twenty-two.", V.rule("Ruby has 123 litres and adds 99 more. How many now?") + E('123 + 99 = 222', 'b')],
         turn: ["Your turn! What is fifty-seven plus nineteen? Pause and try it.", E('57 + 19'), "Fifty-seven plus twenty is seventy-seven. Take away one: seventy-six.", E('76', 'g')],
-        rec: ["Round to a friendly number, work it out, then adjust.", ['Spot a number near a ten', 'Round it', 'Add or subtract', 'Adjust back']],
+        rec: ["Round to a friendly number, work it out, then adjust.", ['Spot a number near a ten', 'Round it']],
         deep: ['When adding, you added too much, so take away the extra.', 'When subtracting, you took too much, so add the extra back.']
       }),
       LS('How do I add using columns?', 'how to add 2-digit numbers in columns, ones first and then tens.', {
@@ -147,7 +147,7 @@
           ['A 2-digit and a 1-digit number', '61 + 7', [["Ones: 1 + 7 = 8. Tens: just 6. The answer is 68.", E('61 + 7 = 68', 'g')]]]],
         real: ['Space miles', "On Monday Ruby flies 34 kilometres, on Tuesday 25. Ones: 4 + 5 = 9. Tens: 3 + 2 = 5. Altogether: 59 kilometres.", V.rule("Ruby flies 34 km on Monday and 25 km on Tuesday. How far altogether?") + E('34 + 25 = 59', 'b')],
         turn: ["Your turn! What is 26 + 53? Pause and try it.", E('26 + 53'), "Ones: 6 + 3 = 9. Tens: 2 + 5 = 7. The answer is 79.", E('79', 'g')],
-        rec: ["Line up the tens and the ones. Add the ones first, then the tens.", ['Line up T and O', 'Start with the ones', 'Then add the tens', 'Check with an estimate']],
+        rec: ["Line up the tens and the ones. Add the ones first, then the tens.", ['Line up T and O', 'Start with the ones']],
         deep: ['Always line up the ones, not the first digits.', 'Adding the ones first is the same order we always use.']
       }),
       LS('How do I subtract using columns?', 'how to subtract 2-digit numbers in columns, ones first and then tens.', {
@@ -157,7 +157,7 @@
           ['Check it', 'Add back', [["Check: 44 + 43 = 87. Correct!", E('44 + 43 = 87', 'g')]]]],
         real: ['Oxygen', "The station had 65 oxygen tanks. 24 were used. Ones: 5 − 4 = 1. Tens: 6 − 2 = 4. 41 are left.", V.rule("65 tanks, 24 used. How many are left?") + E('65 − 24 = 41', 'b')],
         turn: ["Your turn! What is 79 − 36? Pause and try it.", E('79 − 36'), "Ones: 9 − 6 = 3. Tens: 7 − 3 = 4. The answer is 43.", E('43', 'g')],
-        rec: ["Line up the tens and the ones. Take away the ones first, then the tens.", ['Line up T and O', 'Start with the ones', 'Then the tens', 'Check by adding']],
+        rec: ["Line up the tens and the ones. Take away the ones first, then the tens.", ['Line up T and O', 'Start with the ones']],
         deep: ['The bigger number always goes on top.', 'Adding back checks a subtraction.']
       }),
       LS('How can estimating help me check my answer?', 'how to round numbers to the nearest 10 to get a quick estimate.', {
@@ -167,7 +167,7 @@
           ['Spot a mistake', '82 − 39', [["About 80 take away 40: 40. If you got 53, something went wrong!", E('≈ 40, not 53', 'g')]]]],
         real: ['Shopping list', "Ruby buys things costing £2.98 and £4.10. That is about £3 + £4 = £7.", V.rule("Ruby buys items costing £2.98 and £4.10. About how much is that?") + E('≈ £3 + £4 = £7', 'b')],
         turn: ["Your turn! Estimate 62 + 29. Pause and try it.", E('62 + 29 ≈ ?'), "62 is about 60. 29 is about 30. 60 + 30 = 90.", E('≈ 90', 'g')],
-        rec: ["Round each number to the nearest 10, work out a quick answer, then compare.", ['Round each number', 'Quick answer', 'Compare to the real answer', 'Too far off? Check again']],
+        rec: ["Round each number to the nearest 10, work out a quick answer, then compare.", ['Round each number', 'Quick answer']],
         deep: ['≈ means approximately equal.', 'An estimate is a check, not the final answer.']
       })
     ],
@@ -208,7 +208,7 @@
           ['÷ 4', 'Halve, halve', [["Thirty-six divided by four: half is eighteen, half again is nine.", E('36 ÷ 4 = 9', 'g')]]]],
         real: ['Eggs', "Each hen lays four eggs a week. Nine hens: double nine is eighteen, double eighteen is thirty-six eggs.", V.rule("9 hens each lay 4 eggs a week. How many eggs?") + E('9 × 4 = 36', 'b')],
         turn: ["Your turn! What is eight times four? Pause and try it.", E('8 × 4'), "Double eight is sixteen. Double sixteen is thirty-two.", E('32', 'g')],
-        rec: ["× 2: double. × 4: double twice. ÷ 4: halve twice.", ['Double for × 2', 'Double twice for × 4', 'Halve for ÷ 2', 'Halve twice for ÷ 4']],
+        rec: ["× 2: double. × 4: double twice. ÷ 4: halve twice.", ['Double for × 2', 'Double twice for × 4']],
         deep: ['Doubling and halving undo each other.', 'Halve the tens and ones separately for big numbers.']
       }),
       LS('How do I multiply by multiples of ten?', 'how to multiply by 10, 20, 30 and so on.', {
@@ -218,7 +218,7 @@
           ['× 50', '6 × 50', [["Six times five is thirty. Ten times bigger: three hundred.", E('6 × 50 = 300', 'g')]]]],
         real: ['Carrots', "Finn plants six rows of forty carrots. Six times four is twenty-four, ten times bigger: two hundred and forty.", V.rule("6 rows of 40 carrots. How many carrots?") + E('6 × 40 = 240', 'b')],
         turn: ["Your turn! What is three times seventy? Pause and try it.", E('3 × 70'), "Three times seven is twenty-one. Ten times bigger: two hundred and ten.", E('210', 'g')],
-        rec: ["Use the times table fact, then make it ten times bigger.", ['Find the small fact', 'Then × 10', 'Digits move left', 'Zero holds the ones place']],
+        rec: ["Use the times table fact, then make it ten times bigger.", ['Find the small fact', 'Then × 10']],
         deep: ['× 10 does not just "add a zero": the digits move.', 'This also works for × 100.']
       }),
       LS('How can I multiply a two-digit number?', 'how to multiply a two-digit number by a one-digit number by partitioning.', {
@@ -228,7 +228,7 @@
           ['A grid', '34 × 5', [["Use a grid: thirty times five is one hundred and fifty, four times five is twenty. One hundred and seventy.", tbl([['× 5', '150', '20']], ['', '30', '4'])]]]],
         real: ['Fence posts', "Each field needs twenty-six posts. Three fields: sixty plus eighteen, seventy-eight posts.", V.rule("Each field needs 26 posts. How many for 3 fields?") + E('26 × 3 = 78', 'b')],
         turn: ["Your turn! What is twenty-one times four? Pause and try it.", E('21 × 4'), "Twenty times four is eighty. One times four is four. Eighty-four.", E('84', 'g')],
-        rec: ["Split into tens and ones, multiply each part, then add.", ['Partition', 'Multiply the tens', 'Multiply the ones', 'Add the parts']],
+        rec: ["Split into tens and ones, multiply each part, then add.", ['Partition', 'Multiply the tens']],
         deep: ['Partitioning works because multiplying spreads over adding.', 'Don’t forget to add both parts.']
       }),
       LS('How can known facts help me find new facts?', 'how to use a fact I know to work out new ones, including changing the order.', {
@@ -238,7 +238,7 @@
           ['Order', '5 × 7 × 2', [["Multiply in an easy order: five times two is ten, ten times seven is seventy.", E('5 × 2 × 7 = 70', 'g')]]]],
         real: ['A group', "There are three pens with four sheep each, and every sheep needs two buckets of water. Four times two is eight, three times eight is twenty-four buckets.", V.rule("3 pens with 4 sheep each. Each sheep needs 2 buckets. How many buckets?") + E('3 × 4 × 2 = 24', 'b')],
         turn: ["Your turn! Four times five is twenty. What is twenty divided by four? Pause and try it.", E('20 ÷ 4'), "Five.", E('5', 'g')],
-        rec: ["One fact gives a family: turn it round, divide, or scale it by ten.", ['Turn it round', 'Divide back', '× 10 for bigger facts', 'Choose an easy order']],
+        rec: ["One fact gives a family: turn it round, divide, or scale it by ten.", ['Turn it round', 'Divide back']],
         deep: ['Multiplying three numbers works in any order.', 'Look for pairs that make 10.']
       })
     ],
@@ -280,7 +280,7 @@
           ['Thirds', '1/3 and 1/5', [["Fewer pieces means bigger pieces. One third is bigger than one fifth.", E('1/3 > 1/5', 'g')]]]],
         real: ['Pizza night', "Would you rather have three tenths or seven tenths of a pizza? Seven tenths: more slices of the same size!", V.rule("Which is more, 3/10 or 7/10 of a pizza?") + E('7/10 > 3/10', 'b')],
         turn: ["Your turn! Which is bigger: one sixth or one third? Pause and try it.", E('1/6 or 1/3'), "One third: fewer, bigger pieces.", E('1/3', 'g')],
-        rec: ["Same bottom: bigger top wins. Top of 1: smaller bottom wins.", ['Same bottom: compare tops', 'Top of 1: smaller bottom wins', 'Draw it to check', '< and >']],
+        rec: ["Same bottom: bigger top wins. Top of 1: smaller bottom wins.", ['Same bottom: compare tops', 'Top of 1: smaller bottom wins']],
         deep: ['A bigger bottom number does not mean a bigger fraction.', 'Fractions must be of the same whole to compare.']
       }),
       LS('How can I compare fractions, decimals and percentages?', 'that a half, 0.5 and 50% are the same amount.', {
@@ -290,7 +290,7 @@
           ['A tenth', '1/10', [["One tenth is nought point one, or ten percent.", E('1/10 = 0.1 = 10%', 'g')]]]],
         real: ['Phone battery', "Benny's tablet says fifty percent battery: it is half full.", V.rule("The tablet battery is 50%. What fraction is that?") + E('50% = half', 'b')],
         turn: ["Your turn! What percentage is three quarters? Pause and try it.", pie(4, 3), "Seventy-five percent.", E('75%', 'g')],
-        rec: ["Fractions, decimals and percentages are different ways to write the same amount.", ['1/2 = 0.5 = 50%', '1/4 = 0.25 = 25%', '3/4 = 0.75 = 75%', '1/10 = 0.1 = 10%']],
+        rec: ["Fractions, decimals and percentages are different ways to write the same amount.", ['1/2 = 0.5 = 50%', '1/4 = 0.25 = 25%']],
         deep: ['Percent means out of 100.', '100% is the whole thing.']
       }),
       LS('How can I order fractions on a number line?', 'how to place fractions between 0 and 1 on a number line.', {
@@ -300,7 +300,7 @@
           ['Order', 'Smallest first', [["On a line of tenths, three tenths, then five tenths, then nine tenths.", fline(10, [[0.3, '3/10'], [0.5, ''], [0.9, '9/10']])]]]],
         real: ['A race', "The finish line is at one. Benny has run three quarters of the way.", V.rule("The finish line is at 1. Benny has run 3/4 of the way. Where is he?") + fline(4, [[0.75, 'Benny']])],
         turn: ["Your turn! Which is closer to one: two fifths or four fifths? Pause and try it.", fline(5, [[0.4, ''], [0.8, '']]), "Four fifths.", E('4/5', 'g')],
-        rec: ["Split 0 to 1 into equal steps. Count the steps to place a fraction.", ['Equal steps', 'Count from 0', 'Further right = bigger', 'Halfway is 1/2']],
+        rec: ["Split 0 to 1 into equal steps. Count the steps to place a fraction.", ['Equal steps', 'Count from 0']],
         deep: ['Fractions with the same bottom are easy to order: compare the tops.', 'The number line keeps going past 1.']
       }),
       LS('How do I find a fraction of an amount?', 'how to find a fraction of a number by dividing.', {
@@ -310,7 +310,7 @@
           ['1/10 of 30', 'Divide by 10', [["Thirty divided by ten is three.", E('1/10 of 30 = 3', 'g')]]]],
         real: ['Prize money', "The winner gets one quarter of forty pounds. Forty divided by four: ten pounds.", V.rule("What is 1/4 of £40?") + E('1/4 of £40 = £10', 'b')],
         turn: ["Your turn! What is one tenth of fifty? Pause and try it.", E('1/10 of 50'), "Fifty divided by ten: five.", E('5', 'g')],
-        rec: ["To find one part, divide by the bottom number.", ['÷ by the bottom number', 'Share into equal groups', 'Draw groups to check', '1/2 = ÷ 2']],
+        rec: ["To find one part, divide by the bottom number.", ['÷ by the bottom number', 'Share into equal groups']],
         deep: ['Finding 1/4 is the same as halving twice.', 'The bigger the bottom number, the smaller the share.']
       })
     ],
@@ -352,7 +352,7 @@
           ['From £10', '£6.50', [["Six pounds fifty plus fifty pence is seven pounds, plus three pounds is ten. Change: three pounds fifty.", E('£6.50 + 50p + £3 = £10', 'g')]]]],
         real: ['A busy day', "A customer buys a mug for three pounds forty and pays with a five pound note. Molly gives one pound sixty change.", V.rule("A mug costs £3.40. The customer pays £5. How much change?") + FL.coins([100, 50, 10])],
         turn: ["Your turn! Something costs two pounds thirty. You pay with five pounds. How much change? Pause and try it.", E('£5 − £2.30'), "Seventy pence makes three pounds, plus two pounds: two pounds seventy.", E('£2.70', 'g')],
-        rec: ["Count on from the price to the next pound, then on to the money paid.", ['Start at the price', 'Count to the next pound', 'Then to what was paid', 'Add the jumps']],
+        rec: ["Count on from the price to the next pound, then on to the money paid.", ['Start at the price', 'Count to the next pound']],
         deep: ['£1 = 100p, so £2.30 = 230p.', 'Counting on is how shopkeepers give change.']
       }),
       FL.LS('How can different coins and notes make the same total?', 'P4', 'how to make amounts up to £20 in different ways.', {
@@ -362,7 +362,7 @@
           ['£7.20', 'Another way', [["Five pounds, two pounds and twenty pence.", FL.coins([500, 200, 20])]]]],
         real: ['The float', "At the start of the fair Molly has twenty pounds in coins and notes to give change.", V.rule("Molly has £20 in coins and notes for change. What is the float?") + FL.coins([1000, 500, 200, 200, 100])],
         turn: ["Your turn! How much is a five pound note, a two pound coin and a fifty pence coin? Pause and try it.", FL.coins([500, 200, 50]), "Seven pounds fifty.", E('£7.50', 'g')],
-        rec: ["The same total can be made in many ways. Use the biggest first for the fewest coins and notes.", ['Biggest first', 'Count on', 'Many ways', '£1 = 100p']],
+        rec: ["The same total can be made in many ways. Use the biggest first for the fewest coins and notes.", ['Biggest first', 'Count on']],
         deep: ['Using fewer coins makes paying quicker.', 'Count values, not the number of coins.']
       }),
       LS('How do I compare prices to find the best buy?', 'how to compare prices to see which is cheaper.', {
@@ -372,7 +372,7 @@
           ['How much cheaper?', 'Find the difference', [["Two pounds fifty-four take away two pounds forty-five is nine pence.", E('9p cheaper', 'g')]]]],
         real: ['Juice', "One stall sells juice for sixty-five pence, another for seventy pence. The first is five pence cheaper.", V.rule("Juice is 65p at one stall and 70p at another. Which is cheaper, and by how much?") + E('65p < 70p', 'b')],
         turn: ["Your turn! Which is cheaper: one pound nineteen or ninety-nine pence? Pause and try it.", E('£1.19 or 99p'), "Ninety-nine pence is less than one pound.", E('99p', 'g')],
-        rec: ["Compare pounds first, then pence. Subtract to find how much cheaper.", ['Same units', 'Pounds first', 'Then pence', 'Subtract the difference']],
+        rec: ["Compare pounds first, then pence. Subtract to find how much cheaper.", ['Same units', 'Pounds first']],
         deep: ['Watch for prices in pence and pounds: 99p is £0.99.', 'The cheaper item is not always the better buy: check the size.']
       }),
       LS('How can I plan what to spend?', 'how to add prices and check what I can afford.', {
@@ -382,7 +382,7 @@
           ['What is left?', 'Change', [["Five pounds take away four pounds twenty-five: seventy-five pence left.", E('£5 − £4.25 = 75p', 'g')]]]],
         real: ['Choosing', "Molly cannot buy everything. She picks the things she wants most and keeps within five pounds.", ['a book £2.50', 'a yo-yo £1.75', 'a badge 45p'].map(function (x) { return V.card(x, 'b', true); }).join(' ')],
         turn: ["Your turn! You have two pounds. Can you buy a cookie for forty pence and a mug for three pounds forty? Pause and try it.", E('40p + £3.40'), "That is three pounds eighty: too much. No!", E('No', 'g')],
-        rec: ["Add the prices, compare with what you have, then work out what is left.", ['List the prices', 'Add them up', 'Compare with your money', 'Find what is left']],
+        rec: ["Add the prices, compare with what you have, then work out what is left.", ['List the prices', 'Add them up']],
         deep: ['Estimating first helps: round each price to the nearest pound.', 'Always leave room for change.']
       })
     ],
@@ -423,7 +423,7 @@
           ['How long', '8:40 to 9:20', [["From eight forty to nine o'clock is twenty minutes. Then twenty more. Forty minutes.", E('20 + 20 = 40 min', 'g')]]]],
         real: ['Late train', "The train was due at four forty-five but is thirty minutes late. Fifteen minutes to five o'clock, then fifteen more: five fifteen.", V.rule("The train is due at 4:45 and is 30 minutes late. What time does it arrive?") + E('4:45 + 30 min = 5:15', 'b')],
         turn: ["Your turn! It is six thirty-five. What time will it be in forty minutes? Pause and try it.", E('6:35 + 40 min'), "Twenty-five minutes to seven o'clock, then fifteen more: seven fifteen.", E('7:15', 'g')],
-        rec: ["Count on to the next o'clock first, then add the minutes left.", ['Find the next hour', 'Count to it', 'Add what is left', '60 minutes in an hour']],
+        rec: ["Count on to the next o'clock first, then add the minutes left.", ['Find the next hour', 'Count to it']],
         deep: ['Time does not work like 100: after 59 minutes comes the next hour.', 'A number line helps with time too.']
       }),
       FL.LS('How to tell the time', 'P4', 'how to tell the time to five minutes.', {
@@ -433,7 +433,7 @@
           ['Digital', '5:40', [["On a digital clock, twenty to six is five forty.", E('20 to 6 = 5:40', 'g')]]]],
         real: ['Train times', "Ollie's train leaves at ten past eleven: eleven ten.", V.rule("Ollie's train leaves at 11:10. Show the time.") + clk(11, 10)],
         turn: ["Your turn! The long hand is on seven, the short hand is past two. What time is it? Pause and try it.", clk(2, 35, 170), "Twenty-five to three: two thirty-five.", E('25 to 3', 'g')],
-        rec: ["Count in fives for the long hand. Up to 6 is past, after 6 is to.", ['Each number = 5 min', 'Up to 30: past', 'After 30: to', 'Digital: hour then minutes']],
+        rec: ["Count in fives for the long hand. Up to 6 is past, after 6 is to.", ['Each number = 5 min', 'Up to 30: past']],
         deep: ['At "to" times, the short hand is nearly at the next number.', '2:35 and 25 to 3 are the same time.']
       }),
       LS('What do am and pm mean?', 'how am and pm tell us morning or afternoon and evening.', {
@@ -443,7 +443,7 @@
           ['Midday', '12 pm', [["Twelve noon is midday. After that, it is pm.", E('12 noon', 'g')]]]],
         real: ['Night train', "The sleeper train leaves at nine pm and arrives at seven am the next morning.", V.rule("The sleeper train leaves at 9 pm and arrives at 7 am. How long is the journey?") + E('9 pm → 7 am', 'b')],
         turn: ["Your turn! Is lunch at twelve thirty am or pm? Pause and try it.", E('12:30 lunch'), "After midday: pm.", E('pm', 'g')],
-        rec: ["am: midnight to midday. pm: midday to midnight.", ['am: morning', 'pm: afternoon and evening', 'Midday: 12 noon', 'Midnight: 12 at night']],
+        rec: ["am: midnight to midday. pm: midday to midnight.", ['am: morning', 'pm: afternoon and evening']],
         deep: ['24-hour clocks use 13:00 instead of 1 pm.', 'Morning starts just after midnight.']
       }),
       LS('How do I read a timetable?', 'how to use a timetable to find times and how long a journey takes.', {
@@ -453,7 +453,7 @@
           ['Pick a train', 'Arrive before 11', [["To reach Perth before eleven, take train one.", E('Train 1', 'g')]]]],
         real: ['Planning', "Ollie wants to get to Dundee for lunch at twelve. Train two arrives at eleven forty-five: just in time!", V.rule("Ollie needs to arrive by 12:00. Train 2 arrives at 11:45. Is it in time?") + E('11:45', 'b')],
         turn: ["Your turn! When does train two arrive in Dundee? Pause and try it.", tbl(TT, ['Station', 'Train 1', 'Train 2']), "Eleven forty-five.", E('11:45', 'g')],
-        rec: ["Find the row for the place, the column for the train, and read where they meet.", ['Find the row', 'Find the column', 'Read the time', 'Subtract for how long']],
+        rec: ["Find the row for the place, the column for the train, and read where they meet.", ['Find the row', 'Find the column']],
         deep: ['Each column is one train.', 'Bridge through the hour to find journey times.']
       })
     ],
@@ -493,7 +493,7 @@
           ['Odd shapes', 'Still count', [["An L-shape: count every square: seven.", gridShape(['1,1', '1,2', '1,3', '2,3', '3,3', '4,3', '2,2'], 6, 5)]]]],
         real: ['A lawn', "Frankie's lawn is five squares long and four squares wide: twenty squares of grass.", V.rule("A lawn is 5 squares long and 4 squares wide. How many squares?") + gridShape(rectCells(5, 4), 7, 6)],
         turn: ["Your turn! What is the area of a rectangle two rows of six? Pause and try it.", gridShape(rectCells(6, 2), 8, 4), "Two times six: twelve squares.", E('12 squares', 'g')],
-        rec: ["Area is the number of squares a shape covers. For a rectangle, multiply rows by columns.", ['Area = space inside', 'Count squares', 'Rectangle: rows × columns', 'Units: squares (or cm²)']],
+        rec: ["Area is the number of squares a shape covers. For a rectangle, multiply rows by columns.", ['Area = space inside', 'Count squares']],
         deep: ['Shapes with the same area can look very different.', 'Count half squares as halves.']
       }),
       FL.LS('How can I work out the length of an object?', 'P4', 'how to measure and change between metres and centimetres.', {
@@ -503,7 +503,7 @@
           ['Compare', '2 m or 180 cm', [["Two metres is two hundred centimetres, so it is longer than one hundred and eighty.", E('200 cm > 180 cm', 'g')]]]],
         real: ['Fence', "Frankie's fence is four metres twenty long: four hundred and twenty centimetres.", V.rule("Frankie's fence is 4 m 20 cm. How many centimetres is that?") + E('4 m 20 cm = 420 cm', 'b')],
         turn: ["Your turn! How many centimetres in two metres fifty? Pause and try it.", E('2 m 50 cm'), "Two hundred and fifty centimetres.", E('250 cm', 'g')],
-        rec: ["1 m = 100 cm. Change to the same unit to compare.", ['1 m = 100 cm', 'Use cm for short things', 'Same units to compare', 'Pick a sensible unit']],
+        rec: ["1 m = 100 cm. Change to the same unit to compare.", ['1 m = 100 cm', 'Use cm for short things']],
         deep: ['Use mm for tiny things, km for long journeys.', 'A metre is about one big step.']
       }),
       LS('How do I find the perimeter of a shape?', 'how perimeter is the distance all the way round a shape.', {
@@ -513,7 +513,7 @@
           ['On squares', 'Count edges', [["Walk round the outside and count the edges of the squares.", gridShape(rectCells(3, 2), 5, 4)]]]],
         real: ['Lace', "A card is ten centimetres by eight. Lace round the edge: thirty-six centimetres.", V.rule("A card is 10 cm by 8 cm. How much lace goes round the edge?") + rectPic(10, 8, 'cm')],
         turn: ["Your turn! What is the perimeter of a rectangle seven by three? Pause and try it.", rectPic(7, 3, 'cm'), "Seven plus three plus seven plus three: twenty.", E('20 cm', 'g')],
-        rec: ["Perimeter: add all the sides. Area: count the squares inside.", ['Perimeter = around', 'Add every side', 'Rectangle: 2 lengths + 2 widths', 'Not the same as area']],
+        rec: ["Perimeter: add all the sides. Area: count the squares inside.", ['Perimeter = around', 'Add every side']],
         deep: ['Perimeter is a length (cm, m); area is in squares.', 'Don’t forget the sides you cannot see labelled.']
       }),
       LS('How do I read a scale?', 'how to read scales on rulers, jugs and weighing scales.', {
@@ -523,7 +523,7 @@
           ['Steps of 100', 'Jug in ml', [["A jug goes up in hundreds of millilitres. The water is at six hundred.", scale(0, 1000, 100, 600, 'ml')]]]],
         real: ['Compost', "Frankie weighs his compost: the arrow points to sixteen kilograms.", V.rule("What does the arrow point to on the scale?") + scale(0, 20, 2, 16, 'kg')],
         turn: ["Your turn! The scale goes up in twos. What does the arrow point to? Pause and try it.", scale(0, 20, 2, 14, 'kg'), "One step after twelve: fourteen.", E('14 kg', 'g')],
-        rec: ["Find the value of each step, then count from a labelled mark.", ['Read the labels', 'Count the steps between', 'Value of one step', 'Count on to the arrow']],
+        rec: ["Find the value of each step, then count from a labelled mark.", ['Read the labels', 'Count the steps between']],
         deep: ['Not every scale goes up in ones.', 'Check the unit: g, kg, ml or litres.']
       })
     ],
@@ -564,7 +564,7 @@
           ['Circles', 'Gaps!', [["Circles leave gaps between them. They do not tessellate.", FL.shapeRow(['circle', 'circle', 'circle'], 60)]]]],
         real: ['Honeycomb', "Bees build honeycomb from hexagons, which tessellate with no wasted space.", V.rule("What shape are the cells of a honeycomb?") + FL.shape('hexagon', '#ffd166', 110)],
         turn: ["Your turn! Do rectangles tessellate? Pause and try it.", FL.shape('rectangle', null, 110), "Yes: think of a brick wall.", E('Yes', 'g')],
-        rec: ["A tessellation covers a surface with shapes, no gaps and no overlaps.", ['No gaps', 'No overlaps', 'Squares, triangles, hexagons', 'Circles leave gaps']],
+        rec: ["A tessellation covers a surface with shapes, no gaps and no overlaps.", ['No gaps', 'No overlaps']],
         deep: ['Regular pentagons do not tessellate on their own.', 'You can flip or turn shapes to make them fit.']
       }),
       LS('How can I use grid references?', 'how to find and describe a square on a grid.', {
@@ -574,7 +574,7 @@
           ['Order matters', 'Letter first', [["B3 is not the same as C2! Always the letter first.", E('letter, then number', 'g')]]]],
         real: ['Maps', "Real maps use grid references to help people find places.", V.rule("What do grid references help people do?") + grid(4, 0, '🏝️')],
         turn: ["Your turn! Where is the parrot? Pause and try it.", grid(3, 2, '🦜'), "Along to D, up to 3: D3.", E('D3', 'g')],
-        rec: ["Go along to find the letter, then up to find the number.", ['Along first', 'Then up', 'Letter then number', 'Check the square']],
+        rec: ["Go along to find the letter, then up to find the number.", ['Along first', 'Then up']],
         deep: ['Along the corridor, up the stairs helps remember the order.', 'Each grid reference names one square.']
       }),
       LS('What is a right angle?', 'how to spot a right angle, a square corner, and that it is a quarter turn.', {
@@ -584,7 +584,7 @@
           ['Turns', 'Quarter turn', [["Turning a quarter turn is turning through one right angle. A half turn is two right angles.", E('¼ turn = 1 right angle', 'g')]]]],
         real: ['Doors and windows', "Doors, windows and books all have right-angled corners.", V.rule("What do doors, windows and books have?") + FL.shape('rectangle', null, 110)],
         turn: ["Your turn! How many right angles in a full turn? Pause and try it.", E('full turn = ? right angles'), "Four.", E('4', 'g')],
-        rec: ["A right angle is a square corner and a quarter turn.", ['Square corner', 'Quarter turn', 'Mark it with a small square', 'Use a page corner to check']],
+        rec: ["A right angle is a square corner and a quarter turn.", ['Square corner', 'Quarter turn']],
         deep: ['Angles smaller than a right angle are acute; bigger are obtuse.', 'A rectangle has 4 right angles, however long it is.']
       }),
       LS('How do I use compass points?', 'how to use North, East, South and West to give directions.', {
@@ -594,7 +594,7 @@
           ['Half turn', 'North to South', [["A half turn from North makes you face South.", compass('S')]]]],
         real: ['Directions', "From the boat, walk North three squares, then East two squares to find the treasure.", V.rule("From the boat, walk North 3 squares, then East 2 squares. Where is the treasure?") + grid(2, 3, '💎')],
         turn: ["Your turn! Facing West, make a half turn. Which way do you face? Pause and try it.", compass('W'), "East.", E('East', 'g')],
-        rec: ["The four compass points are North, East, South and West, going clockwise.", ['N at the top', 'Clockwise: N, E, S, W', 'Quarter turn = 1 point', 'Half turn = opposite']],
+        rec: ["The four compass points are North, East, South and West, going clockwise.", ['N at the top', 'Clockwise: N, E, S, W']],
         deep: ['North-East is halfway between North and East.', 'A compass needle always points North.']
       })
     ],
@@ -633,7 +633,7 @@
           ['Compare', 'How many more?', [["Twelve rainy days, seven sunny: five more rainy days.", E('12 − 7 = 5', 'g')]]]],
         real: ['Scotland!', "Ollie lives in Scotland, so rainy days win again!", V.rule("How many rainy days are there in the chart?") + FL.says('owl', 'Rainy: 12 days')],
         turn: ["Your turn! How many days were not rainy? Pause and try it.", V.bars([['Sunny', 7], ['Rainy', 12], ['Cloudy', 9], ['Snowy', 2]], 14), "Seven plus nine plus two: eighteen.", E('18', 'g')],
-        rec: ["Collect with tallies, display in a bar chart, read the scale carefully, then compare.", ['Collect', 'Tally', 'Draw bars', 'Read and compare']],
+        rec: ["Collect with tallies, display in a bar chart, read the scale carefully, then compare.", ['Collect', 'Tally']],
         deep: ['Choose a scale that fits your biggest number.', 'Label both axes and give the chart a title.']
       }),
       LS('How do I read and make tables?', 'how to read information from a table.', {
@@ -643,7 +643,7 @@
           ['Difference', 'Thu − Wed', [["Fourteen take away six: Thursday was eight degrees warmer than Wednesday.", E('14 − 6 = 8', 'g')]]]],
         real: ['Rainfall', "Ollie also records rain in millimetres for each week.", V.rule("Week 1: 12 mm, week 2: 30 mm, week 3: 5 mm. Which week was the wettest?") + tbl([['Week 1', '12 mm'], ['Week 2', '30 mm'], ['Week 3', '5 mm']], ['Week', 'Rain'])],
         turn: ["Your turn! Which day was coldest? Pause and try it.", tbl([['8', '11', '6', '14']], ['Mon', 'Tue', 'Wed', 'Thu']), "Wednesday: six degrees.", E('Wed', 'g')],
-        rec: ["Find the right column and row, then read where they meet.", ['Read the headings', 'Find the row', 'Find the column', 'Compare values']],
+        rec: ["Find the right column and row, then read where they meet.", ['Read the headings', 'Find the row']],
         deep: ['Tables keep data tidy and easy to compare.', 'Always check the units in the heading.']
       }),
       LS('How can I sort data with Venn and Carroll diagrams?', 'how to sort things into groups using Venn and Carroll diagrams.', {
@@ -653,7 +653,7 @@
           ['Carroll', 'A table', [["A Carroll diagram has rows and columns for yes and no.", tbl([['Even', '4', '12'], ['Not even', '7', '15']], ['', '10 or less', 'More than 10'])]]]],
         real: ['Animals', "Sort animals: can fly, and has four legs. A bird can fly but has two legs.", V.rule("Which animals can fly and have 4 legs?") + venn('Can fly', 'Four legs', [['bird', 70, 95], ['dog', 215, 95], ['fish', 145, 170]])],
         turn: ["Your turn! Where does eighteen go: Even, More than 10, both, or neither? Pause and try it.", venn('Even', 'More than 10'), "Eighteen is even and more than ten: in the overlap.", E('both', 'g')],
-        rec: ["Check each rule. Both: the overlap. Neither: outside.", ['Check rule 1', 'Check rule 2', 'Both: in the middle', 'Neither: outside']],
+        rec: ["Check each rule. Both: the overlap. Neither: outside.", ['Check rule 1', 'Check rule 2']],
         deep: ['Carroll diagrams always have a box for "not".', 'Every item must go somewhere.']
       }),
       LS('How likely is it?', 'how to describe chance with impossible, unlikely, even chance, likely and certain.', {
@@ -663,7 +663,7 @@
           ['Impossible', 'Cannot happen', [["A normal dice landing on seven is impossible.", E('impossible', 'g')]]]],
         real: ['Forecast', "In winter in Scotland, rain is likely. Snow in August is very unlikely!", V.rule("Is snow in August likely or unlikely?") + FL.says('owl', 'Rain: likely!')],
         turn: ["Your turn! How likely is it that a cat will learn to talk? Pause and try it.", E('a talking cat?'), "Impossible!", E('impossible', 'g')],
-        rec: ["Describe chance on a scale from impossible to certain.", ['Impossible', 'Unlikely', 'Even chance', 'Likely, certain']],
+        rec: ["Describe chance on a scale from impossible to certain.", ['Impossible', 'Unlikely']],
         deep: ['Even chance means as likely to happen as not.', 'Likely things do not always happen.']
       })
     ],

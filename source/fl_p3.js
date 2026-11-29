@@ -24,7 +24,7 @@
           ['A missing number', 'Fill the gap', [["Two, four, blank, eight. The jump is two, so the gap is six.", E('2, 4, 6, 8', 'g')]]]],
         real: ['Gold coins', "Captain Pip stacks gold coins in tens: ten, twenty, thirty, forty coins.", E('10, 20, 30, 40', 'b')],
         turn: ["Your turn! What is the missing number: ten, fifteen, blank, twenty-five? Pause and try it.", E('10, 15, ?, 25'), "The jump is five. The missing number is twenty.", E('20', 'g')],
-        rec: ["Find the jump, check it works every time, then use it to fill in or continue the pattern.", ['Find the jump', 'Up or down?', 'Check every pair', 'Fill gaps and continue']],
+        rec: ["Find the jump, check it works every time, then use it to fill in or continue the pattern.", ['Find the jump', 'Up or down?']],
         deep: ['Patterns of 2, 5 and 10 are the start of the times tables.', 'A pattern can go down as well as up.']
       }),
       LS('What are hundreds, tens and ones?', 'how a three-digit number is made of hundreds, tens and ones.', {
@@ -34,7 +34,7 @@
           ['Digit values', 'Where is it?', [["In three hundred and fifty-seven, the five is in the tens. It is worth fifty.", E('357: the 5 is worth 50', 'g')]]]],
         real: ['Treasure chest', "Captain Pip has one bag of a hundred coins, three bags of ten and six single coins: one hundred and thirty-six coins.", E('136', 'b')],
         turn: ["Your turn! What is two hundreds, five tens and one one? Pause and try it.", E('200 + 50 + 1'), "Two hundred and fifty-one.", E('251', 'g')],
-        rec: ["A three-digit number has hundreds, tens and ones.", ['10 ones = 1 ten', '10 tens = 1 hundred', 'H, T, O', 'Zero holds a place']],
+        rec: ["A three-digit number has hundreds, tens and ones.", ['10 ones = 1 ten', '10 tens = 1 hundred']],
         deep: ['Each place is ten times the place to its right.', '204 is not 24: the zero keeps the 2 in the hundreds.']
       }),
       LS('How do I compare and order numbers to 1000?', 'how to tell which number is bigger and put numbers in order.', {
@@ -44,7 +44,7 @@
           ['In order', 'Smallest first', [["Order sixty-three, thirty-six and one hundred and three: thirty-six, sixty-three, one hundred and three.", E('36, 63, 103', 'g')]]]],
         real: ['Race times', "The smallest number of seconds wins a race. Forty-eight seconds beats fifty-two seconds.", E('48 < 52', 'b')],
         turn: ["Your turn! Which is bigger: four hundred and nine or four hundred and ninety? Pause and try it.", E('409 or 490'), "Both have four hundred. Nine tens beats zero tens: four hundred and ninety.", E('490', 'g')],
-        rec: ["Compare the hundreds, then the tens, then the ones.", ['Biggest place first', 'Then the next place', '> means bigger than', '< means smaller than']],
+        rec: ["Compare the hundreds, then the tens, then the ones.", ['Biggest place first', 'Then the next place']],
         deep: ['A number with more digits is bigger (when there are no decimals).', 'Do not just look at the last digit.']
       }),
       LS('How do I round numbers to the nearest 10?', 'how to round a number to the nearest ten.', {
@@ -54,7 +54,7 @@
           ['Exactly halfway', 'Twenty-five', [["Twenty-five is exactly in the middle. We round up: thirty.", E('25 → 30', 'g')]]]],
         real: ['About how many?', "There are thirty-eight children in the hall. That is about forty.", E('38 → 40', 'b')],
         turn: ["Your turn! Round sixty-two to the nearest ten. Pause and try it.", E('62 → ?'), "Sixty-two is closer to sixty.", E('60', 'g')],
-        rec: ["Look at the ones digit. 0 to 4 rounds down. 5 to 9 rounds up.", ['Find the two tens', 'Which is closer?', 'Ones 5 or more: round up', 'Ones 4 or less: round down']],
+        rec: ["Look at the ones digit. 0 to 4 rounds down. 5 to 9 rounds up.", ['Find the two tens', 'Which is closer?']],
         deep: ['Rounding helps us estimate quickly.', 'Halfway (a 5) always rounds up.']
       })
     ],
@@ -91,7 +91,7 @@
           ['Bigger first', '4 + 23', [["Start with the bigger number: twenty-three plus four is twenty-seven.", E('23 + 4 = 27', 'g')]]]],
         real: ['Shopping', "A pen for 4p, a rubber for 9p and a sticker for 6p. Four and six make ten, plus nine is nineteen pence.", E('4 + 6 + 9 = 19p', 'b')],
         turn: ["Your turn! What is five plus seven plus five? Pause and try it.", E('5 + 7 + 5'), "Five and five make ten. Plus seven is seventeen.", E('17', 'g')],
-        rec: ["You can add in any order. Look for pairs that make ten, and doubles.", ['Any order, same answer', 'Find pairs that make 10', 'Spot doubles', 'Start big, count on small']],
+        rec: ["You can add in any order. Look for pairs that make ten, and doubles.", ['Any order, same answer', 'Find pairs that make 10']],
         deep: ['Reordering works for adding, not for taking away.', 'Pairs to ten: 1 and 9, 2 and 8, 3 and 7, 4 and 6, 5 and 5.']
       }),
       LS('How can bridging through 10 help me to add and subtract?', 'how to jump to the next ten first, then add or take away the rest.', {
@@ -101,7 +101,7 @@
           ['Bigger numbers', '28 + 6', [["Twenty-eight plus two is thirty. Plus four more is thirty-four.", E('28 + 2 + 4 = 34', 'g')]]]],
         real: ['Sweets', "Frankie has nine sweets and gets four more. Nine plus one is ten, plus three is thirteen.", E('9 + 4 = 13', 'b')],
         turn: ["Your turn! What is eight plus six? Pause and try it.", E('8 + 6'), "Eight plus two is ten. Plus four is fourteen.", E('14', 'g')],
-        rec: ["Jump to the next ten first, then add or take away what is left.", ['Find the next ten', 'Split the number', 'Jump to ten', 'Then the rest']],
+        rec: ["Jump to the next ten first, then add or take away what is left.", ['Find the next ten', 'Split the number']],
         deep: ['Tens are easy to work with, so we aim for them.', 'Know your pairs to ten so you can split numbers quickly.']
       }),
       LS('How can counting on help me add two-digit numbers?', 'how to add two-digit numbers by counting on in tens, then ones.', {
@@ -111,7 +111,7 @@
           ['Across a ten', '47 + 15', [["Forty-seven, jump ten: fifty-seven. Then five: fifty-eight, fifty-nine, sixty, sixty-one, sixty-two.", E('47 → 57 → 62', 'g')]]]],
         real: ['Stickers', "Frankie has thirty-one stickers and gets twenty-six more. Thirty-one, forty-one, fifty-one, then six more: fifty-seven.", E('31 + 26 = 57', 'b')],
         turn: ["Your turn! What is fifty-three plus twenty-one? Pause and try it.", E('53 + 21'), "Fifty-three, sixty-three, seventy-three, then one more: seventy-four.", E('74', 'g')],
-        rec: ["Start at the bigger number. Count on the tens, then the ones.", ['Start with the bigger number', 'Jump the tens', 'Then the ones', 'Check with a number line']],
+        rec: ["Start at the bigger number. Count on the tens, then the ones.", ['Start with the bigger number', 'Jump the tens']],
         deep: ['Jumping in tens is much quicker than counting in ones.', 'Remember to add the ones after the tens.']
       }),
       LS('How can partitioning help me add two-digit numbers?', 'how to split numbers into tens and ones to add them.', {
@@ -121,7 +121,7 @@
           ['26 + 38', 'Ones over ten', [["Twenty plus thirty is fifty. Six plus eight is fourteen. Fifty plus fourteen is sixty-four.", E('50 + 14 = 64', 'g')]]]],
         real: ['Points', "In a quiz, Frankie scores twenty-three and then forty-five points. Sixty plus eight: sixty-eight.", E('23 + 45 = 68', 'b')],
         turn: ["Your turn! What is thirty-two plus fifteen? Pause and try it.", E('32 + 15'), "Thirty plus ten is forty. Two plus five is seven. Forty-seven.", E('47', 'g')],
-        rec: ["Split into tens and ones, add each part, then put them together.", ['Split into tens and ones', 'Add the tens', 'Add the ones', 'Put them together']],
+        rec: ["Split into tens and ones, add each part, then put them together.", ['Split into tens and ones', 'Add the tens']],
         deep: ['Partitioning is how column adding works later on.', 'If the ones make more than ten, carry the extra ten.']
       })
     ],
@@ -158,7 +158,7 @@
           ['Two tens', '10 + 10', [["Two bags of ten sweets: twenty. Two times ten is twenty.", E('2 × 10 = 20', 'g')]]]],
         real: ['Party bags', "Five party bags with two sweets in each: two, four, six, eight, ten sweets.", E('5 × 2 = 10', 'b')],
         turn: ["Your turn! What is three lots of ten? Pause and try it.", E('10 + 10 + 10'), "Thirty.", E('3 × 10 = 30', 'g')],
-        rec: ["Multiplying is adding equal groups. The × sign means lots of.", ['Equal groups', 'Repeated adding', '× means lots of', '3 × 5 = 5 + 5 + 5']],
+        rec: ["Multiplying is adding equal groups. The × sign means lots of.", ['Equal groups', 'Repeated adding']],
         deep: ['Multiplying is a quick way to add the same number many times.', 'The groups must be equal for multiplying to work.']
       }),
       LS('How can an array help me multiply?', 'how rows and columns show a multiplication.', {
@@ -168,7 +168,7 @@
           ['5 rows of 2', 'Turn it round', [["Turn it round: five rows of two. Still ten!", V.dots(5, 2, 'var(--accent)')]]]],
         real: ['Egg box', "An egg box has two rows of six eggs: twelve eggs.", V.dots(2, 6, '#ffd166')],
         turn: ["Your turn! How many in four rows of five? Pause and try it.", V.dots(4, 5, 'var(--accent)'), "Five, ten, fifteen, twenty.", E('4 × 5 = 20', 'g')],
-        rec: ["Count one row, then count in that number for each row.", ['Rows go across', 'Columns go down', 'Rows × in each row', 'Turn it, same total']],
+        rec: ["Count one row, then count in that number for each row.", ['Rows go across', 'Columns go down']],
         deep: ['Arrays show why multiplying works either way round.', 'Every row must have the same number.']
       }),
       LS('Which way round should I multiply two numbers?', 'that you can multiply two numbers either way round.', {
@@ -178,7 +178,7 @@
           ['An array', 'Turn it round', [["Three rows of five, or five rows of three: fifteen either way.", V.dots(3, 5, 'var(--accent)')]]]],
         real: ['Shoes', "Eight children each have two shoes. Two times eight: sixteen shoes.", E('8 × 2 = 16', 'b')],
         turn: ["Your turn! Five times nine is forty-five. What is nine times five? Pause and try it.", E('9 × 5'), "The same: forty-five.", E('45', 'g')],
-        rec: ["Multiplying two numbers gives the same answer either way round.", ['2 × 5 = 5 × 2', 'Choose the easier way', 'Arrays prove it', 'Halves the facts to learn']],
+        rec: ["Multiplying two numbers gives the same answer either way round.", ['2 × 5 = 5 × 2', 'Choose the easier way']],
         deep: ['Knowing 3 × 5 means you also know 5 × 3.', 'This works for multiplying, not dividing.']
       }),
       LS('How can counting in 2s, 5s and 10s help me learn times tables?', 'how counting in steps gives the 2, 5 and 10 times tables.', {
@@ -188,7 +188,7 @@
           ['The 10 times table', 'Ends in 0', [["Ten, twenty, thirty. They all end in zero.", E('7 × 10 = 70', 'g')]]]],
         real: ['Clock', "The minute numbers on a clock go up in fives: five, ten, fifteen…", clk(12, 15, 160)],
         turn: ["Your turn! What is six times five? Pause and try it.", E('6 × 5'), "Count six fives: thirty.", E('30', 'g')],
-        rec: ["Count in steps to find any fact in the 2, 5 and 10 times tables.", ['2s: all even', '5s: end in 5 or 0', '10s: end in 0', 'Count to the fact']],
+        rec: ["Count in steps to find any fact in the 2, 5 and 10 times tables.", ['2s: all even', '5s: end in 5 or 0']],
         deep: ['The 10 times table is double the 5 times table.', 'Count the steps carefully: 6 × 5 is six jumps of five.']
       })
     ],
@@ -225,7 +225,7 @@
           ['Twenty stickers', 'Between five', [["Twenty stickers shared between five friends: four each.", E('20 ÷ 5 = 4', 'g')]]]],
         real: ['Pizza party', "Eight slices for four children: two slices each.", E('8 ÷ 4 = 2', 'b')],
         turn: ["Your turn! Share fifteen grapes between five friends. Pause and try it.", E('15 ÷ 5'), "Three each.", E('3', 'g')],
-        rec: ["Dividing means sharing into equal groups. ÷ means shared between.", ['Share one at a time', 'Everyone gets the same', '÷ means shared between', 'Check by multiplying']],
+        rec: ["Dividing means sharing into equal groups. ÷ means shared between.", ['Share one at a time', 'Everyone gets the same']],
         deep: ['Sharing fairly means every group is equal.', 'Check: 3 friends × 4 each = 12.']
       }),
       LS('How can subtracting help me with division?', 'how taking away equal groups again and again is dividing.', {
@@ -235,7 +235,7 @@
           ['Twelve in twos', 'Count the jumps', [["Jump back two from twelve until zero: six jumps.", FL.track(0, 12, [0, 12])]]]],
         real: ['Boats', "Twelve children, four in each boat. Twelve, eight, four, zero: three boats.", E('12 ÷ 4 = 3', 'b')],
         turn: ["Your turn! How many groups of two in ten? Pause and try it.", E('10 ÷ 2'), "Ten, eight, six, four, two, zero: five groups.", E('5', 'g')],
-        rec: ["Take away the group size again and again. Count how many times.", ['Take away the group', 'Again and again', 'Count the groups', 'Stop at zero']],
+        rec: ["Take away the group size again and again. Count how many times.", ['Take away the group', 'Again and again']],
         deep: ['Dividing is repeated subtraction, like multiplying is repeated adding.', 'Count the jumps, not the numbers you land on.']
       }),
       LS('How can an array help me with division?', 'how an array shows a division.', {
@@ -245,7 +245,7 @@
           ['Fact family', 'Multiply and divide', [["Three times four is twelve, so twelve divided by three is four, and twelve divided by four is three.", V.list(['3 × 4 = 12', '4 × 3 = 12', '12 ÷ 3 = 4', '12 ÷ 4 = 3'])]]]],
         real: ['Chairs', "Twenty chairs in rows of five: four rows.", V.dots(4, 5, '#ffd166')],
         turn: ["Your turn! An array has ten dots in two rows. How many in each row? Pause and try it.", V.dots(2, 5, 'var(--accent)'), "Five in each row.", E('10 ÷ 2 = 5', 'g')],
-        rec: ["The rows and columns of an array show a multiplication and two divisions.", ['Count the rows', 'Count one row', 'Multiply or divide', 'Fact families']],
+        rec: ["The rows and columns of an array show a multiplication and two divisions.", ['Count the rows', 'Count one row']],
         deep: ['Division undoes multiplication.', 'An array must have the same number in every row.']
       }),
       LS('How can halving help me divide?', 'how halving is dividing by two.', {
@@ -255,7 +255,7 @@
           ['Half of 48', 'Tens and ones', [["Half of forty is twenty. Half of eight is four. Twenty-four.", E('48 ÷ 2 = 24', 'g')]]]],
         real: ['Sharing a cake', "Molly and Frankie share a cake cut into twelve pieces: six each.", E('12 ÷ 2 = 6', 'b')],
         turn: ["Your turn! What is half of sixteen? Pause and try it.", E('16 ÷ 2'), "Eight.", E('8', 'g')],
-        rec: ["Halving is dividing by two. Halve the tens, then the ones.", ['Half = ÷ 2', 'Two equal parts', 'Halve tens, then ones', 'Doubling undoes halving']],
+        rec: ["Halving is dividing by two. Halve the tens, then the ones.", ['Half = ÷ 2', 'Two equal parts']],
         deep: ['Halving and doubling are opposites.', 'Only even numbers halve into whole numbers.']
       })
     ],
@@ -296,7 +296,7 @@
           ['Not equal', 'Not a fraction', [["If the pieces are different sizes, they are not halves or quarters. Fractions need equal parts.", FL.svg(120, 120, 'unequal parts', '<rect x="10" y="10" width="100" height="100" fill="#fff3d6" stroke="#2b2340" stroke-width="2.5"/><line x1="35" y1="10" x2="35" y2="110" stroke="#2b2340" stroke-width="2.5"/>', 180)]]]],
         real: ['A chocolate bar', "Finn breaks a chocolate bar into three equal pieces. Each piece is one third.", pie(3, 1, '#a86b3c')],
         turn: ["Your turn! A cake is cut into four equal pieces. What is one piece called? Pause and try it.", pie(4, 1), "One quarter.", E('1/4', 'g')],
-        rec: ["A fraction is an equal part of a whole.", ['Equal parts', '2 parts: halves', '3 parts: thirds', '4 parts: quarters']],
+        rec: ["A fraction is an equal part of a whole.", ['Equal parts', '2 parts: halves']],
         deep: ['The more equal parts, the smaller each part is.', 'Two unequal pieces are not halves.']
       }),
       LS('How to write fractions', 'how to write a fraction with a top and bottom number.', {
@@ -306,7 +306,7 @@
           ['Two thirds', '2/3', [["Two parts out of three: two over three.", pie(3, 2, '#7cc4ff')]]]],
         real: ['Eaten pizza', "Finn's pizza has eight slices. He eats three. He ate three eighths.", pie(8, 3)],
         turn: ["Your turn! Write the fraction: two parts shaded out of five. Pause and try it.", pie(5, 2, '#8fd67d'), "Two over five.", E('2/5', 'g')],
-        rec: ["Bottom number: how many equal parts. Top number: how many we count.", ['Bottom: equal parts', 'Top: parts we count', 'Say it: two fifths', 'Line in the middle']],
+        rec: ["Bottom number: how many equal parts. Top number: how many we count.", ['Bottom: equal parts', 'Top: parts we count']],
         deep: ['The bottom number is the denominator; the top is the numerator.', 'Do not swap them: 1/4 is not 4/1.']
       }),
       LS('How can halving help me find a half or a quarter of a number?', 'how to find a half or a quarter of an amount.', {
@@ -316,7 +316,7 @@
           ['Quarter of 20', 'Halve twice', [["Half of twenty is ten. Half of ten is five.", E('1/4 of 20 = 5', 'g')]]]],
         real: ['Strawberries', "Finn has sixteen strawberries and eats a quarter. Half of sixteen is eight, half of eight is four. He eats four.", E('1/4 of 16 = 4', 'b')],
         turn: ["Your turn! What is a quarter of eight? Pause and try it.", E('1/4 of 8'), "Half of eight is four. Half of four is two.", E('2', 'g')],
-        rec: ["Half: share into 2. Quarter: halve, then halve again.", ['Half = ÷ 2', 'Quarter = ÷ 4', 'Quarter: halve twice', 'Check: 4 quarters make the whole']],
+        rec: ["Half: share into 2. Quarter: halve, then halve again.", ['Half = ÷ 2', 'Quarter = ÷ 4']],
         deep: ['Two quarters make a half.', 'A quarter is smaller than a half, even though 4 is bigger than 2.']
       }),
       LS('How can I find a fraction of a shape?', 'how to find and shade fractions of shapes.', {
@@ -326,7 +326,7 @@
           ['Two quarters', 'Same as a half', [["Shade two quarters. That is the same as one half!", pie(4, 2)]]]],
         real: ['A flag', "A flag split into three equal stripes has one third red.", FL.svg(150, 90, 'a flag in thirds', '<rect x="10" y="10" width="43" height="70" fill="#ef5b5b" stroke="#2b2340" stroke-width="2"/><rect x="53" y="10" width="43" height="70" fill="#fff" stroke="#2b2340" stroke-width="2"/><rect x="96" y="10" width="43" height="70" fill="#4aa8ff" stroke="#2b2340" stroke-width="2"/>', 220)],
         turn: ["Your turn! How many quarters make a whole? Pause and try it.", pie(4, 4), "Four quarters.", E('4', 'g')],
-        rec: ["Split into equal parts, then shade the fraction.", ['Equal parts first', 'Shade the top number', '2 quarters = 1 half', '4 quarters = 1 whole']],
+        rec: ["Split into equal parts, then shade the fraction.", ['Equal parts first', 'Shade the top number']],
         deep: ['There are many ways to cut a shape into equal parts.', 'Check the parts are really equal before shading.']
       })
     ],
@@ -361,7 +361,7 @@
           ['Take away', '£1 − 70p', [["One pound is one hundred pence. One hundred take away seventy is thirty pence.", E('100p − 70p = 30p', 'g')]]]],
         real: ['Lunch', "A sandwich costs 80p. Ollie pays with a pound. Eighty to one hundred: twenty pence change.", E('80p + 20p = £1', 'b')],
         turn: ["Your turn! You pay 50p for a 42p pencil. How much change? Pause and try it.", E('50p − 42p'), "Count on from forty-two to fifty: eight pence.", E('8p', 'g')],
-        rec: ["Count on from the price to the money paid, or take the price away.", ['Start at the price', 'Count on to what you paid', 'Jump to tens', 'Or take away']],
+        rec: ["Count on from the price to the money paid, or take the price away.", ['Start at the price', 'Count on to what you paid']],
         deep: ['Shopkeepers count on to give change.', 'Remember £1 = 100p.']
       }),
       FL.LS('How can different coins and notes make the same total?', 'P3', 'how to make the same total with different coins, up to £1.', {
@@ -371,7 +371,7 @@
           ['Fewest coins', 'Biggest first', [["To make thirty-five pence with the fewest coins: twenty, ten and five.", FL.coins([20, 10, 5])]]]],
         real: ['Pocket money', "Ollie gets one pound pocket money in different coins each week, but it is always worth the same.", FL.coins([50, 20, 10, 10, 5, 5])],
         turn: ["Your turn! Do two 20p coins and a 5p make 45p? Pause and try it.", FL.coins([20, 20, 5]), "Twenty, forty, forty-five. Yes!", E('45p', 'g')],
-        rec: ["The same total can be made with different coins. Use the biggest coins first for the fewest coins.", ['Count on from the biggest', 'Many ways to make a total', 'Fewest coins: biggest first', '£1 = 100p']],
+        rec: ["The same total can be made with different coins. Use the biggest coins first for the fewest coins.", ['Count on from the biggest', 'Many ways to make a total']],
         deep: ['Knowing coin combinations helps when paying and giving change.', 'Count values, not the number of coins.']
       }),
       FL.LS('How to tell the time', 'P3', 'how to tell quarter past and quarter to.', {
@@ -381,7 +381,7 @@
           ['Half past', 'Long hand on 6', [["The long hand is on six: half past seven.", clk(7, 30)]]]],
         real: ['Swimming', "Ollie's swimming lesson starts at quarter past four.", clk(4, 15)],
         turn: ["Your turn! The long hand is on three and the short hand is just past nine. What time is it? Pause and try it.", clk(9, 15, 170), "Quarter past nine.", E('quarter past 9', 'g')],
-        rec: ["Long hand on 12: o'clock. On 3: quarter past. On 6: half past. On 9: quarter to.", ['12: o’clock', '3: quarter past', '6: half past', '9: quarter to']],
+        rec: ["Long hand on 12: o'clock. On 3: quarter past. On 6: half past. On 9: quarter to.", ['12: o’clock', '3: quarter past']],
         deep: ['Quarter to means a quarter of an hour before the next hour.', 'At quarter to, the short hand is nearly at the next number.']
       }),
       LS('How long does something take?', 'how to work out how long something takes in hours and half hours.', {
@@ -391,7 +391,7 @@
           ['An hour and a half', '1 o’clock to half past 2', [["One to two is an hour. Two to half past two is half an hour. One and a half hours.", E('1½ hours', 'g')]]]],
         real: ['A film', "A film starts at four o'clock and ends at six o'clock. It lasts two hours.", E('4 → 6 = 2 hours', 'b')],
         turn: ["Your turn! A party starts at three o'clock and ends at five o'clock. How long is it? Pause and try it.", E('3 o’clock → 5 o’clock'), "Two hours.", E('2 hours', 'g')],
-        rec: ["Count on from the start time to the finish time.", ['Find the start', 'Find the finish', 'Count the hours', 'Then the half hours']],
+        rec: ["Count on from the start time to the finish time.", ['Find the start', 'Find the finish']],
         deep: ['Half an hour is 30 minutes; an hour is 60 minutes.', 'Count on from the start, not from 12.']
       })
     ],
@@ -430,7 +430,7 @@
           ['Centimetres', 'A ruler', [["A ruler measures in centimetres. This pencil is eight centimetres long.", FL.rulerPic(8)]]]],
         real: ['A giant carrot', "The giant's carrot is fifty centimetres long! Benny's carrot is only fifteen.", E('50 cm > 15 cm', 'b')],
         turn: ["Your turn! How long is this pencil? Pause and try it.", FL.rulerPic(5), "Five centimetres.", E('5 cm', 'g')],
-        rec: ["Line things up to compare. Use units, like cm, to measure.", ['Start at the same place', 'Longer, shorter', 'Units: cm and m', 'Start at 0 on a ruler']],
+        rec: ["Line things up to compare. Use units, like cm, to measure.", ['Start at the same place', 'Longer, shorter']],
         deep: ['Using the same unit lets us compare fairly.', 'Start at 0, not at the end of the ruler.']
       }),
       LS('How do I use a ruler to measure in centimetres?', 'how to use a ruler to measure in centimetres.', {
@@ -440,7 +440,7 @@
           ['Compare', 'Which is longer?', [["A nine centimetre crayon is longer than a six centimetre crayon.", E('9 cm > 6 cm', 'g')]]]],
         real: ['Worms', "Benny measures a worm: twelve centimetres long!", FL.rulerPic(12)],
         turn: ["Your turn! A pencil starts at zero and ends at eleven. How long is it? Pause and try it.", FL.rulerPic(11), "Eleven centimetres.", E('11 cm', 'g')],
-        rec: ["Start at zero, read the number at the end, and write cm.", ['Start at 0', 'Keep it straight', 'Read the end number', 'Write the unit: cm']],
+        rec: ["Start at zero, read the number at the end, and write cm.", ['Start at 0', 'Keep it straight']],
         deep: ['100 cm make 1 metre.', 'Do not start measuring from the end of the ruler.']
       }),
       LS('How can I compare mass with a balance?', 'how a balance shows which is heavier.', {
@@ -450,7 +450,7 @@
           ['Kilograms', 'kg', [["We measure mass in kilograms. A bag of sugar is about one kilogram.", E('1 kg', 'g')]]]],
         real: ['The giant’s pumpkin', "The giant's pumpkin is so heavy it weighs fifty kilograms!", E('50 kg', 'b')],
         turn: ["Your turn! Which is heavier: a book or a balloon? Pause and try it.", E('book or balloon?'), "The book.", E('book', 'g')],
-        rec: ["On a balance, the heavier side goes down. We measure mass in kilograms.", ['Heavier side goes down', 'Level means the same', 'Mass in kg', 'Big is not always heavy']],
+        rec: ["On a balance, the heavier side goes down. We measure mass in kilograms.", ['Heavier side goes down', 'Level means the same']],
         deep: ['A big balloon is light; a small stone can be heavy.', 'Look at the balance, not at the size.']
       }),
       LS('How can I compare how much containers hold?', 'how to compare capacity: how much a container holds.', {
@@ -460,7 +460,7 @@
           ['Litres', 'l', [["We measure capacity in litres. A big bottle of juice holds about one litre.", E('1 litre', 'g')]]]],
         real: ['Watering can', "The giant's watering can holds ten litres. Benny's holds two litres.", E('10 litres > 2 litres', 'b')],
         turn: ["Your turn! Which holds more: a bucket or a spoon? Pause and try it.", E('bucket or spoon?'), "The bucket.", E('bucket', 'g')],
-        rec: ["Capacity is how much a container holds. We measure it in litres.", ['Capacity: how much it holds', 'Full, half full, empty', 'Litres', 'Pour to compare']],
+        rec: ["Capacity is how much a container holds. We measure it in litres.", ['Capacity: how much it holds', 'Full, half full, empty']],
         deep: ['A tall thin glass may hold less than a short wide one.', 'Pour from one into the other to compare fairly.']
       })
     ],
@@ -499,7 +499,7 @@
           ['Sphere', 'All curved', [["A sphere has one curved face and no edges or corners. It rolls in every direction.", FL.shape('sphere', null, 130)]]]],
         real: ['At home', "A tin is a cylinder, a dice is a cube, and a tent can be a pyramid.", FL.shapeRow(['cylinder', 'cube', 'pyramid'], 80)],
         turn: ["Your turn! How many faces does a cube have? Pause and try it.", FL.shape('cube', null, 120), "Six faces.", E('6', 'g')],
-        rec: ["Faces are flat or curved surfaces. Edges are where faces meet. Corners are points.", ['Faces', 'Edges', 'Corners (vertices)', 'Curved shapes roll']],
+        rec: ["Faces are flat or curved surfaces. Edges are where faces meet. Corners are points.", ['Faces', 'Edges']],
         deep: ['Shapes with flat faces stack well; curved ones roll.', 'Count the hidden faces at the back too.']
       }),
       LS('What makes a shape symmetrical?', 'how to find a line of symmetry.', {
@@ -509,7 +509,7 @@
           ['Not symmetrical', 'Halves do not match', [["The letter F cannot be folded to match. It is not symmetrical.", E('F: no line of symmetry', 'g')]]]],
         real: ['Faces', "Ruby the rocket is symmetrical: a window in the middle and a fin on each side.", FL.char('rocket', 110)],
         turn: ["Your turn! Is a heart shape symmetrical? Pause and try it.", E('heart'), "Yes: fold it down the middle.", E('Yes', 'g')],
-        rec: ["Fold the shape. If both halves match exactly, it is symmetrical.", ['Fold it', 'Halves match', 'Line of symmetry', 'Some shapes have many']],
+        rec: ["Fold the shape. If both halves match exactly, it is symmetrical.", ['Fold it', 'Halves match']],
         deep: ['Mirrors show symmetry: the reflection matches.', 'The halves must match in shape and size.']
       }),
       LS('How to use directions and turns', 'how to give directions using forwards, left, right and turns.', {
@@ -519,7 +519,7 @@
           ['Full turn', 'All the way round', [["Four quarter turns make a full turn. You end up facing the same way!", E('4 quarter turns = 1 full turn', 'g')]]]],
         real: ['A treasure map', "Walk forward three steps, turn left, walk two steps: there's the treasure!", E('F3, L, F2', 'b')],
         turn: ["Your turn! How many quarter turns make a half turn? Pause and try it.", E('? quarter turns = half turn'), "Two.", E('2', 'g')],
-        rec: ["Use forward, back, left, right and quarter, half and full turns.", ['Forward and back', 'Left and right', 'Quarter turn', 'Half and full turns']],
+        rec: ["Use forward, back, left, right and quarter, half and full turns.", ['Forward and back', 'Left and right']],
         deep: ['Left and right depend on which way you are facing.', 'A full turn brings you back to where you started facing.']
       }),
       FL.LS('How do I record and display data?', 'P3', 'how to show data in a bar chart and read it.', {
@@ -529,7 +529,7 @@
           ['Read it', 'Most and least', [["Dogs have the tallest bar: the most votes. Fish have the shortest: the fewest.", E('Dogs 8, fish 3', 'g')]]]],
         real: ['Lunch choices', "The kitchen uses a bar chart to see which lunches are most popular.", V.bars([['Pasta', 9], ['Soup', 4], ['Salad', 5]], 0, 0, { title: 'Lunch choices', x: 'Lunch', y: 'Votes' })],
         turn: ["Your turn! How many more votes did dogs get than cats? Pause and try it.", V.bars([['Cats', 6], ['Dogs', 8]]), "Eight take away six: two more.", E('2', 'g')],
-        rec: ["Count with tallies, then draw a bar for each group. Read the heights to answer questions.", ['Collect and tally', 'One bar for each group', 'Read the height', 'Compare bars']],
+        rec: ["Count with tallies, then draw a bar for each group. Read the heights to answer questions.", ['Collect and tally', 'One bar for each group']],
         deep: ['Bar charts let us compare groups at a glance.', 'Read the scale carefully: each line may not be 1.']
       })
     ],

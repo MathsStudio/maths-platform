@@ -105,7 +105,7 @@
           ['A turnaround fact', 'Both ways', [["Three plus five is eight. Five plus three is eight. They are turnaround facts.", E('3 + 5 = 8 = 5 + 3', 'g')]]]],
         real: ['Sharing a snack', "Two biscuits on one plate and six on another: eight. Six and two: still eight.", E('2 + 6 = 6 + 2 = 8', 'b')],
         turn: ["Your turn! Four plus seven is eleven. What is seven plus four? Pause and try it.", E('7 + 4 = ?'), "It is the same: eleven.", E('11', 'g')],
-        rec: ["Adding two numbers gives the same answer either way round.", ['3 + 5 = 5 + 3', 'Same answer', 'Use the fact you know', 'Works for adding only']],
+        rec: ["Adding two numbers gives the same answer either way round.", ['3 + 5 = 5 + 3', 'Same answer']],
         deep: ['Knowing one fact gives you its turnaround fact for free.', 'This works for adding, not for taking away: 5 − 3 is not 3 − 5.']
       }),
       LS('Which order should I add numbers in?', 'to start with the bigger number and count on.', {
@@ -115,7 +115,7 @@
           ['Doubles first', 'Spot a double', [["Five plus two plus five. Five and five is ten. Add two: twelve.", E('5 + 5 + 2 = 12', 'g')]]]],
         real: ['Picking apples', "Benny picks one apple, then eight more. Start at eight and count on one: nine apples.", E('8 + 1 = 9', 'b')],
         turn: ["Your turn! What is three plus eight? Pause and try it.", E('3 + 8 = ?'), "Start at eight and count on three: nine, ten, eleven.", E('11', 'g')],
-        rec: ["Start with the bigger number. Look for pairs that make ten.", ['Biggest number first', 'Count on the small one', 'Find pairs that make 10', 'Then add the rest']],
+        rec: ["Start with the bigger number. Look for pairs that make ten.", ['Biggest number first', 'Count on the small one']],
         deep: ['Counting on two is quicker than counting on nine.', 'Start counting from the next number: from 9, count 10, 11.']
       }),
       LS('How can using near doubles help me add numbers?', 'how a double you know helps you add numbers that are next to each other.', {
@@ -125,7 +125,7 @@
           ['Another one', 'Six plus seven', [["Six plus six is twelve. Six plus seven is one more: thirteen.", E('6 + 6 = 12, so 6 + 7 = 13', 'g')]]]],
         real: ['Wheels', "A bike has two wheels. Two bikes: double two, four wheels. Add a trike's three wheels to two? Two plus three is one more than double two: five.", E('2 + 3 = 5', 'b')],
         turn: ["Your turn! Five plus five is ten. What is five plus six? Pause and try it.", E('5 + 6 = ?'), "One more than ten: eleven.", E('11', 'g')],
-        rec: ["Use a double you know, then add or take away one.", ['Learn your doubles', 'Spot numbers next to each other', 'Double, then one more', 'Or double, then one less']],
+        rec: ["Use a double you know, then add or take away one.", ['Learn your doubles', 'Spot numbers next to each other']],
         deep: ['Doubles are easy to remember, so near doubles become easy too.', 'For 7 + 6 you can double 6 and add 1, or double 7 and take 1.']
       }),
       LS('How can adding help me with subtracting?', 'how an adding fact helps you take away.', {
@@ -135,7 +135,7 @@
           ['Count on to subtract', 'Ten take away eight', [["Ten take away eight: what goes with eight to make ten? Two!", E('8 + 2 = 10, so 10 − 8 = 2', 'g')]]]],
         real: ['Eating apples', "Benny has nine apples. He eats five. Five and four make nine, so four are left.", E('9 − 5 = 4', 'b')],
         turn: ["Your turn! Six plus two is eight. What is eight take away two? Pause and try it.", E('8 − 2 = ?'), "Six!", E('6', 'g')],
-        rec: ["If you know an adding fact, you know two taking-away facts.", ['3 + 4 = 7', '7 − 4 = 3', '7 − 3 = 4', 'Count on to take away']],
+        rec: ["If you know an adding fact, you know two taking-away facts.", ['3 + 4 = 7', '7 − 4 = 3']],
         deep: ['Taking away undoes adding.', 'In a take away, the biggest number comes first: 7 − 4, not 4 − 7.']
       })
     ],
@@ -163,7 +163,7 @@
           ['Pounds', '£1, £2 and notes', [["The gold coins are one pound and two pounds. Notes are worth even more: five pounds and ten pounds.", FL.coins([100, 200, 500, 1000])]]]],
         real: ['Piggy bank', "Molly's piggy bank has all sorts of coins. She sorts them so she can count them.", FL.coins([1, 2, 5, 10, 20, 50])],
         turn: ["Your turn! Which is worth more: a ten pence coin or a two pence coin? Pause and try it.", FL.coins([10, 2]), "Ten pence is worth more.", E('10p', 'g')],
-        rec: ["Each coin and note has its own value.", ['1p, 2p: brown', '5p, 10p, 20p, 50p: silver', '£1, £2: gold', '£5, £10: notes']],
+        rec: ["Each coin and note has its own value.", ['1p, 2p: brown', '5p, 10p, 20p, 50p: silver']],
         deep: ['A bigger coin is not always worth more: 5p is smaller than 2p but worth more.', 'Always read the number on the coin.']
       }),
       LS('How can different coins and notes make the same total?', 'that you can make the same amount in different ways.', {
@@ -173,7 +173,7 @@
           ['Twenty pence', 'Different ways', [["Twenty pence can be one 20p coin, two 10p coins, or a 10p and two 5p coins.", FL.coins([10, 5, 5])]]]],
         real: ['Paying for a toy', "A lolly costs fifteen pence. Molly's friend pays with a ten pence and a five pence coin.", FL.coins([10, 5])],
         turn: ["Your turn! Can a five pence and two two pence coins make nine pence? Pause and try it.", FL.coins([5, 2, 2]), "Five, seven, nine. Yes!", E('5p + 2p + 2p = 9p', 'g')],
-        rec: ["The same total can be made with different coins. Count on from the biggest coin.", ['Start with the biggest coin', 'Count on the others', 'Many ways to make a total', 'Fewer coins is easier to carry']],
+        rec: ["The same total can be made with different coins. Count on from the biggest coin.", ['Start with the biggest coin', 'Count on the others']],
         deep: ['Shops give change in different coins, but the total is what matters.', 'Count the value of each coin, not the number of coins.']
       }),
       LS('How can adding coins help me pay for something?', 'how to add coins to pay the right amount.', {
@@ -183,7 +183,7 @@
           ['Seventeen pence', '10p + 5p + 2p', [["Ten, fifteen, seventeen pence.", FL.coins([10, 5, 2])]]]],
         real: ['Ice lolly', "An ice lolly costs twenty pence. A ten, a five and a five pence coin make twenty.", FL.coins([10, 5, 5])],
         turn: ["Your turn! What do a ten pence and a five pence coin make? Pause and try it.", FL.coins([10, 5]), "Fifteen pence.", E('15p', 'g')],
-        rec: ["Start with the biggest coin and count on to the price.", ['Biggest coin first', 'Count on each coin', 'Stop at the price', 'Check the total']],
+        rec: ["Start with the biggest coin and count on to the price.", ['Biggest coin first', 'Count on each coin']],
         deep: ['Counting on from the biggest coin is quickest.', 'If you go past the price, you have paid too much.']
       }),
       LS('How can counting on help me find change from 20p?', 'how to count on to find the change.', {
@@ -193,7 +193,7 @@
           ['From 20p', 'An 18p ball', [["A ball costs eighteen pence. Count on: nineteen, twenty. Two pence change.", E('18p + 2p = 20p', 'g')]]]],
         real: ['At the shop', "Molly's comic costs twelve pence. She pays twenty pence. From twelve to twenty is eight pence change.", E('12p + 8p = 20p', 'b')],
         turn: ["Your turn! A toy costs seven pence. You pay ten pence. How much change? Pause and try it.", E('10p − 7p = ?'), "Count on from seven: eight, nine, ten. Three pence.", E('3p', 'g')],
-        rec: ["Count on from the price to the money you paid.", ['Start at the price', 'Count on to what you paid', 'The jumps are the change', 'Check by adding']],
+        rec: ["Count on from the price to the money you paid.", ['Start at the price', 'Count on to what you paid']],
         deep: ['Shopkeepers count on to give change, just like this.', 'Change is what is left over, so it is always less than what you paid.']
       })
     ],
@@ -221,7 +221,7 @@
           ['Another one', 'Seven o’clock', [["Long hand on twelve, short hand on seven. Seven o'clock: time for breakfast!", '<div style="max-width:200px;margin:0 auto">' + V.clock(7, 0) + '</div>']]]],
         real: ['Bedtime', "Ollie wakes up at eight o'clock in the evening. Owls sleep in the day!", '<div style="max-width:200px;margin:0 auto">' + V.clock(8, 0) + '</div>'],
         turn: ["Your turn! The long hand is on twelve and the short hand is on five. What time is it? Pause and try it.", '<div style="max-width:180px;margin:0 auto">' + V.clock(5, 0) + '</div>', "Five o'clock.", E('5 o’clock', 'g')],
-        rec: ["The short hand shows the hour. Long hand on 12: o'clock. Long hand on 6: half past.", ['Short hand: hour', 'Long hand: minutes', 'Long hand on 12: o’clock', 'Long hand on 6: half past']],
+        rec: ["The short hand shows the hour. Long hand on 12: o'clock. Long hand on 6: half past.", ['Short hand: hour', 'Long hand: minutes']],
         deep: ['At half past, the short hand sits halfway between two numbers.', 'Read the short hand first, then the long hand.']
       }),
       LS('What are the days of the week and the months of the year?', 'the order of the days of the week and the months of the year.', {
@@ -231,7 +231,7 @@
           ['The months', 'Twelve months', [["January, February, March, April, May, June, July, August, September, October, November, December. Then it starts again!", E('12 months in a year', 'g')]]]],
         real: ['Birthdays', "Ollie's birthday is in May. Molly's is in June, the month after.", E('May → June', 'b')],
         turn: ["Your turn! What day comes after Friday? Pause and try it.", E('Friday → ?'), "Saturday!", E('Saturday', 'g')],
-        rec: ["Seven days in a week, twelve months in a year, always in the same order.", ['7 days in a week', 'Weekend: Saturday, Sunday', '12 months in a year', 'After December comes January']],
+        rec: ["Seven days in a week, twelve months in a year, always in the same order.", ['7 days in a week', 'Weekend: Saturday, Sunday']],
         deep: ['The days and months go round in a circle and start again.', 'Days have capital letters: Monday, not monday.']
       }),
       LS('How can I put the events of a day in order?', 'how to order events using before, after, morning, afternoon and evening.', {
@@ -241,7 +241,7 @@
           ['Evening', 'Bedtime', [["In the evening you have a bath, read a story, then go to sleep.", V.list(['Bath', 'Story', 'Sleep'])]]]],
         real: ['A trip', "First Ollie packs his bag, next he catches the bus, then he visits the zoo, and last he comes home.", V.list(['Pack the bag', 'Catch the bus', 'Visit the zoo', 'Come home'])],
         turn: ["Your turn! What comes first: brushing your teeth or going to bed? Pause and try it.", E('teeth or bed?'), "Brush your teeth first, then go to bed.", E('Brush teeth first', 'g')],
-        rec: ["Put events in order with first, next, then and last.", ['Morning, afternoon, evening', 'Before and after', 'First, next, then, last', 'Some things must come first']],
+        rec: ["Put events in order with first, next, then and last.", ['Morning, afternoon, evening', 'Before and after']],
         deep: ['Ordering events helps us plan our day.', 'Afternoon comes after lunch, not before.']
       }),
       LS('How long is a minute, an hour and a day?', 'how long a minute, an hour and a day are, and which things take each.', {
@@ -251,7 +251,7 @@
           ['A day', 'Very long', [["A day is twenty-four hours. It includes the night when we sleep!", E('1 day = 24 hours', 'g')]]]],
         real: ['Growing seeds', "A bean seed takes about a week to sprout. That is seven days!", E('about 7 days', 'b')],
         turn: ["Your turn! Does eating an apple take about a minute or about a day? Pause and try it.", E('eating an apple'), "About a minute, or a few minutes.", E('minutes', 'g')],
-        rec: ["Choose minutes for quick things, hours for longer things and days for very long things.", ['60 seconds = 1 minute', '60 minutes = 1 hour', '24 hours = 1 day', '7 days = 1 week']],
+        rec: ["Choose minutes for quick things, hours for longer things and days for very long things.", ['60 seconds = 1 minute', '60 minutes = 1 hour']],
         deep: ['Estimating time helps us plan.', 'A minute is quicker than an hour, even though both start with numbers.']
       })
     ],
@@ -279,7 +279,7 @@
           ['Circle', 'Round', [["A circle is round. It has one curved side and no corners.", FL.shape('circle', '#7cc4ff', 140)]]]],
         real: ['In the playground', "The hopscotch squares are squares. The roundabout is a circle. The slide ladder has rectangles.", FL.shapeRow(['square', 'circle', 'rectangle'], 90)],
         turn: ["Your turn! How many sides does a triangle have? Pause and try it.", FL.shape('triangle', '#f7a8d8', 120), "Three sides.", E('3', 'g')],
-        rec: ["Name a 2D shape by counting its sides and corners.", ['Triangle: 3 sides', 'Square: 4 equal sides', 'Rectangle: 4 sides, 2 long, 2 short', 'Circle: round, no corners']],
+        rec: ["Name a 2D shape by counting its sides and corners.", ['Triangle: 3 sides', 'Square: 4 equal sides']],
         deep: ['A square is a special rectangle with all sides the same.', 'A triangle is still a triangle if it is turned round.']
       }),
       LS('What is the difference between a 2D shape and a 3D object?', 'that 2D shapes are flat and 3D objects are solid.', {
@@ -289,7 +289,7 @@
           ['More solids', 'Cylinder and cone', [["A tin of beans is a cylinder. An ice cream cone is a cone.", FL.shapeRow(['cylinder', 'cone'], 110)]]]],
         real: ['At home', "A dice is a cube. A ball is a sphere. A cereal box is a cuboid.", FL.shapeRow(['cube', 'sphere', 'cuboid'], 90)],
         turn: ["Your turn! Is a football 2D or 3D? Pause and try it.", FL.shape('sphere', null, 110), "3D. It is a solid sphere.", E('3D', 'g')],
-        rec: ["2D shapes are flat. 3D objects are solid.", ['2D: flat', '3D: solid', 'Cube faces are squares', 'A ball is a sphere']],
+        rec: ["2D shapes are flat. 3D objects are solid.", ['2D: flat', '3D: solid']],
         deep: ['You can draw a 2D shape. You can hold a 3D object.', 'A picture of a cube is still showing a 3D object.']
       }),
       LS('How can I sort shapes?', 'how to sort shapes into groups by their sides, corners or colour.', {
@@ -299,7 +299,7 @@
           ['The odd one out', 'Which one is different?', [["Square, rectangle, circle, square. The circle is the odd one out: it has no straight sides.", FL.shapeRow(['square', 'rectangle', 'circle', 'square'], 70)]]]],
         real: ['Toy box', "Finn sorts his blocks: all the cubes in one box, all the balls in another.", FL.shapeRow(['cube', 'sphere'], 100)],
         turn: ["Your turn! Which is the odd one out: triangle, triangle, square? Pause and try it.", FL.shapeRow(['triangle', 'triangle', 'square'], 80), "The square: it has four sides.", E('square', 'g')],
-        rec: ["Choose a rule, then put each shape in the right group.", ['Choose a rule', 'Straight or curved', 'Count the sides', 'Find the odd one out']],
+        rec: ["Choose a rule, then put each shape in the right group.", ['Choose a rule', 'Straight or curved']],
         deep: ['The same shapes can be sorted in different ways.', 'Size does not change the shape: a big triangle is still a triangle.']
       }),
       LS('How do I record and display data?', 'how to count things with tally marks and show them in a pictogram.', {
@@ -309,7 +309,7 @@
           ['Reading it', 'Which is most?', [["The longest row shows the favourite. Apples have the most: four.", E('Apples: 4', 'g')]]]],
         real: ['Class pets', "Finn's class votes for a class pet. Five want a fish, three want a rabbit. The fish wins!", FL.picto([['Fish', 5, 'fish'], ['Rabbit', 3, 'flower']])],
         turn: ["Your turn! How many does this tally show? Pause and try it.", FL.tally(6), "Five and one more: six.", E('6', 'g')],
-        rec: ["Tally marks help us count. Pictograms help us see the answer.", ['One mark for each', 'Fifth mark goes across', 'Pictogram: a picture each', 'Longest row is most']],
+        rec: ["Tally marks help us count. Pictograms help us see the answer.", ['One mark for each', 'Fifth mark goes across']],
         deep: ['Counting tally marks in fives is quick.', 'Each picture in a pictogram must be the same size, so the rows are fair.']
       })
     ],
