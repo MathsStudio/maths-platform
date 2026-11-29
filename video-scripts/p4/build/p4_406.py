@@ -1,0 +1,95 @@
+from p4h import *
+def L1():
+    sl=[]
+    sl.append(welcome('Bridging through the hour','Time','how to count on to the next hour, then add the rest'))
+    sl.append(std('learn','Let’s remember: minutes in an hour',ST(('60 minutes = 1 hour',G),('Half an hour = 30 minutes',INK)),[],["Let's remember something first. There are 60 minutes in 1 hour, and 30 minutes in half an hour."]))
+    sl.append(std('learn','Let’s remember: to the next hour',ST(('3:40 → 4:00 = 20 minutes',G)),[],["To find the minutes to the next hour, count on. From 3:40 to 4:00 is 20 minutes, because 40 plus 20 is 60."]))
+    Q='How long is it from 3:40 to 4:15?'
+    sl.append(std('learn',Q,two_clocks((3,40),(4,15),'3:40','4:15'),[('We want the time between the two',INK)],["Let's work out how long it is from 3:40 to 4:15. Here are the two times on a clock."]))
+    sl.append(std('learn',Q,ST('3:40 → 4:00','20 minutes'),[('Step 1: count on to the next hour',INK)],["Step 1. Count on to the next hour. From 3:40 to 4:00 is 20 minutes."]))
+    sl.append(std('learn',Q,ST('3:40 → 4:00 = 20 min','4:00 → 4:15 = 15 min'),[('Step 2: count on the rest',INK)],["Step 2. Count on the rest. From 4:00 to 4:15 is 15 minutes."]))
+    sl.append(std('learn',Q,ST('20 + 15 = 35',('3:40 to 4:15 is 35 minutes',G)),[],["Now add the two parts. 20 plus 15 is 35. So from 3:40 to 4:15 is 35 minutes."]))
+    sl.append(std('ex','How long is it from 1:50 to 2:20?',ST('1:50 → 2:00 = 10 min','2:00 → 2:20 = 20 min','10 + 20 = 30',('30 minutes',G)),[],["Let's try another one. How long from 1:50 to 2:20? From 1:50 to 2:00 is 10 minutes. From 2:00 to 2:20 is 20 minutes. 10 plus 20 is 30 minutes."]))
+    sl.append(std('ex','How long is it from 6:35 to 7:15?',ST('6:35 → 7:00 = 25 min','7:00 → 7:15 = 15 min','25 + 15 = 40',('40 minutes',G)),[],["How long from 6:35 to 7:15? From 6:35 to 7:00 is 25 minutes. From 7:00 to 7:15 is 15 minutes. 25 plus 15 is 40 minutes."]))
+    sl.append(std('turn','How long is it from 4:45 to 5:10?',ST('4:45 → 5:00 = 15 min','5:00 → 5:10 = 10 min',y0=330),[('Answer: 25 minutes',G)],["Now it's your turn. How long is it from 4:45 to 5:10? Think about it.","The answer is 25 minutes. 15 minutes to 5:00, and 10 more minutes to 5:10."],think=True))
+    sl.append(std('turn','How long is it from 8:20 to 9:05?',ST('8:20 → 9:00 = 40 min','9:00 → 9:05 = 5 min',y0=330),[('Answer: 45 minutes',G)],["Here is another one. How long is it from 8:20 to 9:05? Think about it.","The answer is 45 minutes. 40 minutes to 9:00, and 5 more minutes to 9:05."],think=True))
+    sl.append(real2('Film','A film starts at 6:30 and ends at 7:20. How long is the film?','6:30 → 7:20','50 minutes','30 minutes to 7:00, then 20 more'))
+    sl.append(real2('Bus','A bus leaves at 7:50 and arrives at 8:25. How long is the journey?','7:50 → 8:25','35 minutes','10 minutes to 8:00, then 25 more'))
+    sl.append(real2('Cooking','A cake goes in the oven at 11:35 and comes out at 12:10. How long does it bake?','11:35 → 12:10','35 minutes','25 minutes to 12:00, then 10 more'))
+    sl.append(real2('Swimming','A swimming lesson is from 4:40 to 5:20. How long is it?','4:40 → 5:20','40 minutes','20 minutes to 5:00, then 20 more'))
+    sl.append(mis2('Mistake 1: stopping at the hour',ST('3:40 → 4:00 = 20 min'),'Many students may stop at the next hour and write 20 minutes','Count on the rest to 4:15 too','20 + 15 = 35 minutes',"Let's look at some common mistakes. Many students may stop at the next hour and write 20 minutes. But we must count on the rest to 4:15 too. 20 plus 15 is 35 minutes."))
+    sl.append(mis2('Mistake 2: forgetting the first part',ST('4:00 → 4:15 = 15 min'),'Many students may only count 4:00 to 4:15 and write 15 minutes','Start from 3:40, not 4:00','20 + 15 = 35 minutes',"Many students may only count from 4:00 to 4:15, and write 15 minutes. But we must start from 3:40. 20 plus 15 is 35 minutes."))
+    sl.append(mis2('Mistake 3: using the wrong minutes to the hour',ST('3:40 → 4:00'),'Many students may say there are 40 minutes to the next hour','60 − 40 = 20 minutes to the next hour','3:40 → 4:00 = 20 min',"Many students may say there are 40 minutes to the next hour. But 60 minus 40 is 20 minutes. So there are 20 minutes to the next hour."))
+    sl.append(mk_recap('Bridging through the hour',['There are 60 minutes in 1 hour','Count on to the next hour first','Then count on the rest','Add the two parts together'],"There are 60 minutes in 1 hour. Count on to the next hour first. Then count on the rest. Add the two parts together."))
+    return sl
+def L2():
+    sl=[]
+    sl.append(welcome('Telling the time','Time','how to tell the time to five minutes'))
+    sl.append(std('learn','Let’s remember: o’clock and half past',both(v_clock(3,0,cx=520,cy=430,r=200,label='3 o’clock',lab_at=1.5),v_clock(3,30,cx=1400,cy=430,r=200,at=2.0,label='half past 3',lab_at=3.0)),[],["Let's remember something first. When the minute hand points to 12, it is o'clock. When it points to 6, it is half past."]))
+    sl.append(std('learn','Let’s remember: counting in fives',ST(('5, 10, 15, 20, 25, 30',G),('Each number on the clock is 5 minutes',INK)),[],["Each number on the clock face is 5 minutes. We count in fives. 5, 10, 15, 20, 25, 30."]))
+    Q='What time is it?'
+    sl.append(std('learn',Q,one_clock(4,25),[('The short hand shows the hour',INK)],["Let's read this clock. The short hand shows the hour. It is just past 4."]))
+    sl.append(std('learn',Q,one_clock(4,25),[('The long hand points to 5: count in fives',INK)],["The long hand shows the minutes. It points to 5. We count in fives from 12. 5, 10, 15, 20, 25."]))
+    sl.append(std('learn',Q,one_clock(4,25,label='25 past 4',lab_at=0.5),[('It is 4:25',G)],["That is 25 minutes past 4. We write it as 4:25."]))
+    sl.append(std('learn','What time is it?',one_clock(7,40,label='20 to 8',lab_at=0.5),[('After half past, we say minutes to the next hour: 7:40',G)],["After half past, we count the minutes to the next hour. 7:40 is 20 minutes to 8."]))
+    sl.append(std('ex','What time is it?',one_clock(8,10,label='10 past 8',lab_at=0.5),[('The long hand points to 2: 2 × 5 = 10',INK),('It is 8:10',G)],["Let's try another one. The long hand points to 2, and 2 times 5 is 10. So it is 10 minutes past 8. We write 8:10."]))
+    sl.append(std('ex','What time is it?',one_clock(2,50,label='10 to 3',lab_at=0.5),[('The long hand points to 10: 10 × 5 = 50',INK),('It is 2:50, which is 10 to 3',G)],["The long hand points to 10, and 10 times 5 is 50. So it is 2:50, which is 10 minutes to 3."]))
+    sl.append(std('turn','What time is it?',one_clock(6,35,label='25 to 7',lab_at='ta'),[('Answer: 6:35',G)],["Now it's your turn. What time is it? Think about it.","The answer is 6:35, which is 25 minutes to 7. The long hand points to 7."],think=True))
+    sl.append(std('turn','What time is it?',one_clock(11,55,label='5 to 12',lab_at='ta'),[('Answer: 11:55',G)],["Here is another one. What time is it? Think about it.","The answer is 11:55, which is 5 minutes to 12. The long hand points to 11."],think=True))
+    sl.append(real2('Waking up','Ali wakes up at quarter past 7. Write this time.','Quarter past 7','7:15','The long hand points to 3, which is 15 minutes'))
+    sl.append(real2('School bell','School ends at 25 past 3. Write this time.','25 past 3','3:25','The long hand points to 5, which is 25 minutes'))
+    sl.append(real2('Lunch','Lunch is at quarter to 1. Write this time.','Quarter to 1','12:45','The long hand points to 9, which is 45 minutes'))
+    sl.append(real2('Bedtime','Mia goes to bed at half past 8. Write this time.','Half past 8','8:30','The long hand points to 6, which is 30 minutes'))
+    sl.append(mis2('Mistake 1: swapping the hands',one_clock(4,25),'Many students may read the long hand as the hour and say 5:20','The short hand is the hour, the long hand is the minutes','It is 4:25',"Let's look at some common mistakes. Many students may read the long hand as the hour and say 5:20. But the short hand shows the hour, and the long hand shows the minutes. It is 4:25."))
+    sl.append(mis2('Mistake 2: reading the number as minutes',one_clock(4,25),'Many students may say 5 minutes when the long hand points to 5','Each number is 5 minutes, so 5 means 25','5 × 5 = 25',"Many students may say 5 minutes when the long hand points to 5. But each number is 5 minutes, so 5 means 25 minutes. 5 times 5 is 25."))
+    sl.append(mis2('Mistake 3: saying past instead of to',one_clock(7,40),'Many students may say 40 past 7','After half past, we say minutes to the next hour','20 to 8',"Many students may say 40 past 7. But after half past, we say the minutes to the next hour. 7:40 is 20 to 8."))
+    sl.append(mk_recap('Telling the time',['The short hand shows the hour','The long hand shows the minutes','Count in fives around the clock','After half past, count the minutes to the next hour'],"The short hand shows the hour. The long hand shows the minutes. Count in fives around the clock. After half past, count the minutes to the next hour."))
+    return sl
+def L3():
+    sl=[]
+    sl.append(welcome('am and pm','Time','how am and pm tell us morning, afternoon and evening'))
+    sl.append(std('learn','Let’s remember: a day',ST(('1 day = 24 hours',G),('The clock goes round twice',INK)),[],["Let's remember something first. There are 24 hours in a day. The hands go round the clock face twice."]))
+    sl.append(std('learn','Let’s remember: the same time twice',ST('7:00 happens in the morning','7:00 happens in the evening'),[],["Every time on the clock happens twice a day. 7 o'clock happens in the morning, and again in the evening."]))
+    Q='What do am and pm mean?'
+    sl.append(std('learn',Q,ST('am = morning',('From midnight to noon',INK)),[],["Let's learn two small words. am means morning. It is the time from midnight to noon."]))
+    sl.append(std('learn',Q,ST('pm = afternoon and evening',('From noon to midnight',INK)),[],["And pm means afternoon and evening. It is the time from noon to midnight."]))
+    sl.append(std('learn','Is 7:30 breakfast am or pm?',v_table(['Time','Event','am or pm'],[('7:30','Breakfast','am')],cw=460),[('Breakfast is in the morning, so 7:30 am',G)],["Is breakfast at 7:30 am or pm? Breakfast is in the morning. So it is 7:30 am."]))
+    sl.append(std('learn','Is 3:30 school finishing am or pm?',v_table(['Time','Event','am or pm'],[('7:30','Breakfast','am'),('3:30','School ends','pm')],cw=460),[('School ends in the afternoon, so 3:30 pm',G)],["School finishes in the afternoon. So it is 3:30 pm. 12 noon is 12 pm, and 12 midnight is 12 am."]))
+    sl.append(std('ex','Lunch is at 12:30. Is it am or pm?',ST('Lunch is after noon',('12:30 pm',G)),[],["Let's try another one. Lunch is at 12:30. It is just after noon, so it is 12:30 pm."]))
+    sl.append(std('ex','Ben wakes up at 6:45. Is it am or pm?',ST('Waking up is in the morning',('6:45 am',G)),[],["Ben wakes up at 6:45. He wakes in the morning, so it is 6:45 am."]))
+    sl.append(std('turn','Bedtime is at 8:30. Is it am or pm?',ST('Bedtime is in the evening',y0=330),[('Answer: 8:30 pm',G)],["Now it's your turn. Bedtime is at 8:30. Is it am or pm? Think about it.","The answer is pm. Bedtime is in the evening, so it is 8:30 pm."],think=True))
+    sl.append(std('turn','Break time is at 10:15. Is it am or pm?',ST('Break time is in the morning',y0=330),[('Answer: 10:15 am',G)],["Here is another one. Break time is at 10:15. Is it am or pm? Think about it.","The answer is am. Break time is in the morning, so it is 10:15 am."],think=True))
+    sl.append(real2('Football','Football practice is at 4:30 after school. Is it am or pm?','4:30 ?','pm','After school is the afternoon'))
+    sl.append(real2('Sunrise','The sun rises at 6:10. Is it am or pm?','6:10 ?','am','Sunrise is in the morning'))
+    sl.append(real2('Dinner','Dinner is at 6:00 in the evening. Is it am or pm?','6:00 ?','pm','Evening is pm'))
+    sl.append(real2('School start','School starts at 9:00. Is it am or pm?','9:00 ?','am','School starts in the morning'))
+    sl.append(mis2('Mistake 1: mixing up am and pm',ST('Breakfast','7:30'),'Many students may write 7:30 pm for breakfast','Breakfast is in the morning, so it is am','7:30 am',"Let's look at some common mistakes. Many students may write 7:30 pm for breakfast. But breakfast is in the morning, so it is am. 7:30 am."))
+    sl.append(mis2('Mistake 2: thinking pm is night only',ST('Football practice','4:30'),'Many students may think pm only means night time','pm also includes the afternoon','4:30 pm',"Many students may think pm only means night time. But pm also includes the afternoon. Football at 4:30 is 4:30 pm."))
+    sl.append(mis2('Mistake 3: noon and midnight',ST('12 noon','12 midnight'),'Many students may not know which of 12 noon or 12 midnight is pm','12 noon is 12 pm, 12 midnight is 12 am','Noon is the middle of the day',"Many students may not know which is which for 12 o'clock. 12 noon is 12 pm, and 12 midnight is 12 am."))
+    sl.append(mk_recap('am and pm',['There are 24 hours in a day','am means morning, before noon','pm means afternoon and evening, after noon','Each time on the clock happens twice a day'],"There are 24 hours in a day. am means morning, before noon. pm means afternoon and evening, after noon. Each time on the clock happens twice a day."))
+    return sl
+def L4():
+    sl=[]
+    TT=[('School','8:15','8:45'),('Library','8:30','9:00'),('Park','8:50','9:20')]
+    def tt(n=3,**k): return v_table(['Stop','Bus 1','Bus 2'],TT[:n],cw=420,**k)
+    sl.append(welcome('Reading a timetable','Time','how to use a timetable to find times and how long a journey takes'))
+    sl.append(std('learn','Let’s remember: rows and columns',ST('Rows go across','Columns go down'),[],["Let's remember something first. In a table, rows go across, and columns go down."]))
+    sl.append(std('learn','Let’s remember: time between',ST(('8:30 → 9:00 = 30 minutes',G)),[],["We also need to find the time between two times. From 8:30 to 9:00 is 30 minutes."]))
+    Q='When does Bus 1 reach the Park?'
+    sl.append(std('learn',Q,tt(),[('A timetable shows when buses come',INK)],["Let's read a bus timetable. It shows the stops down the side, and the times for each bus."]))
+    sl.append(std('learn',Q,tt(hl=(2,1),hl_at=1.0),[('Find Park in the rows, then Bus 1 in the columns',INK)],["Find the Park in the rows. Then find Bus 1 in the columns. Where they meet is the time."]))
+    sl.append(std('learn',Q,tt(hl=(2,1),hl_at=0.0),[('Bus 1 reaches the Park at 8:50',G)],["Bus 1 reaches the Park at 8:50."]))
+    sl.append(std('learn','How long is Bus 1 from School to Park?',ST('8:15 → 8:30 = 15 min','8:30 → 8:50 = 20 min',('15 + 20 = 35 minutes',G)),[],["From 8:15 to 8:30 is 15 minutes. From 8:30 to 8:50 is 20 minutes. 15 plus 20 is 35 minutes."]))
+    sl.append(std('ex','When does Bus 2 reach the Library?',tt(hl=(1,2),hl_at=1.0),[('Library row, Bus 2 column: 9:00',G)],["Let's try another one. When does Bus 2 reach the Library? Find the Library row and the Bus 2 column. It is 9:00."]))
+    sl.append(std('ex','How long is Bus 2 from School to Park?',ST('8:45 → 9:00 = 15 min','9:00 → 9:20 = 20 min',('15 + 20 = 35 minutes',G)),[],["How long is Bus 2 from the School to the Park? From 8:45 to 9:00 is 15 minutes. From 9:00 to 9:20 is 20 minutes. 15 plus 20 is 35 minutes."]))
+    sl.append(std('turn','When does Bus 1 reach the Library?',tt(hl=(1,1),hl_at='ta'),[('Answer: 8:30',G)],["Now it's your turn. When does Bus 1 reach the Library? Think about it.","The answer is 8:30. Find the Library row and the Bus 1 column."],think=True))
+    sl.append(std('turn','How long is Bus 1 from Library to Park?',tt(hl=(2,1),hl_at='ta'),[('Answer: 20 minutes',G)],["Here is another one. How long is Bus 1 from the Library to the Park? Think about it.","The answer is 20 minutes. 8:30 to 8:50 is 20 minutes."],think=True))
+    sl.append(real2('Train','A train leaves at 9:10 and arrives at 9:45. How long is the journey?','9:10 → 9:45','35 minutes','10 minutes to 9:20, then 25 more'))
+    sl.append(real2('Cinema','A film starts at 2:15 and a bus home leaves at 4:00. How long is that?','2:15 → 4:00','1 hour 45 minutes','45 minutes to 3:00, then 1 hour'))
+    sl.append(real2('Swim club','Swimming starts at 5:30. It lasts 45 minutes. When does it end?','5:30 + 45 min','6:15','30 minutes to 6:00, then 15 more'))
+    sl.append(real2('Tram','A tram leaves at 10:20 and gets in at 10:50. How long is it?','10:20 → 10:50','30 minutes','10:20 to 10:50 is 30 minutes'))
+    sl.append(mis2('Mistake 1: reading the wrong row',tt(hl=(1,1),hl_at=0.0),'Many students may read the Library row and say 8:30 for the Park','Find the Park row first','Park: 8:50',"Let's look at some common mistakes. Many students may read the Library row and say 8:30 for the Park. But we must find the Park row first. The answer is 8:50."))
+    sl.append(mis2('Mistake 2: reading the wrong column',tt(hl=(2,2),hl_at=0.0),'Many students may read the Bus 2 column and say 9:20','Check which bus the question asks about','Bus 1: 8:50',"Many students may read the Bus 2 column and say 9:20. But the question asks about Bus 1. So the answer is 8:50."))
+    sl.append(mis2('Mistake 3: taking minutes away wrongly',ST('8:50 − 8:15'),'Many students may write 8:50 − 8:15 = 45 minutes','Count on: 15 minutes to 8:30, then 20 more','35 minutes',"Many students may take the minutes away wrongly and write 45 minutes. But we count on. 15 minutes to 8:30, then 20 more. The journey is 35 minutes."))
+    sl.append(mk_recap('Reading a timetable',['Rows go across and columns go down','Find the right row and column','Count on to find how long a journey takes','Use the next hour to help'],"Rows go across and columns go down. Find the right row and the right column. Count on to find how long a journey takes, and use the next hour to help."))
+    return sl

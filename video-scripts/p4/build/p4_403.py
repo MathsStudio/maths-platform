@@ -1,0 +1,93 @@
+from p4h import *
+def L1():
+    sl=[]
+    sl.append(welcome('Doubling and halving','Multiplying and dividing','how doubling helps with the 4 and 8 times tables, and halving helps us divide'))
+    sl.append(std('learn','Let’s remember: doubling',ST(('Double 7 = 14',G),('7 + 7 = 14',INK)),[],["Let's remember something first. To double a number, we add it to itself. Double 7 is 14."]))
+    sl.append(std('learn','Let’s remember: halving',ST(('Half of 16 = 8',G),('Halving shares into 2 equal groups',INK)),[],["Halving is the opposite. Half of 16 is 8, because 8 plus 8 is 16."]))
+    Q='What is 6 × 4?'
+    sl.append(std('learn',Q,ST('4 is 2 × 2',('So double, then double again',b.BLUE)),[],["Let's work out 6 times 4. Look at the 4. It is 2 times 2. So to multiply by 4, we double, then double again."]))
+    sl.append(std('learn',Q,ST('Double 6 = 12',('Now double 12',b.BLUE)),[],["First, double 6. That is 12. Now we double again."]))
+    sl.append(std('learn',Q,ST('Double 6 = 12','Double 12 = 24',('6 × 4 = 24',G)),[],["Double 12 is 24. So 6 times 4 is 24."]))
+    sl.append(std('learn','What is 7 × 8?',ST('8 is 2 × 2 × 2','Double 7 = 14','Double 14 = 28','Double 28 = 56'),[('7 × 8 = 56',G)],["For the 8 times table, we double three times. Double 7 is 14. Double 14 is 28. Double 28 is 56. So 7 times 8 is 56."]))
+    sl.append(std('ex','What is 9 × 4?',ST('Double 9 = 18','Double 18 = 36',('9 × 4 = 36',G)),[],["Let's try another one. What is 9 times 4? Double 9 is 18. Double 18 is 36. The answer is 36."]))
+    sl.append(std('ex','What is 48 ÷ 4?',ST('Half of 48 = 24','Half of 24 = 12',('48 ÷ 4 = 12',G)),[],["Now a division. What is 48 divided by 4? Halve, then halve again. Half of 48 is 24. Half of 24 is 12. The answer is 12."]))
+    sl.append(std('turn','What is 8 × 4?',ST('Double 8 = 16','Double 16 = 32',y0=330),[('Answer: 32',G)],["Now it's your turn. What is 8 times 4? Think about it.","The answer is 32. Double 8 is 16, and double 16 is 32."],think=True))
+    sl.append(std('turn','What is 36 ÷ 4?',ST('Half of 36 = 18','Half of 18 = 9',y0=330),[('Answer: 9',G)],["Here is another one. What is 36 divided by 4? Think about it.","The answer is 9. Half of 36 is 18, and half of 18 is 9."],think=True))
+    sl.append(real2('Pencils','Pencils come in packs of 4. How many pencils are in 7 packs?','7 × 4 = ?','28','Double 7 is 14, and double 14 is 28'))
+    sl.append(real2('Egg boxes','An egg box holds 8 eggs. How many eggs are in 6 boxes?','6 × 8 = ?','48','Double 6 is 12, then 24, then 48'))
+    sl.append(real2('Sharing sweets','24 sweets are shared equally between 4 children. How many does each child get?','24 ÷ 4 = ?','6','Half of 24 is 12, and half of 12 is 6'))
+    sl.append(real2('Stickers','64 stickers are put into 8 equal rows. How many are in each row?','64 ÷ 8 = ?','8','Half of 64 is 32, then 16, then 8'))
+    sl.append(mis2('Mistake 1: doubling only once',ST('6 × 4','Double 6 = 12'),'Many students may double once and write 12','4 is 2 × 2, so double twice','6 × 4 = 24',"Let's look at some common mistakes. Many students may double once and write 12. But 4 is 2 times 2, so we must double twice. The answer is 24."))
+    sl.append(mis2('Mistake 2: halving only once',ST('48 ÷ 4','Half of 48 = 24'),'Many students may halve once and write 24','Dividing by 4 means halving twice','48 ÷ 4 = 12',"Many students may halve once and write 24. But dividing by 4 means halving twice. The answer is 12."))
+    sl.append(mis2('Mistake 3: stopping early for the 8 times table',ST('7 × 8','Double, double, double'),'Many students may double only twice and write 28','8 is 2 × 2 × 2, so double three times','7 × 8 = 56',"Many students may double only twice and write 28. But 8 is 2 times 2 times 2, so we double three times. The answer is 56."))
+    sl.append(mk_recap('Doubling and halving',['Double twice to multiply by 4','Double three times to multiply by 8','Halve twice to divide by 4','Halve three times to divide by 8'],"Double twice to multiply by 4. Double three times to multiply by 8. Halve twice to divide by 4, and halve three times to divide by 8."))
+    return sl
+def L2():
+    sl=[]
+    sl.append(welcome('Multiplying by multiples of ten','Multiplying and dividing','how to multiply by 10, 20, 30 and so on'))
+    sl.append(std('learn','Let’s remember: multiplying by 10',ST(('7 × 10 = 70',G),('Each digit moves 1 place left',INK)),[],["Let's remember something first. To multiply by 10, each digit moves one place to the left. So 7 times 10 is 70."]))
+    sl.append(std('learn','Let’s remember: the 3 times table',ST(('6 × 3 = 18',G)),[],["We also need our times tables. 6 times 3 is 18."]))
+    Q='What is 6 × 30?'
+    sl.append(std('learn',Q,ST('30 is 3 × 10',('So 6 × 30 = 6 × 3 × 10',b.BLUE)),[],["Let's work out 6 times 30. The number 30 is 3 times 10. So 6 times 30 is the same as 6 times 3, times 10."]))
+    sl.append(std('learn',Q,ST('6 × 3 = 18',('Now multiply by 10',b.BLUE)),[],["First, 6 times 3 is 18. Now we multiply by 10."]))
+    sl.append(std('learn',Q,v_hto(['1','8','0'],blocks=False,hs=0.3,ds=0.6,ps=None),[('18 × 10 = 180',INK)],["18 times 10 means 18 tens, which is 180. The digits move one place to the left, and a zero holds the ones place."]))
+    sl.append(std('learn',Q,ST('6 × 3 = 18','18 × 10 = 180',('6 × 30 = 180',G)),[],["So 6 times 30 is 180."]))
+    sl.append(std('ex','What is 4 × 50?',ST('4 × 5 = 20','20 × 10 = 200',('4 × 50 = 200',G)),[],["Let's try another one. What is 4 times 50? 4 times 5 is 20. 20 times 10 is 200. The answer is 200."]))
+    sl.append(std('ex','What is 7 × 20?',ST('7 × 2 = 14','14 × 10 = 140',('7 × 20 = 140',G)),[],["What is 7 times 20? 7 times 2 is 14. 14 times 10 is 140. The answer is 140."]))
+    sl.append(std('turn','What is 8 × 30?',ST('8 × 3 = 24','24 × 10 = 240',y0=330),[('Answer: 240',G)],["Now it's your turn. What is 8 times 30? Think about it.","The answer is 240. 8 times 3 is 24, and 24 times 10 is 240."],think=True))
+    sl.append(std('turn','What is 9 × 60?',ST('9 × 6 = 54','54 × 10 = 540',y0=330),[('Answer: 540',G)],["Here is another one. What is 9 times 60? Think about it.","The answer is 540. 9 times 6 is 54, and 54 times 10 is 540."],think=True))
+    sl.append(real2('Sweets','There are 6 bags with 30 sweets in each. How many sweets are there?','6 × 30 = ?','180','6 × 3 = 18, then × 10'))
+    sl.append(real2('Chairs','A hall has 5 rows with 40 chairs in each. How many chairs are there?','5 × 40 = ?','200','5 × 4 = 20, then × 10'))
+    sl.append(real2('Stickers','A teacher has 7 sheets with 20 stickers on each. How many stickers is that?','7 × 20 = ?','140','7 × 2 = 14, then × 10'))
+    sl.append(real2('Pens','A box holds 60 pens. How many pens are in 4 boxes?','4 × 60 = ?','240','4 × 6 = 24, then × 10'))
+    sl.append(mis2('Mistake 1: forgetting the zero',ST('6 × 30','6 × 3 = 18'),'Many students may lose the zero and write 18','30 is 3 tens, so multiply by 10 as well','6 × 30 = 180',"Let's look at some common mistakes. Many students may lose the zero and write 18. But 30 is 3 tens, so we must multiply by 10 as well. The answer is 180."))
+    sl.append(mis2('Mistake 2: adding too many zeros',ST('6 × 30','6 × 3 = 18'),'Many students may add two zeros and write 1800','Only multiply by 10 once','6 × 30 = 180',"Many students may add two zeros and write 1800. But we only multiply by 10 once, so only one zero is added. The answer is 180."))
+    sl.append(mis2('Mistake 3: adding instead of multiplying',ST('6 × 30','Multiply, do not add'),'Many students may add 6 and 30 and write 36','The sign is times, so multiply','6 × 30 = 180',"Many students may add 6 and 30 and write 36. But the sign is times, so we multiply. The answer is 180."))
+    sl.append(mk_recap('Multiplying by multiples of ten',['Multiply by the digit first, like 6 × 3','Then multiply the answer by 10','Each digit moves one place to the left','Use a zero to hold the ones place'],"Multiply by the digit first. Then multiply the answer by 10. Each digit moves one place to the left, and a zero holds the ones place."))
+    return sl
+def L3():
+    sl=[]
+    sl.append(welcome('Multiplying a two-digit number','Multiplying and dividing','how to multiply a two-digit number by a one-digit number by partitioning'))
+    sl.append(std('learn','Let’s remember: partitioning',ST(('23 = 20 + 3',G)),[],["Let's remember something first. We can split, or partition, a number. 23 is 20 plus 3."]))
+    sl.append(std('learn','Let’s remember: tens times a digit',ST(('2 × 4 = 8',INK),('20 × 4 = 80',G)),[],["We can also multiply tens. 2 times 4 is 8, so 20 times 4 is 80."]))
+    Q='What is 23 × 4?'
+    sl.append(std('learn',Q,ST('Partition 23',('23 = 20 + 3',b.BLUE)),[],["Let's work out 23 times 4. First, partition 23 into 20 plus 3."]))
+    sl.append(std('learn',Q,ST('20 × 4 = 80','3 × 4 = 12'),[],["Now multiply each part by 4. 20 times 4 is 80. 3 times 4 is 12."]))
+    sl.append(std('learn',Q,ST('80 + 12 = 92'),[('Add the two answers',INK)],["Now add the two answers together. 80 plus 12 is 92."]))
+    sl.append(std('learn',Q,ST('20 × 4 = 80','3 × 4 = 12','80 + 12 = 92',('23 × 4 = 92',G)),[],["So 23 times 4 is 92. Partition, multiply each part, then add."]))
+    sl.append(std('ex','What is 34 × 3?',ST('30 × 3 = 90','4 × 3 = 12','90 + 12 = 102',('34 × 3 = 102',G)),[],["Let's try another one. What is 34 times 3? 30 times 3 is 90. 4 times 3 is 12. 90 plus 12 is 102. The answer is 102."]))
+    sl.append(std('ex','What is 52 × 6?',ST('50 × 6 = 300','2 × 6 = 12','300 + 12 = 312',('52 × 6 = 312',G)),[],["What is 52 times 6? 50 times 6 is 300. 2 times 6 is 12. 300 plus 12 is 312. The answer is 312."]))
+    sl.append(std('turn','What is 41 × 5?',ST('40 × 5 = 200','1 × 5 = 5','200 + 5 = 205',y0=330),[('Answer: 205',G)],["Now it's your turn. What is 41 times 5? Think about it.","The answer is 205. 40 times 5 is 200, 1 times 5 is 5, and 200 plus 5 is 205."],think=True))
+    sl.append(std('turn','What is 27 × 3?',ST('20 × 3 = 60','7 × 3 = 21','60 + 21 = 81',y0=330),[('Answer: 81',G)],["Here is another one. What is 27 times 3? Think about it.","The answer is 81. 20 times 3 is 60, 7 times 3 is 21, and 60 plus 21 is 81."],think=True))
+    sl.append(real2('Boxes','There are 5 boxes with 24 crayons in each. How many crayons are there?','5 × 24 = ?','120','5 × 20 = 100 and 5 × 4 = 20, so 100 + 20'))
+    sl.append(real2('Buses','6 buses each carry 32 children. How many children is that?','6 × 32 = ?','192','6 × 30 = 180 and 6 × 2 = 12, so 180 + 12'))
+    sl.append(real2('Shelves','4 shelves each hold 26 books. How many books is that?','4 × 26 = ?','104','4 × 20 = 80 and 4 × 6 = 24, so 80 + 24'))
+    sl.append(real2('Packs','3 packs each hold 45 cards. How many cards is that?','3 × 45 = ?','135','3 × 40 = 120 and 3 × 5 = 15, so 120 + 15'))
+    sl.append(mis2('Mistake 1: multiplying only the tens',ST('23 × 4','20 × 4 = 80'),'Many students may only multiply the 20 and write 80','Multiply the 3 as well, then add','23 × 4 = 92',"Let's look at some common mistakes. Many students may only multiply the 20 and write 80. But we must multiply the 3 as well, and then add. The answer is 92."))
+    sl.append(mis2('Mistake 2: forgetting the zero',ST('23 × 4','2 × 4 = 8, 3 × 4 = 12'),'Many students may multiply 2 × 4 = 8 and add 12 to get 20','The 2 is really 20, so the answer is 80','80 + 12 = 92',"Many students may multiply 2 times 4 to get 8, and add 12 to get 20. But the 2 is really 20, so 20 times 4 is 80. Then 80 plus 12 is 92."))
+    sl.append(mis2('Mistake 3: not adding the parts',ST('80','12'),'Many students may leave the answer as 80 and 12','Add the two parts together','80 + 12 = 92',"Many students may leave the answer as 80 and 12. But we must add the two parts together. 80 plus 12 is 92."))
+    sl.append(mk_recap('Multiplying a two-digit number',['Partition into tens and ones','Multiply each part','Add the two answers together','Check with an estimate'],"Partition the number into tens and ones. Multiply each part. Add the two answers together. Then check with an estimate."))
+    return sl
+def L4():
+    sl=[]
+    sl.append(welcome('Using known facts','Multiplying and dividing','how to use a fact we know to work out new facts'))
+    sl.append(std('learn','Let’s remember: arrays',v_array(3,4,label='3 rows of 4 = 12',lab_at=2.5),[],["Let's remember something first. An array shows rows of equal size. Here are 3 rows of 4. That is 12 altogether."]))
+    sl.append(std('learn','Let’s remember: turning the array',v_array(4,3,label='4 rows of 3 = 12',lab_at=2.5),[],["If we turn it, there are 4 rows of 3. It is still 12. The order does not change the answer."]))
+    Q='If 6 × 7 = 42, what else do we know?'
+    sl.append(std('learn',Q,ST('6 × 7 = 42',('7 × 6 = 42',G)),[],["Let's use one fact to find others. We know 6 times 7 is 42. We can change the order. 7 times 6 is also 42."]))
+    sl.append(std('learn',Q,ST('6 × 7 = 42','42 ÷ 7 = 6',('42 ÷ 6 = 7',G)),[],["We can also divide. 42 divided by 7 is 6, and 42 divided by 6 is 7. Multiplying and dividing are linked."]))
+    sl.append(std('learn','What is 6 × 8?',ST('6 × 7 = 42',('6 × 8 is 1 more group of 6',b.BLUE)),[],["Now let's find a new fact. What is 6 times 8? We know 6 times 7 is 42. 6 times 8 is just 1 more group of 6."]))
+    sl.append(std('learn','What is 6 × 8?',ST('6 × 7 = 42','42 + 6 = 48',('6 × 8 = 48',G)),[],["So we add 6 to 42. 42 plus 6 is 48. 6 times 8 is 48."]))
+    sl.append(std('ex','We know 5 × 8 = 40',ST('8 × 5 = 40','40 ÷ 8 = 5',('40 ÷ 5 = 8',G)),[],["Let's try another one. We know 5 times 8 is 40. So 8 times 5 is 40. 40 divided by 8 is 5, and 40 divided by 5 is 8."]))
+    sl.append(std('ex','We know 7 × 7 = 49. What is 7 × 8?',ST('7 × 7 = 49','49 + 7 = 56',('7 × 8 = 56',G)),[],["We know 7 times 7 is 49. What is 7 times 8? Add 1 more group of 7. 49 plus 7 is 56. The answer is 56."]))
+    sl.append(std('turn','We know 9 × 4 = 36. What is 36 ÷ 4?',ST('9 × 4 = 36','36 ÷ 4 = 9',y0=330),[('Answer: 9',G)],["Now it's your turn. We know 9 times 4 is 36. What is 36 divided by 4? Think about it.","The answer is 9. Multiplication and division are linked."],think=True))
+    sl.append(std('turn','We know 6 × 6 = 36. What is 6 × 7?',ST('6 × 6 = 36','36 + 6 = 42',y0=330),[('Answer: 42',G)],["Here is another one. We know 6 times 6 is 36. What is 6 times 7? Think about it.","The answer is 42. Add 1 more group of 6 to 36."],think=True))
+    sl.append(real2('Sweet packets','A packet has 4 sweets. Ali knows 9 × 4 = 36. How many sweets are in 4 packets of 9?','4 × 9 = ?','36','Changing the order does not change the answer'))
+    sl.append(real2('Sharing','Lena knows 8 × 3 = 24. She shares 24 apples between 3 children. How many each?','24 ÷ 3 = ?','8','24 ÷ 3 = 8 because 8 × 3 = 24'))
+    sl.append(real2('Seats','A row has 8 seats and 8 × 6 = 48. How many seats are in 7 rows?','8 × 7 = ?','56','48 + 8 = 56, one more row of 8'))
+    sl.append(real2('Tiles','Sam knows 7 × 5 = 35. How many tiles are in 5 rows of 7?','5 × 7 = ?','35','Changing the order does not change the answer'))
+    sl.append(mis2('Mistake 1: thinking the order matters',ST('6 × 7 = 42','7 × 6 = ?'),'Many students may think 7 × 6 is different from 6 × 7','Both are 42 because the order does not matter','7 × 6 = 42',"Let's look at some common mistakes. Many students may think 7 times 6 is different from 6 times 7. But both are 42, because the order does not matter."))
+    sl.append(mis2('Mistake 2: adding the wrong number',ST('6 × 7 = 42','6 × 8 = ?'),'Many students may add 8 to 42 and write 50','6 × 8 is one more group of 6, so add 6','42 + 6 = 48',"Many students may add 8 to 42 and write 50. But 6 times 8 is one more group of 6, so we add 6. The answer is 48."))
+    sl.append(mis2('Mistake 3: dividing the wrong way round',ST('6 × 7 = 42','42 ÷ 6 = ?'),'Many students may think 42 ÷ 6 is 6','Use the fact: 7 × 6 = 42','42 ÷ 6 = 7',"Many students may think 42 divided by 6 is 6. But we use the fact that 7 times 6 is 42. So 42 divided by 6 is 7."))
+    sl.append(mk_recap('Using known facts',['Changing the order does not change the answer','Multiplying and dividing are linked','Use a known fact to find a new one','Add or take away one group to move to a nearby fact'],"Changing the order does not change the answer. Multiplying and dividing are linked. We can use a known fact to find a new one, by adding or taking away one group."))
+    return sl

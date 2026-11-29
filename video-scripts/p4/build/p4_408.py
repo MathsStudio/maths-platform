@@ -1,0 +1,93 @@
+from p4h import *
+def L1():
+    sl=[]
+    sl.append(welcome('Tessellation','Shape and position','how shapes can fit together with no gaps or overlaps'))
+    sl.append(std('learn','Let’s remember: shapes',v_shapes([('rect','Rectangle',0),('tri','Triangle',0)],marks=False),[],["Let's remember something first. A rectangle has 4 sides. A triangle has 3 sides."]))
+    sl.append(std('learn','Let’s remember: gaps and overlaps',ST('A gap is an empty space','An overlap is a shape on top of another'),[],["We also need two words. A gap is an empty space between shapes. An overlap is when one shape sits on top of another."]))
+    Q='What is tessellation?'
+    sl.append(std('learn',Q,v_tess('square'),[('Squares fit together with no gaps',G)],["Let's look at squares. They fit together like floor tiles. There are no gaps, and no overlaps."]))
+    sl.append(std('learn',Q,v_tess('square'),[('Tessellation: no gaps and no overlaps',INK)],["When shapes fit together with no gaps and no overlaps, we say they tessellate. This pattern is called a tessellation."]))
+    sl.append(std('learn','Do circles tessellate?',v_tess('circle',gap_at=2.5),[('Circles leave gaps',INK)],["Now let's try circles. They leave gaps between them. The red shapes show the gaps."]))
+    sl.append(std('learn','Do circles tessellate?',v_tess('circle',gap_at=0.0),[('Circles do not tessellate',G),('Squares do tessellate',G)],["So circles do not tessellate, because there are gaps. But squares do tessellate."]))
+    sl.append(std('ex','Do triangles tessellate?',v_tess('tri'),[('Triangles fit with no gaps',INK),('Yes, triangles tessellate',G)],["Let's try another one. Do triangles tessellate? These triangles fit together with no gaps and no overlaps. Yes, they do."]))
+    sl.append(std('ex','Do hexagons tessellate?',v_tess('hex'),[('Hexagons fit with no gaps',INK),('Yes, hexagons tessellate',G)],["Do hexagons tessellate? A hexagon has 6 sides. They fit together like a honeycomb, with no gaps. Yes, they do."]))
+    sl.append(std('turn','Do circles tessellate?',v_tess('circle',gap_at='ta'),[('Answer: No, there are gaps',G)],["Now it's your turn. Do circles tessellate? Think about it.","The answer is no. Circles leave gaps between them."],think=True))
+    sl.append(std('turn','Which shape leaves gaps: squares or circles?',v_tess('square',at=1e9),[('Answer: circles',G)],["Here is another one. Which shape leaves gaps, squares or circles? Think about it.","The answer is circles. Squares fit together with no gaps."],think=True))
+    sl.append(real2('Floor','A bathroom floor is covered with square tiles. Do the tiles tessellate?','Square tiles?','Yes','They fit with no gaps and no overlaps'))
+    sl.append(real2('Honeycomb','A bee makes honeycomb from hexagons. Do hexagons tessellate?','Hexagons?','Yes','They fit together with no gaps'))
+    sl.append(real2('Bricks','A wall is built from rectangle bricks. Do rectangles tessellate?','Rectangles?','Yes','They fit with no gaps'))
+    sl.append(real2('Coins','Round coins are put side by side on a table. Do circles tessellate?','Circles?','No','They leave gaps'))
+    sl.append(mis2('Mistake 1: ignoring gaps',v_tess('circle',gap_at=0.0),'Many students may say circles tessellate because they touch','Touching is not enough: there are gaps','Circles do not tessellate',"Let's look at some common mistakes. Many students may say circles tessellate, because they touch. But touching is not enough. There are gaps, so circles do not tessellate."))
+    sl.append(mis2('Mistake 2: allowing overlaps',ST('Shapes cannot overlap'),'Many students may let the shapes overlap','Shapes must not sit on top of each other','No gaps and no overlaps',"Many students may let the shapes overlap. But shapes must not sit on top of each other. A tessellation has no gaps and no overlaps."))
+    sl.append(mis2('Mistake 3: thinking every shape tessellates',v_tess('circle',gap_at=0.0),'Many students may think every shape tessellates','Some shapes, like circles, leave gaps','Check each shape',"Many students may think every shape tessellates. But some shapes, like circles, leave gaps. We must check each shape."))
+    sl.append(mk_recap('Tessellation',['Tessellation means shapes fit together','There are no gaps','There are no overlaps','Squares, triangles and hexagons tessellate, but circles do not'],"Tessellation means shapes fit together. There are no gaps, and no overlaps. Squares, triangles and hexagons tessellate, but circles do not."))
+    return sl
+def L2():
+    sl=[]
+    sl.append(welcome('Grid references','Shape and position','how to find and describe a square on a grid'))
+    sl.append(std('learn','Let’s remember: across and up',ST('Across is sideways','Up is towards the top'),[],["Let's remember something first. Across means sideways. Up means towards the top."]))
+    sl.append(std('learn','Let’s remember: letters and numbers',ST('Letters: A, B, C, D, E, F','Numbers: 1, 2, 3, 4, 5'),[],["On a grid, we use letters and numbers to name each square."]))
+    Q='What is the grid reference of the star?'
+    sl.append(std('learn',Q,v_gridref(marks=[('C',3,'★',0.5,None)]),[('The star is in column C and row 3',INK)],["Let's find the grid reference of the star. Here is a grid with letters across the bottom, and numbers up the side."]))
+    sl.append(std('learn',Q,v_gridref(marks=[('C',3,'★',0.0,None)]),[('Step 1: go across to the letter C',INK)],["Step 1. Go across to find the letter. The star is above the letter C."]))
+    sl.append(std('learn',Q,v_gridref(marks=[('C',3,'★',0.0,None)]),[('Step 2: go up to the number 3',INK)],["Step 2. Go up to find the number. The star is level with the number 3."]))
+    sl.append(std('learn',Q,v_gridref(marks=[('C',3,'★',0.0,None)]),[('Letter first, then number: C3',G)],["We always write the letter first, then the number. The grid reference is C3."]))
+    sl.append(std('ex','What is the grid reference of the star?',v_gridref(marks=[('E',2,'★',0.0,None)]),[('Across to E, up to 2',INK),('The grid reference is E2',G)],["Let's try another one. Go across to E, then up to 2. The grid reference is E2."]))
+    sl.append(std('ex','Find the square B4',v_gridref(marks=[('B',4,'B4',1.5,None)]),[('Across to B, up to 4',INK)],["Now let's find a square from its reference. Find B4. Go across to B, then up to 4. Here it is."]))
+    sl.append(std('turn','What is the grid reference of the star?',v_gridref(marks=[('F',5,'★',0.0,None)]),[('Answer: F5',G)],["Now it's your turn. What is the grid reference of the star? Think about it.","The answer is F5. Across to F, and up to 5."],think=True))
+    sl.append(std('turn','Find the square D1',v_gridref(marks=[('D',1,'D1','ta',None)]),[('Answer: across to D, up to 1',G)],["Here is another one. Find the square D1. Think about it.","The answer is the square at the bottom, under the letter D. Across to D, and up to 1."],think=True))
+    sl.append(real2('Treasure map','A treasure map has the treasure at B3. Which letter do you go across to?','B3','B','Letter first: across to B, then up to 3'))
+    sl.append(real2('Street map','A park is at D2 on a map. Which number do you go up to?','D2','2','Across to D, then up to 2'))
+    sl.append(real2('Seating plan','Mia sits at C4. Which column is she in?','C4','C','The letter is the column'))
+    sl.append(real2('Game board','A counter is at E5. Write the letter first, then the number.','E5','E5','Across to E, then up to 5'))
+    sl.append(mis2('Mistake 1: number before letter',v_gridref(marks=[('C',3,'★',0.0,None)]),'Many students may write the number first and say 3C','Always write the letter first, then the number','C3',"Let's look at some common mistakes. Many students may write the number first, and say 3C. But we always write the letter first, then the number. The answer is C3."))
+    sl.append(mis2('Mistake 2: counting from the top',v_gridref(marks=[('C',3,'★',0.0,None)]),'Many students may count the rows from the top and say C3 is higher up','Rows are numbered from the bottom','Row 1 is at the bottom',"Many students may count the rows from the top. But rows are numbered from the bottom. Row 1 is at the bottom."))
+    sl.append(mis2('Mistake 3: counting lines',v_gridref(marks=[('C',3,'★',0.0,None)]),'Many students may count the lines instead of the squares','The letters and numbers name the squares','Look at the square',"Many students may count the lines instead of the squares. But the letters and numbers name the squares. Look at the square itself."))
+    sl.append(mk_recap('Grid references',['Letters go across the grid','Numbers go up the grid','Go across first, then up','Write the letter first, then the number'],"Letters go across the grid. Numbers go up the grid. Go across first, then up. Write the letter first, then the number."))
+    return sl
+def L3():
+    sl=[]
+    sl.append(welcome('Right angles','Shape and position','how to spot a right angle, a square corner, and that it is a quarter turn'))
+    sl.append(std('learn','Let’s remember: a whole turn',ST('A whole turn goes all the way round','Half a turn is 2 quarters'),[],["Let's remember something first. A whole turn goes all the way round. Half a turn is 2 quarter turns."]))
+    sl.append(std('learn','Let’s remember: corners',v_shapes([('rect','Rectangle',0)],marks=False),[('Shapes have corners',INK)],["Many shapes have corners. A rectangle has 4 corners."]))
+    Q='What is a right angle?'
+    sl.append(std('learn',Q,v_shapes([('quarter','A quarter turn',0)]),[('A right angle is a quarter turn',INK)],["Let's learn about right angles. A right angle is a quarter turn, which is a quarter of the way round."]))
+    sl.append(std('learn',Q,v_shapes([('rect','Rectangle',1)]),[('A right angle looks like a square corner',INK)],["A right angle looks like the corner of a square. We mark it with a small square, shown in red."]))
+    sl.append(std('learn','Which shapes have right angles?',v_shapes([('rect','4 right angles',1),('rtri','1 right angle',1),('tri','No right angles',1)],y=430),[],["Look at these three shapes. A rectangle has 4 right angles. This triangle has 1 right angle. This triangle has no right angles."]))
+    sl.append(std('learn','Which shapes have right angles?',ST('Check each corner','Is it a square corner?',('Then it is a right angle',G)),[],["To check, look at each corner. If it is a square corner, it is a right angle."]))
+    sl.append(std('ex','How many right angles does a rectangle have?',v_shapes([('rect','Rectangle',1)]),[('All 4 corners are square corners',INK),('4 right angles',G)],["Let's try another one. How many right angles does a rectangle have? All 4 corners are square corners. So it has 4 right angles."]))
+    sl.append(std('ex','Does this triangle have a right angle?',v_shapes([('rtri','Triangle',1)]),[('One corner is a square corner',INK),('Yes, 1 right angle',G)],["Does this triangle have a right angle? One corner is a square corner. Yes, it has 1 right angle."]))
+    sl.append(std('turn','How many right angles does a square have?',ST('A square has 4 square corners',y0=330),[('Answer: 4',G)],["Now it's your turn. How many right angles does a square have? Think about it.","The answer is 4. All 4 corners of a square are right angles."],think=True))
+    sl.append(std('turn','Does this triangle have a right angle?',v_shapes([('tri','Triangle',0)]),[('Answer: No',G)],["Here is another one. Does this triangle have a right angle? Think about it.","The answer is no. None of its corners is a square corner."],think=True))
+    sl.append(real2('A book','The corner of a book is a square corner. Is it a right angle?','Corner of a book','Yes','A square corner is a right angle'))
+    sl.append(real2('A door','Where the door meets the floor makes a square corner. Is it a right angle?','Door and floor','Yes','A square corner is a right angle'))
+    sl.append(real2('A clock','At 3 o’clock, the two hands make a square corner. What kind of angle is it?','3 o’clock','Right angle','The minute hand points to 12 and the hour hand to 3'))
+    sl.append(real2('A turn','You turn a quarter of the way round. What angle is that?','Quarter turn','Right angle','A quarter turn is a right angle'))
+    sl.append(mis2('Mistake 1: thinking every corner is a right angle',v_shapes([('tri','No right angles',0)]),'Many students may think every corner is a right angle','Only a square corner is a right angle','Check each corner',"Let's look at some common mistakes. Many students may think every corner is a right angle. But only a square corner is a right angle. We must check each corner."))
+    sl.append(mis2('Mistake 2: mixing up a quarter and a half turn',v_shapes([('quarter','A quarter turn',0)]),'Many students may think a right angle is a half turn','A right angle is a quarter turn','Quarter, not half',"Many students may think a right angle is a half turn. But a right angle is a quarter turn."))
+    sl.append(mis2('Mistake 3: missing a right angle',v_shapes([('rect','Rectangle',1)]),'Many students may say a rectangle has only 2 right angles','All 4 corners are right angles','4 right angles',"Many students may say a rectangle has only 2 right angles. But all 4 corners are right angles."))
+    sl.append(mk_recap('Right angles',['A right angle is a square corner','A right angle is a quarter turn','A rectangle and a square have 4 right angles','Check each corner of a shape'],"A right angle is a square corner. A right angle is a quarter turn. A rectangle and a square have 4 right angles. Always check each corner of a shape."))
+    return sl
+def L4():
+    sl=[]
+    sl.append(welcome('Compass points','Shape and position','how to use North, East, South and West to give directions'))
+    sl.append(std('learn','Let’s remember: quarter turns',ST('A quarter turn is a right angle','4 quarter turns make a whole turn'),[],["Let's remember something first. A quarter turn is a right angle. 4 quarter turns make a whole turn."]))
+    sl.append(std('learn','Let’s remember: clockwise',ST('Clockwise goes the way clock hands move','Left to right across the top'),[],["Clockwise means turning the way the hands of a clock move."]))
+    Q='What are the four compass points?'
+    sl.append(std('learn',Q,v_compass(),[('North, East, South and West',INK)],["Let's learn the compass points. The four main points are North, East, South and West. We write them as N, E, S and W."]))
+    sl.append(std('learn',Q,v_compass(arrow=('N',0.5)),[('North is at the top',G)],["North is at the top of the compass."]))
+    sl.append(std('learn',Q,v_compass(arrow=('E',0.5)),[('East is to the right, South is down, West is left',G)],["East is to the right. South is at the bottom. West is on the left. They go clockwise, N, E, S, W."]))
+    sl.append(std('learn','Turn a quarter turn clockwise from North',v_compass(arrow=('E',2.5)),[('North → East',G)],["Now let's turn. If we face North and turn a quarter turn clockwise, we face East."]))
+    sl.append(std('ex','What is opposite to East?',v_compass(arrow=('W',1.5)),[('Opposite East is West',G)],["Let's try another one. What is opposite to East? Directly across the compass is West."]))
+    sl.append(std('ex','Face South. Turn a quarter turn clockwise.',v_compass(arrow=('W',1.5)),[('South → West',G)],["Face South, and turn a quarter turn clockwise. We are now facing West."]))
+    sl.append(std('turn','What is opposite to South?',v_compass(arrow=('N','ta')),[('Answer: North',G)],["Now it's your turn. What is opposite to South? Think about it.","The answer is North."],think=True))
+    sl.append(std('turn','Face West. Turn a quarter turn clockwise.',v_compass(arrow=('N','ta')),[('Answer: North',G)],["Here is another one. Face West and turn a quarter turn clockwise. Which way are we facing? Think about it.","The answer is North."],think=True))
+    sl.append(real2('Treasure','Walk 3 steps North, then 2 steps East. Which way did you turn?','North → East','Clockwise','A quarter turn clockwise from North is East'))
+    sl.append(real2('Weather vane','A wind comes from the West. Which direction is that on the compass?','Wind from?','West','West is on the left'))
+    sl.append(real2('School map','The playground is North of the hall. Which direction is the hall from the playground?','Opposite of North','South','South is opposite to North'))
+    sl.append(real2('Robot','A robot faces East and turns a quarter turn clockwise. Which way does it face?','East → ?','South','East turns clockwise to South'))
+    sl.append(mis2('Mistake 1: mixing East and West',v_compass(arrow=('W',0.0)),'Many students may point to the left for East','East is on the right, West is on the left','East is right',"Let's look at some common mistakes. Many students may point to the left for East. But East is on the right, and West is on the left."))
+    sl.append(mis2('Mistake 2: turning the wrong way',v_compass(arrow=('W',0.0)),'Many students may turn anticlockwise and say North to West','Clockwise from North is East','North → East',"Many students may turn anticlockwise, and say West. But clockwise from North is East."))
+    sl.append(mis2('Mistake 3: wrong opposite',v_compass(arrow=('E',0.0)),'Many students may say the opposite of North is East','Opposite is directly across: South','North and South are opposite',"Many students may say the opposite of North is East. But opposite means directly across the compass. The opposite of North is South."))
+    sl.append(mk_recap('Compass points',['The four points are North, East, South and West','They go clockwise: N, E, S, W','North and South are opposite, East and West are opposite','A quarter turn clockwise moves to the next point'],"The four points are North, East, South and West. They go clockwise. North and South are opposite, and East and West are opposite. A quarter turn clockwise moves to the next point."))
+    return sl
