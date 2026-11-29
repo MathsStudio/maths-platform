@@ -18,7 +18,7 @@
 
   H.imgPlayer = function (host, ep, meta) {
     meta = meta || { q: 0, of: 1 };
-    var TT = (BT.QT && BT.QT[ep.title]) || ep.title, chunks = ep.imgs.map(function (c) { return { say: c.say, a: c.start, b: c.end }; });
+    var TT = (BT.QT && BT.QT[ep.title]) || ep.title, chunks = ep.imgs.map(function (c) { return { say: c.say, a: c.start, b: c.end, think: !!c.think }; });
     function seen(j) { return meta.n && H.isDone ? H.isDone(meta.n, 'w' + j) : false; }
     function markSeen() {
       if (!meta.n || !H.markDone || seen(meta.q)) return;
@@ -40,7 +40,10 @@
     var root = host.querySelector('.gp'), frame = root.querySelector('.gp-frame'), stage = root.querySelector('.gpi');
     var pb = root.querySelector('[data-p]'), bar = root.querySelector('.gp-prog i'), cnt = root.querySelector('.gp-cnt'), note = root.querySelector('[data-note]');
     var idx = 0, playing = false, token = 0, timer = null, shown = -1, vid = document.createElement('video');
-    vid.muted = true; vid.setAttribute('playsinline', ''); vid.preload = 'auto'; vid.src = ep.video; vid.setAttribute('aria-label', 'Lesson animation'); stage.appendChild(vid);
+    vid.muted = true; vid.setAttribute('playsinline', ''); vid.preload = 'auto'; vid.setAttribute('aria-label', 'Lesson animation'); stage.appendChild(vid);
+    /* the whole animation is loaded first, so jumping to any step always works (no range requests needed) */
+    var blobUrl = null;
+    try { fetch(ep.video).then(function (r) { return r.blob(); }).then(function (bl) { blobUrl = URL.createObjectURL(bl); vid.src = blobUrl; }).catch(function () { vid.src = ep.video; }); } catch (e) { vid.src = ep.video; }
     function setPb(t) {
       var fp = root.querySelector('.gp-fpp'), on = t === 'Pause';
       if (fp) { fp.setAttribute('aria-label', on ? 'Pause' : 'Play'); fp.innerHTML = '<span aria-hidden="true">' + (on ? '❚❚' : '▶') + '</span> ' + (on ? 'Pause' : 'Play'); }
@@ -86,27 +89,62 @@
       var b = document.createElement('button'); b.type = 'button'; b.className = 'gp-end'; b.textContent = 'Next lesson →';
       b.addEventListener('click', nextLesson); frame.appendChild(b);
     }
+    /* The animation follows the voice: its speed is matched to how fast the voice is speaking, word by word,
+       so the highlights come when they are spoken. The 5 second think countdown always runs in real time. */
     function say(i) {
-      shown = i; var my = ++token; clearTimeout(timer); var c = chunks[i], vDone = false, sDone = false, fin = false;
+      shown = i; var my = ++token; clearTimeout(timer); var c = chunks[i], speechDone = false, atSb = false, vDone = false, fin = false, started = false, noVoice = !okVoice, poll = null, t0 = 0;
+      var sb = c.think ? c.b - 5 : c.b, span = Math.max(0.3, sb - c.a), text = (S.speakable ? S.speakable(c.say) : c.say);
       bar.style.width = ((i + 1) / chunks.length * 100) + '%'; cnt.textContent = (i + 1) + ' / ' + chunks.length;
       var old = frame.querySelector('.gp-end'); if (old) old.remove();
+      function rate(r) { try { vid.playbackRate = Math.max(0.25, Math.min(4, r)); } catch (e) { /* ignore */ } }
+      function play() { var pr = vid.play(); if (pr && pr.catch) pr.catch(function () {}); }
       function next() {
         if (my !== token || !playing || !root.isConnected || fin) return; fin = true;
         root.classList.remove('gp-talk'); clearInterval(poll);
         if (i + 1 < chunks.length) { idx = i + 1; timer = setTimeout(function () { if (my === token && playing && root.isConnected) say(idx); }, 150); }
         else { markSeen(); playing = false; idx = 0; setPb('Watch again'); endCard(); }
       }
-      function check() { if (vDone && sDone) next(); }
-      seek(c.a); var pr = vid.play(); if (pr && pr.catch) pr.catch(function () {});
-      var poll = setInterval(function () {
-        if (my !== token) { clearInterval(poll); return; }
-        if (!vDone && vid.currentTime >= c.b) { vDone = true; vid.pause(); seek(c.b); check(); }
-      }, 40);
-      root.classList.add('gp-talk');
-      var ok = okVoice && H.speakStory(c.say, function () { sDone = true; check(); });
-      if (!ok) { sDone = true; check(); }
+      function onEnd() {
+        if (speechDone) return; speechDone = true;
+        if (atSb) { rate(1); if (c.think && vid.paused) play(); } else rate(4);
+      }
+      function begin() {
+        if (started || my !== token) return; started = true; t0 = Date.now(); play();
+      }
+      function go1() {
+        if (my !== token) return;
+        seek(c.a); vid.pause();
+        var words = text.split(/\s+/).length, ur = Math.min(1.1, (H.rateCur ? H.rateCur() : 1) * 0.82), d0 = words / (2.6 * ur);
+        rate(noVoice ? 1 : span / d0);
+        poll = setInterval(function () {
+          if (my !== token) { clearInterval(poll); return; }
+          var cur = vid.currentTime;
+          if (!atSb && started && cur >= sb - 0.02) { atSb = true; if (!speechDone && !noVoice) vid.pause(); else { rate(1); if (vid.paused) play(); } }
+          if (atSb && speechDone) {
+            if (!c.think) { vDone = true; vid.pause(); clearInterval(poll); next(); }
+            else if (cur >= c.b - 0.02) { vDone = true; vid.pause(); clearInterval(poll); next(); }
+          }
+        }, 40);
+        root.classList.add('gp-talk');
+        if (noVoice) { speechDone = true; begin(); return; }
+        try {
+          speechSynthesis.cancel();
+          var ut = new SpeechSynthesisUtterance(text); ut.lang = 'en-GB'; ut.rate = ur; ut.pitch = 1.02;
+          var v = H.pickVoice ? H.pickVoice() : null; if (v) { ut.voice = v; ut.lang = v.lang; }
+          ut.onstart = function () { begin(); };
+          ut.onboundary = function (ev) {
+            if (my !== token || speechDone || !started) return;
+            var f = (ev.charIndex || 0) / Math.max(1, text.length), e = (Date.now() - t0) / 1000;
+            if (f > 0.1 && e > 0.5 && !atSb) { var rem = e / f - e; rate((sb - vid.currentTime) / Math.max(0.3, rem)); if (vid.paused) play(); }
+          };
+          ut.onend = onEnd; ut.onerror = onEnd;
+          speechSynthesis.speak(ut);
+          setTimeout(function () { begin(); }, 1500);
+        } catch (e) { speechDone = true; begin(); }
+      }
+      if (vid.readyState >= 1) go1(); else vid.addEventListener('loadedmetadata', function h() { vid.removeEventListener('loadedmetadata', h); go1(); });
     }
-    function stop() { token++; clearTimeout(timer); playing = false; try { vid.pause(); } catch (e) { /* ignore */ } root.classList.remove('gp-talk'); try { if (okVoice) speechSynthesis.cancel(); } catch (e) { /* ignore */ } setPb(idx > 0 ? 'Keep watching' : 'Play the lesson'); }
+    function stop() { token++; clearTimeout(timer); playing = false; try { vid.pause(); vid.playbackRate = 1; } catch (e) { /* ignore */ } root.classList.remove('gp-talk'); try { if (okVoice) speechSynthesis.cancel(); } catch (e) { /* ignore */ } setPb(idx > 0 ? 'Keep watching' : 'Play the lesson'); }
     function go(i) { var was = playing; stop(); idx = Math.max(0, Math.min(chunks.length - 1, i)); if (was) { playing = true; setPb('Pause'); cur = { stop: stop }; say(idx); } else show(idx); }
     pb.addEventListener('click', function () { if (playing) { stop(); return; } cur = { stop: stop }; playing = true; setPb('Pause'); say(idx); });
     root.querySelector('[data-b]').addEventListener('click', function () { go(idx - 1); });
