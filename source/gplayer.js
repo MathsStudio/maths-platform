@@ -158,8 +158,6 @@
 
   H.gifPlayer = function (host, ep, meta) {
     meta = meta || { q: 0, of: 1 };
-    /* slide-picture lessons (gplayer_img.js) */
-    if (ep.imgs && H.imgPlayer) { H.imgPlayer(host, ep, meta); return; }
     /* a First level story with a film script plays as a cartoon (fl_film.js) */
     if (ep.film && H.flFilm) { var fs = H.flFilm(host, ep, meta); if (fs) { current = { stop: fs }; return; } }
     var TT = D(ep.title), FLM = !!ep.fl, slides = [{ title: true, steps: [{ say: FLM ? (ep.intro || ('Today we are going to learn: ' + TT)) : TT + ' In this lesson, we will learn ' + (ep.goal || '') }] }];
