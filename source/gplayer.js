@@ -346,6 +346,20 @@
       el.style.zoom = ''; var room = P.classList.contains('flx-plain') ? P : el;
       var r = Math.min(1, (room.clientWidth - (room === P ? 40 : 0)) / Math.max(1, el.scrollWidth), (room.clientHeight - (room === P ? 40 : 0)) / Math.max(1, el.scrollHeight));
       if (r < 0.98) el.style.zoom = Math.max(0.35, r * 0.97).toFixed(3);
+      /* a picture centred in a box that is too small spills out at both ends (scrollHeight cannot see the top part), so check
+         what the picture really covers and shrink until all of it fits inside the box. Both are scaled alike, so the ratio is exact. */
+      if (P.closest('.gp.narrow')) {
+        /* portrait phones only: the tanks are stretched to the full width while the loose stars stay small; draw both at their real size, then fit everything */
+        Array.prototype.forEach.call(el.querySelectorAll('svg[style*="max-width:260px"]'), function (g) { g.style.setProperty('max-width', '260px', 'important'); });
+        Array.prototype.forEach.call(el.querySelectorAll('[style*="max-width:200px"]'), function (g) { g.style.maxWidth = '260px'; });
+      for (var it = 0; it < 6; it++) {
+        var er = el.getBoundingClientRect(), t1 = 1e9, b1 = -1e9, l1 = 1e9, r1 = -1e9;
+        Array.prototype.forEach.call(el.children, function (c) { var b = c.getBoundingClientRect(); if (!b.width && !b.height) return; t1 = Math.min(t1, b.top); b1 = Math.max(b1, b.bottom); l1 = Math.min(l1, b.left); r1 = Math.max(r1, b.right); });
+        var uh = b1 - t1, uw = r1 - l1; if (!(uh > 0 && uw > 0 && er.height > 0 && er.width > 0)) break;
+        var f2 = Math.min(er.height / uh, er.width / uw); if (f2 >= 0.99) break;
+        el.style.zoom = Math.max(0.15, (parseFloat(el.style.zoom) || 1) * f2 * 0.96).toFixed(3);
+      }
+      }
     }
     /* fractions written in a picture are shown big and stacked (top over bottom), like in a book */
     function stackFracs(root) { var w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null), nodes = [], n;
