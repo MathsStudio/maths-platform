@@ -74676,9 +74676,7 @@ window.WARM_BANK[853] = {
     var pb = root.querySelector('[data-p]'), bar = root.querySelector('.gp-prog i'), cnt = root.querySelector('.gp-cnt'), note = root.querySelector('[data-note]');
     var idx = 0, playing = false, token = 0, timer = null, shown = -1, vid = document.createElement('video');
     vid.muted = true; vid.setAttribute('playsinline', ''); vid.preload = 'auto'; vid.setAttribute('aria-label', 'Lesson animation'); stage.appendChild(vid);
-    /* the whole animation is loaded first, so jumping to any step always works (no range requests needed) */
-    var blobUrl = null;
-    try { fetch(ep.video).then(function (r) { return r.blob(); }).then(function (bl) { blobUrl = URL.createObjectURL(bl); vid.src = blobUrl; }).catch(function () { vid.src = ep.video; }); } catch (e) { vid.src = ep.video; }
+    vid.src = ep.video;   /* same-site file: the page's security policy only allows media from the site itself */
     function setPb(t) {
       var fp = root.querySelector('.gp-fpp'), on = t === 'Pause';
       if (fp) { fp.setAttribute('aria-label', on ? 'Pause' : 'Play'); fp.innerHTML = '<span aria-hidden="true">' + (on ? '❚❚' : '▶') + '</span> ' + (on ? 'Pause' : 'Play'); }
@@ -74748,12 +74746,13 @@ window.WARM_BANK[853] = {
       }
       function go1() {
         if (my !== token) return;
-        seek(c.a); vid.pause();
+        seek(c.a); started = true; t0 = Date.now(); play();
         var words = text.split(/\s+/).length, ur = Math.min(1.1, (H.rateCur ? H.rateCur() : 1) * 0.82), d0 = words / (2.6 * ur);
         rate(noVoice ? 1 : span / d0);
         poll = setInterval(function () {
           if (my !== token) { clearInterval(poll); return; }
           var cur = vid.currentTime;
+          if (!atSb && vid.paused) play();   /* never let the animation sit still while the lesson is playing */
           if (!atSb && started && cur >= sb - 0.02) { atSb = true; if (!speechDone && !noVoice) vid.pause(); else { rate(1); if (vid.paused) play(); } }
           if (atSb && speechDone) {
             if (!c.think) { vDone = true; vid.pause(); clearInterval(poll); next(); }
@@ -74766,7 +74765,7 @@ window.WARM_BANK[853] = {
           speechSynthesis.cancel();
           var ut = new SpeechSynthesisUtterance(text); ut.lang = 'en-GB'; ut.rate = ur; ut.pitch = 1.02;
           var v = H.pickVoice ? H.pickVoice() : null; if (v) { ut.voice = v; ut.lang = v.lang; }
-          ut.onstart = function () { begin(); };
+          ut.onstart = function () { t0 = Date.now(); };
           ut.onboundary = function (ev) {
             if (my !== token || speechDone || !started) return;
             var f = (ev.charIndex || 0) / Math.max(1, text.length), e = (Date.now() - t0) / 1000;
@@ -74774,7 +74773,6 @@ window.WARM_BANK[853] = {
           };
           ut.onend = onEnd; ut.onerror = onEnd;
           speechSynthesis.speak(ut);
-          setTimeout(function () { begin(); }, 1500);
         } catch (e) { speechDone = true; begin(); }
       }
       if (vid.readyState >= 1) go1(); else vid.addEventListener('loadedmetadata', function h() { vid.removeEventListener('loadedmetadata', h); go1(); });
