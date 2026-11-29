@@ -18,7 +18,7 @@
 
   H.imgPlayer = function (host, ep, meta) {
     meta = meta || { q: 0, of: 1 };
-    var TT = (BT.QT && BT.QT[ep.title]) || ep.title, chunks = ep.imgs.map(function (c) { return { say: c.say, a: c.start, b: c.end, think: !!c.think }; });
+    var TT = (BT.QT && BT.QT[ep.title]) || ep.title, chunks = ep.imgs.map(function (c) { return { say: c.say, a: 0, b: Math.max(0.3, c.end - c.start), think: !!c.think }; });
     function seen(j) { return meta.n && H.isDone ? H.isDone(meta.n, 'w' + j) : false; }
     function markSeen() {
       if (!meta.n || !H.markDone || seen(meta.q)) return;
@@ -39,9 +39,18 @@
       '<p class="note" style="margin:0" data-note></p></div>';
     var root = host.querySelector('.gp'), frame = root.querySelector('.gp-frame'), stage = root.querySelector('.gpi');
     var pb = root.querySelector('[data-p]'), bar = root.querySelector('.gp-prog i'), cnt = root.querySelector('.gp-cnt'), note = root.querySelector('[data-note]');
-    var idx = 0, playing = false, token = 0, timer = null, shown = -1, vid = document.createElement('video');
-    vid.muted = true; vid.setAttribute('playsinline', ''); vid.preload = 'auto'; vid.setAttribute('aria-label', 'Lesson animation'); stage.appendChild(vid);
-    vid.src = ep.video;   /* same-site file: the page's security policy only allows media from the site itself */
+    var idx = 0, playing = false, token = 0, timer = null, shown = -1, vid = null, pool = [];
+    /* Each part is its own short clip (no jumping about inside one long file, which some servers cannot do), and the next clip is loaded in advance. */
+    var base = ep.video.replace(/\.mp4$/, '');
+    for (var pi = 0; pi < 2; pi++) { var el = document.createElement('video'); el.muted = true; el.setAttribute('playsinline', ''); el.preload = 'auto'; el.setAttribute('aria-label', 'Lesson animation'); el.style.display = 'none'; el.__i = -1; stage.appendChild(el); pool.push(el); }
+    function useClip(i) {
+      var el = pool[i % 2], o = pool[(i + 1) % 2];
+      if (el.__i !== i) { el.__i = i; el.src = base + '/' + i + '.mp4'; }
+      o.pause(); o.style.display = 'none'; el.style.display = 'block'; vid = el;
+      if (i + 1 < chunks.length && o.__i !== i + 1) { o.__i = i + 1; o.src = base + '/' + (i + 1) + '.mp4'; }
+      return el;
+    }
+    useClip(0);
     function setPb(t) {
       var fp = root.querySelector('.gp-fpp'), on = t === 'Pause';
       if (fp) { fp.setAttribute('aria-label', on ? 'Pause' : 'Play'); fp.innerHTML = '<span aria-hidden="true">' + (on ? '❚❚' : '▶') + '</span> ' + (on ? 'Pause' : 'Play'); }
@@ -72,9 +81,9 @@
     document.addEventListener('fullscreenchange', function () { if (!document.fullscreenElement && root.classList.contains('full')) root.classList.remove('full'); });
 
     function seek(t) { try { vid.currentTime = Math.max(0, t); } catch (e) { /* not ready yet */ } }
-    vid.addEventListener('loadedmetadata', function () { if (shown >= 0 && !playing) seek(chunks[shown].b - 0.05); });
     function show(i) {
-      shown = i; seek(chunks[i].b - 0.05);
+      shown = i; var el = useClip(i), t = Math.max(0, chunks[i].b - 0.05);
+      if (el.readyState >= 1) seek(t); else el.addEventListener('loadedmetadata', function h() { el.removeEventListener('loadedmetadata', h); if (shown === i && !playing) { vid = el; seek(t); } });
       bar.style.width = ((i + 1) / chunks.length * 100) + '%'; cnt.textContent = (i + 1) + ' / ' + chunks.length;
     }
     function nextLesson() {
@@ -90,7 +99,7 @@
     /* The animation follows the voice: its speed is matched to how fast the voice is speaking, word by word,
        so the highlights come when they are spoken. The 5 second think countdown always runs in real time. */
     function say(i) {
-      shown = i; var my = ++token; clearTimeout(timer); var c = chunks[i], speechDone = false, atSb = false, vDone = false, fin = false, started = false, noVoice = !okVoice, poll = null, t0 = 0;
+      shown = i; var my = ++token; useClip(i); clearTimeout(timer); var c = chunks[i], speechDone = false, atSb = false, vDone = false, fin = false, started = false, noVoice = !okVoice, poll = null, t0 = 0;
       var sb = c.think ? c.b - 5 : c.b, span = Math.max(0.3, sb - c.a), text = (S.speakable ? S.speakable(c.say) : c.say);
       bar.style.width = ((i + 1) / chunks.length * 100) + '%'; cnt.textContent = (i + 1) + ' / ' + chunks.length;
       var old = frame.querySelector('.gp-end'); if (old) old.remove();
@@ -111,17 +120,18 @@
       }
       function go1() {
         if (my !== token) return;
-        seek(c.a); started = true; t0 = Date.now(); play();
+        if (vid.currentTime > 0.02) seek(0); started = true; t0 = Date.now(); play();
         var words = text.split(/\s+/).length, ur = Math.min(1.1, (H.rateCur ? H.rateCur() : 1) * 0.82), d0 = words / (2.6 * ur);
         rate(noVoice ? 1 : span / d0);
         poll = setInterval(function () {
           if (my !== token) { clearInterval(poll); return; }
           var cur = vid.currentTime;
-          if (!atSb && vid.paused) play();   /* never let the animation sit still while the lesson is playing */
-          if (!atSb && started && cur >= sb - 0.02) { atSb = true; if (!speechDone && !noVoice) vid.pause(); else { rate(1); if (vid.paused) play(); } }
+          var ended = vid.ended;
+          if (!atSb && !ended && vid.paused) play();   /* never let the animation sit still while the lesson is playing */
+          if (!atSb && started && (ended || cur >= sb - 0.02)) { atSb = true; if (!speechDone && !noVoice) vid.pause(); else { rate(1); if (vid.paused) play(); } }
           if (atSb && speechDone) {
             if (!c.think) { vDone = true; vid.pause(); clearInterval(poll); next(); }
-            else if (cur >= c.b - 0.02) { vDone = true; vid.pause(); clearInterval(poll); next(); }
+            else if (ended || cur >= c.b - 0.02) { vDone = true; vid.pause(); clearInterval(poll); next(); }
           }
         }, 40);
         root.classList.add('gp-talk');
