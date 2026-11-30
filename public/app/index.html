@@ -74674,12 +74674,12 @@ window.WARM_BANK[853] = {
       '<div class="gp-vs"><label>Voice <select data-vv></select></label><label>Reading speed <select data-vr><option value="0.8">Slower</option><option value="1">Normal</option><option value="1.2">Faster</option></select></label></div>' +
       '<p class="note" style="margin:0" data-note></p></div>';
     var root = host.querySelector('.gp'), frame = root.querySelector('.gp-frame'), stage = root.querySelector('.gpi');
-    var pb = root.querySelector('[data-p]'), seek = root.querySelector('.gp-seek'), cnt = root.querySelector('.gp-cnt'), note = root.querySelector('[data-note]');
+    var pb = root.querySelector('[data-p]'), seekBar = root.querySelector('.gp-seek'), cnt = root.querySelector('.gp-cnt'), note = root.querySelector('[data-note]');
     var cum = [0], dragging = false;
     chunks.forEach(function (c, j) { cum.push(cum[j] + Math.max(0.3, c.b - c.a)); });
     var total = cum[chunks.length] || 1;
     function fmt(x) { x = Math.max(0, Math.round(x)); return Math.floor(x / 60) + ':' + ('0' + (x % 60)).slice(-2); }
-    function showTime(x) { cnt.textContent = fmt(x) + ' / ' + fmt(total); if (!dragging) seek.value = Math.round(Math.min(1, x / total) * 1000); }
+    function showTime(x) { cnt.textContent = fmt(x) + ' / ' + fmt(total); if (!dragging) seekBar.value = Math.round(Math.min(1, x / total) * 1000); }
     function partAt(x) { for (var j = chunks.length - 1; j >= 0; j--) if (x >= cum[j] - 0.001) return j; return 0; }
     var idx = 0, playing = false, token = 0, timer = null, shown = -1, vid = null, pool = [];
     /* Each part is its own short clip (no jumping about inside one long file, which some servers cannot do), and the next clip is loaded in advance. */
@@ -74693,7 +74693,7 @@ window.WARM_BANK[853] = {
       o.pause();
       /* Show the new clip only once its first picture is ready, so there is never a blank flash between parts. */
       if (el.readyState >= 2 || !prevEl || prevEl === el) { o.style.display = 'none'; el.style.display = 'block'; }
-      else { var h = function () { el.removeEventListener('loadeddata', h); if (vid === el) { o.style.display = 'none'; el.style.display = 'block'; } }; el.addEventListener('loadeddata', h); }
+      else { var done = false, h = function () { if (done) return; done = true; el.removeEventListener('loadeddata', h); el.removeEventListener('playing', h); if (vid === el) { o.style.display = 'none'; el.style.display = 'block'; } }; el.addEventListener('loadeddata', h); el.addEventListener('playing', h); setTimeout(h, 400); }
       vid = el;
       if (i + 1 < chunks.length && o.__i !== i + 1) { o.__i = i + 1; o.src = base + '/' + (i + 1) + '.mp4'; }
       for (var w = i + 2; w <= i + 5; w++) warm(w);
@@ -74769,13 +74769,13 @@ window.WARM_BANK[853] = {
       }
       function go1() {
         if (my !== token) return;
-        if (vid.currentTime > 0.02) seek(0); started = true; t0 = Date.now(); play();
+        if (vid.currentTime > 0.02) seek(0); started = true; t0 = Date.now(); var tStart = Date.now(); play();
         var words = text.split(/\s+/).length, ur = Math.min(1.1, (H.rateCur ? H.rateCur() : 1) * 0.82), d0 = words / (2.6 * ur);
         rate(noVoice ? 1 : span / d0);
         poll = setInterval(function () {
           if (my !== token) { clearInterval(poll); return; }
           var cur = vid.currentTime;
-          if (!dragging) showTime(cum[i] + Math.max(0, Math.min(c.b - c.a, cur - c.a)));
+          if (!dragging) showTime(cum[i] + Math.max(0, Math.min(c.b - c.a, (Date.now() - tStart) / 1000)));
           var ended = vid.ended;
           if (!atSb && !ended && vid.paused) play();   /* never let the animation sit still while the lesson is playing */
           if (!atSb && started && (ended || cur >= sb - 0.02)) { atSb = true; if (!speechDone && !noVoice) vid.pause(); else { rate(1); if (vid.paused) play(); } }
@@ -74800,13 +74800,13 @@ window.WARM_BANK[853] = {
           speechSynthesis.speak(ut);
         } catch (e) { speechDone = true; begin(); }
       }
-      if (vid.readyState >= 2) go1(); else vid.addEventListener('loadeddata', function h() { vid.removeEventListener('loadeddata', h); go1(); });
+      if (vid.readyState >= 1) go1(); else vid.addEventListener('loadedmetadata', function h() { vid.removeEventListener('loadedmetadata', h); go1(); });
     }
     function stop() { token++; clearTimeout(timer); playing = false; try { vid.pause(); vid.playbackRate = 1; } catch (e) { /* ignore */ } root.classList.remove('gp-talk'); try { if (okVoice) speechSynthesis.cancel(); } catch (e) { /* ignore */ } setPb(idx > 0 ? 'Keep watching' : 'Play the lesson'); }
     function go(i) { var was = playing; stop(); idx = Math.max(0, Math.min(chunks.length - 1, i)); if (was) { playing = true; setPb('Pause'); cur = { stop: stop }; say(idx); } else show(idx); }
     pb.addEventListener('click', function () { if (playing) { stop(); return; } cur = { stop: stop }; playing = true; setPb('Pause'); say(idx); });
-    seek.addEventListener('input', function () { dragging = true; cnt.textContent = fmt(seek.value / 1000 * total) + ' / ' + fmt(total); });
-    seek.addEventListener('change', function () { var x = seek.value / 1000 * total; dragging = false; go(partAt(x)); });
+    seekBar.addEventListener('input', function () { dragging = true; cnt.textContent = fmt(seekBar.value / 1000 * total) + ' / ' + fmt(total); });
+    seekBar.addEventListener('change', function () { var x = seekBar.value / 1000 * total; dragging = false; go(partAt(x)); });
     root.querySelector('[data-nl]').addEventListener('click', nextLesson);
     root.querySelector('[data-r]').addEventListener('click', function () { stop(); idx = 0; shown = -1; cur = { stop: stop }; playing = true; setPb('Pause'); say(0); });
     host.querySelectorAll('[data-q]').forEach(function (bt) { bt.addEventListener('click', function () {
