@@ -74663,9 +74663,9 @@ window.WARM_BANK[853] = {
     '.gp-rot{display:none;position:absolute;left:max(12px,env(safe-area-inset-left));top:max(12px,env(safe-area-inset-top));z-index:2;width:44px;height:44px;padding:0;border-radius:50%;border:0;background:#fff;color:#221a3a;font:700 26px system-ui,sans-serif;align-items:center;justify-content:center;box-shadow:0 2px 10px rgba(0,0,0,.3);cursor:pointer}.gp.full .gp-rot{display:flex}',
     '.gp.full.rot .gp-frame{inset:auto;top:0;left:0;width:100vh;height:100vw;transform-origin:top left;transform:translateX(100vw) rotate(90deg)}',
     '@supports(height:100dvh){.gp.full.rot .gp-frame{width:100dvh;height:100dvw;transform:translateX(100dvw) rotate(90deg)}}',
-    '.gp-seek{flex:1 1 160px;min-width:0;height:28px;margin:0;accent-color:#881cd6;cursor:pointer;touch-action:none}',
+    '.gp-br{flex:0 0 100%;height:0;margin:0;padding:0}.gp-seek{flex:1 1 160px;min-width:0;height:28px;margin:0;accent-color:#881cd6;cursor:pointer;touch-action:none}',
     '.gp-ctl .gp-cnt{white-space:nowrap}.gp-ctl [data-l] .gp-ic{display:inline!important}',
-    '@media (max-width:600px){.gp-ctl .gp-seek{grid-column:1/-1;width:100%;height:34px}.gp-ctl .gp-cnt{grid-column:1/-1;text-align:right;font-size:15px}.gp-ctl{grid-template-columns:2fr repeat(5,1fr)!important}}',
+    '@media (max-width:600px){.gp-br{display:none}.gp-ctl .gp-seek{grid-column:1/-1;width:100%;height:34px}.gp-ctl .gp-cnt{grid-column:1/-1;text-align:right;font-size:15px}.gp-ctl{grid-template-columns:2fr repeat(5,1fr)!important}}',
     ''
   ].join('\n');
   document.head.appendChild(css);
@@ -74688,7 +74688,7 @@ window.WARM_BANK[853] = {
       '<button class="btn ghost" type="button" data-nl aria-label="Next lesson"><span class="gp-ic" aria-hidden="true">⏭</span><span class="gp-tx">Next lesson ⏭</span></button>' +
       '<button class="btn ghost" type="button" data-l aria-label="Landscape video"><span class="gp-ic" aria-hidden="true" style="font-size:22px">⟳</span></button>' +
       '<button class="btn ghost" type="button" data-f aria-label="Full screen"><span class="gp-ic" aria-hidden="true">⛶</span><span class="gp-tx">Full screen</span></button>' +
-      '<input class="gp-seek" type="range" min="0" max="1000" value="0" step="1" aria-label="Video position"><span class="gp-cnt">0:00 / 0:00</span></div>' +
+      '<span class="gp-br"></span><input class="gp-seek" type="range" min="0" max="1000" value="0" step="1" aria-label="Video position"><span class="gp-cnt">0:00 / 0:00</span></div>' +
       '<div class="gp-vs"><label>Voice <select data-vv></select></label><label>Reading speed <select data-vr><option value="0.8">Slower</option><option value="1">Normal</option><option value="1.2">Faster</option></select></label></div>' +
       '<p class="note" style="margin:0" data-note></p></div>';
     var root = host.querySelector('.gp'), frame = root.querySelector('.gp-frame'), stage = root.querySelector('.gpi');
