@@ -13,6 +13,18 @@
 
   function rnd(a, b) { return a + Math.floor(Math.random() * (b - a + 1)); }
   function pick(a) { return a[rnd(0, a.length - 1)]; }
+  function accOf(fin) {
+    var s = String(fin || '').replace(/\.$/, ''); if (s.indexOf('=') >= 0) s = s.split('=').pop();
+    s = s.replace(/^\s*(the answer is|answer:?)\s*/i, '').trim();
+    var r = /^(\d[\d,]*)\s*(?:r|rem|remainder)\s*(\d+)$/i.exec(s); if (r) return { kind: 'divr', answer: r[1].replace(/,/g, '') + ' r ' + r[2] };
+    var f = /^(\d+ )?\d+\/\d+$/.exec(s); if (f) return { kind: 'frac', answer: s };
+    s = s.replace(/^[A-Za-z ]{3,24}:\s*(?=[£$€]?\d)/, '');
+    var m = /^[£$€]?\s*([−-]?\d[\d,]*(?:\.\d+)?)\s*(?:[^\d\s=+×÷−-][^\d=+×÷]{0,24})?$/.exec(s);
+    if (m) return { answer: m[1].replace(/,/g, '').replace(/−/g, '-') };
+    if (/^[A-Za-z]{3,14}$/.test(s)) return { kind: 'text', answer: s };
+    if (/^\d[\d,.]*(?:, \d[\d,.]*){2,7}$/.test(s)) return { kind: 'text', answer: s };
+    return null;
+  }
   function plain(h) { return String(h == null ? '' : h).replace(/<[^>]*>/g, '').replace(/\s+/g, ' ').trim(); }
   function sentences(t) { return String(t || '').split(/(?<=[.!?])\s+(?=[A-Z0-9£−(])/).map(function (x) { return x.trim(); }).filter(Boolean); }
   function say(t) { return '<p class="say" style="margin:0">' + t + '</p>'; }
@@ -78,7 +90,7 @@
         host.innerHTML = (vis ? '<div class="visual" style="max-width:340px;margin:0 auto;width:100%">' + vis + '</div>' : '') + say(OPEN_A[(offset + k) % OPEN_A.length]) +
           (s.say || []).map(say).join('') + tag('Let’s work some out together') + say('Press <b>Show step</b> and I will take you through it one step at a time.') +
           card('', 'w0');
-        var fin = s.ex ? plain(s.ex.final).replace(/\.$/, '') : '', firstEx = s.ex ? { q: s.ex.q, pic: '', steps: s.ex.steps, answer: 'The answer is ' + plain(s.ex.final) + '.', accept: /^[\d,.\s−-]+$/.test(fin) ? { answer: fin.replace(/,/g, '').replace(/−/g, '-') } : null } : null;
+        var fin = s.ex ? plain(s.ex.final).replace(/\.$/, '') : '', firstEx = s.ex ? { q: s.ex.q, pic: '', steps: s.ex.steps, answer: 'The answer is ' + plain(s.ex.final) + '.', accept: accOf(fin) } : null;
         worked(host.querySelector('#w0'), mixFor(n, tags.slice(0, 4), firstEx), true);
       }
     };
