@@ -49,7 +49,7 @@
     /* Natural pacing: a short rest after every sentence, and a longer one when the slide changes
        (the new slide appears first, then a moment later the voice starts). */
     function slideChg(j) { return j + 1 < chunks.length && chunks[j + 1].sl !== chunks[j].sl; }
-    function restAfter(j) { return j + 1 >= chunks.length ? 0 : (slideChg(j) ? 1.3 : 0.8); }
+    function restAfter(j) { return j + 1 >= chunks.length ? 0 : (slideChg(j) ? 1.8 : 0.8); }
     chunks.forEach(function (c, j) { cum.push(cum[j] + Math.max(0.3, c.b - c.a) + restAfter(j)); });
     var total = cum[chunks.length] || 1;
     function fmt(x) { x = Math.max(0, Math.round(x)); return Math.floor(x / 60) + ':' + ('0' + (x % 60)).slice(-2); }
@@ -159,7 +159,7 @@
             if (!alive()) { clearInterval(tick); return; }
             if (chg) {
               useClip(i + 1);
-              timer = setTimeout(function () { clearInterval(tick); if (alive()) say(idx); }, 900);
+              timer = setTimeout(function () { clearInterval(tick); if (alive()) say(idx); }, 1400);
             } else { clearInterval(tick); say(idx); }
           }, chg ? 400 : 800);
         }
