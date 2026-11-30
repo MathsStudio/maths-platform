@@ -74659,7 +74659,7 @@ window.WARM_BANK[853] = {
 
   H.imgPlayer = function (host, ep, meta) {
     meta = meta || { q: 0, of: 1 };
-    var TT = (BT.QT && BT.QT[ep.title]) || ep.title, chunks = ep.imgs.map(function (c) { return { say: c.say, a: 0, b: Math.max(0.3, c.end - c.start), think: !!c.think }; });
+    var TT = (BT.QT && BT.QT[ep.title]) || ep.title, chunks = ep.imgs.map(function (c) { return { say: c.say, a: 0, b: Math.max(0.3, c.end - c.start), think: !!c.think, sl: c.sl }; });
     function seen(j) { return meta.n && H.isDone ? H.isDone(meta.n, 'w' + j) : false; }
     function markSeen() {
       if (!meta.n || !H.markDone || seen(meta.q)) return;
@@ -74681,12 +74681,16 @@ window.WARM_BANK[853] = {
     var root = host.querySelector('.gp'), frame = root.querySelector('.gp-frame'), stage = root.querySelector('.gpi');
     var pb = root.querySelector('[data-p]'), seekBar = root.querySelector('.gp-seek'), cnt = root.querySelector('.gp-cnt'), note = root.querySelector('[data-note]');
     var cum = [0], dragging = false;
-    chunks.forEach(function (c, j) { cum.push(cum[j] + Math.max(0.3, c.b - c.a)); });
+    /* Natural pacing: a short rest after every sentence, and a longer one when the slide changes
+       (the new slide appears first, then a moment later the voice starts). */
+    function slideChg(j) { return j + 1 < chunks.length && chunks[j + 1].sl !== chunks[j].sl; }
+    function restAfter(j) { return j + 1 >= chunks.length ? 0 : (slideChg(j) ? 1.3 : 0.8); }
+    chunks.forEach(function (c, j) { cum.push(cum[j] + Math.max(0.3, c.b - c.a) + restAfter(j)); });
     var total = cum[chunks.length] || 1;
     function fmt(x) { x = Math.max(0, Math.round(x)); return Math.floor(x / 60) + ':' + ('0' + (x % 60)).slice(-2); }
     function showTime(x) { cnt.textContent = fmt(x) + ' / ' + fmt(total); if (!dragging) seekBar.value = Math.round(Math.min(1, x / total) * 1000); }
     function partAt(x) { for (var j = chunks.length - 1; j >= 0; j--) if (x >= cum[j] - 0.001) return j; return 0; }
-    var idx = 0, playing = false, token = 0, timer = null, shown = -1, vid = null, pool = [];
+    var tick = null, idx = 0, playing = false, token = 0, timer = null, shown = -1, vid = null, pool = [];
     /* Each part is its own short clip (no jumping about inside one long file, which some servers cannot do), and the next clip is loaded in advance. */
     var base = ep.video.replace(/\.mp4$/, '');
     for (var pi = 0; pi < 2; pi++) { var el = document.createElement('video'); el.muted = true; el.setAttribute('playsinline', ''); el.preload = 'auto'; el.setAttribute('aria-label', 'Lesson animation'); el.style.display = 'none'; el.__i = -1; stage.appendChild(el); pool.push(el); }
@@ -74781,7 +74785,19 @@ window.WARM_BANK[853] = {
       function next() {
         if (my !== token || !playing || !root.isConnected || fin) return; fin = true;
         root.classList.remove('gp-talk'); clearInterval(poll);
-        if (i + 1 < chunks.length) { idx = i + 1; timer = setTimeout(function () { if (my === token && playing && root.isConnected) say(idx); }, 150); }
+        if (i + 1 < chunks.length) {
+          idx = i + 1; var chg = slideChg(i), tp = Date.now(), dd = Math.max(0.3, c.b - c.a);
+          clearInterval(tick);
+          tick = setInterval(function () { if (!dragging) showTime(Math.min(cum[i + 1], cum[i] + dd + (Date.now() - tp) / 1000)); }, 200);
+          var alive = function () { return my === token && playing && root.isConnected; };
+          timer = setTimeout(function () {
+            if (!alive()) { clearInterval(tick); return; }
+            if (chg) {
+              useClip(i + 1);
+              timer = setTimeout(function () { clearInterval(tick); if (alive()) say(idx); }, 900);
+            } else { clearInterval(tick); say(idx); }
+          }, chg ? 400 : 800);
+        }
         else { markSeen(); playing = false; idx = 0; setPb('Watch again'); endCard(); }
       }
       function onEnd() {
@@ -74826,7 +74842,7 @@ window.WARM_BANK[853] = {
       }
       if (vid.readyState >= 1) go1(); else vid.addEventListener('loadedmetadata', function h() { vid.removeEventListener('loadedmetadata', h); go1(); });
     }
-    function stop() { token++; clearTimeout(timer); playing = false; try { vid.pause(); vid.playbackRate = 1; } catch (e) { /* ignore */ } root.classList.remove('gp-talk'); try { if (okVoice) speechSynthesis.cancel(); } catch (e) { /* ignore */ } setPb(idx > 0 ? 'Keep watching' : 'Play the lesson'); }
+    function stop() { token++; clearTimeout(timer); clearInterval(tick); playing = false; try { vid.pause(); vid.playbackRate = 1; } catch (e) { /* ignore */ } root.classList.remove('gp-talk'); try { if (okVoice) speechSynthesis.cancel(); } catch (e) { /* ignore */ } setPb(idx > 0 ? 'Keep watching' : 'Play the lesson'); }
     function go(i) { var was = playing; stop(); idx = Math.max(0, Math.min(chunks.length - 1, i)); if (was) { playing = true; setPb('Pause'); cur = { stop: stop }; say(idx); } else show(idx); }
     pb.addEventListener('click', function () { if (playing) { stop(); return; } cur = { stop: stop }; playing = true; setPb('Pause'); say(idx); });
     seekBar.addEventListener('input', function () { dragging = true; cnt.textContent = fmt(seekBar.value / 1000 * total) + ' / ' + fmt(total); });
