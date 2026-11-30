@@ -43,11 +43,18 @@
     /* Each part is its own short clip (no jumping about inside one long file, which some servers cannot do), and the next clip is loaded in advance. */
     var base = ep.video.replace(/\.mp4$/, '');
     for (var pi = 0; pi < 2; pi++) { var el = document.createElement('video'); el.muted = true; el.setAttribute('playsinline', ''); el.preload = 'auto'; el.setAttribute('aria-label', 'Lesson animation'); el.style.display = 'none'; el.__i = -1; stage.appendChild(el); pool.push(el); }
+    var warmed = {};
+    function warm(j) { if (j >= chunks.length || warmed[j] || !window.fetch) return; warmed[j] = 1; try { fetch(base + '/' + j + '.mp4').catch(function () {}); } catch (e) { /* ignore */ } }
     function useClip(i) {
-      var el = pool[i % 2], o = pool[(i + 1) % 2];
+      var el = pool[i % 2], o = pool[(i + 1) % 2], prevEl = vid;
       if (el.__i !== i) { el.__i = i; el.src = base + '/' + i + '.mp4'; }
-      o.pause(); o.style.display = 'none'; el.style.display = 'block'; vid = el;
+      o.pause();
+      /* Show the new clip only once its first picture is ready, so there is never a blank flash between parts. */
+      if (el.readyState >= 2 || !prevEl || prevEl === el) { o.style.display = 'none'; el.style.display = 'block'; }
+      else { var h = function () { el.removeEventListener('loadeddata', h); if (vid === el) { o.style.display = 'none'; el.style.display = 'block'; } }; el.addEventListener('loadeddata', h); }
+      vid = el;
       if (i + 1 < chunks.length && o.__i !== i + 1) { o.__i = i + 1; o.src = base + '/' + (i + 1) + '.mp4'; }
+      for (var w = i + 2; w <= i + 5; w++) warm(w);
       return el;
     }
     useClip(0);
@@ -150,7 +157,7 @@
           speechSynthesis.speak(ut);
         } catch (e) { speechDone = true; begin(); }
       }
-      if (vid.readyState >= 1) go1(); else vid.addEventListener('loadedmetadata', function h() { vid.removeEventListener('loadedmetadata', h); go1(); });
+      if (vid.readyState >= 2) go1(); else vid.addEventListener('loadeddata', function h() { vid.removeEventListener('loadeddata', h); go1(); });
     }
     function stop() { token++; clearTimeout(timer); playing = false; try { vid.pause(); vid.playbackRate = 1; } catch (e) { /* ignore */ } root.classList.remove('gp-talk'); try { if (okVoice) speechSynthesis.cancel(); } catch (e) { /* ignore */ } setPb(idx > 0 ? 'Keep watching' : 'Play the lesson'); }
     function go(i) { var was = playing; stop(); idx = Math.max(0, Math.min(chunks.length - 1, i)); if (was) { playing = true; setPb('Pause'); cur = { stop: stop }; say(idx); } else show(idx); }
