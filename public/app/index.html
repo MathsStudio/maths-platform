@@ -74645,7 +74645,7 @@ window.WARM_BANK[853] = {
   var css = document.createElement('style');
   css.textContent = [
     '.gpi{position:absolute;inset:0;background:#f4f4f4;display:flex;align-items:center;justify-content:center}',
-    '.gpi video{width:100%;height:100%;object-fit:contain;display:block;background:#f4f4f4}',
+    '.gpi video{position:absolute;left:0;top:0;width:100%;height:100%;object-fit:contain;display:block;background:#f4f4f4;z-index:1}.gpi video.gp-top{z-index:2}',
     '.gp.full .gpi,.gp.full .gpi video{background:#000}',
     '.gp-rot{display:none;position:absolute;left:max(12px,env(safe-area-inset-left));top:max(12px,env(safe-area-inset-top));z-index:2;width:44px;height:44px;padding:0;border-radius:50%;border:0;background:#fff;color:#221a3a;font:700 26px system-ui,sans-serif;align-items:center;justify-content:center;box-shadow:0 2px 10px rgba(0,0,0,.3);cursor:pointer}.gp.full .gp-rot{display:flex}',
     '.gp.full.rot .gp-frame{inset:auto;top:0;left:0;width:100vh;height:100vw;transform-origin:top left;transform:translateX(100vw) rotate(90deg)}',
@@ -74693,7 +74693,7 @@ window.WARM_BANK[853] = {
     var tick = null, idx = 0, playing = false, token = 0, timer = null, shown = -1, vid = null, pool = [];
     /* Each part is its own short clip (no jumping about inside one long file, which some servers cannot do), and the next clip is loaded in advance. */
     var base = ep.video.replace(/\.mp4$/, '');
-    for (var pi = 0; pi < 2; pi++) { var el = document.createElement('video'); el.muted = true; el.setAttribute('playsinline', ''); el.preload = 'auto'; el.setAttribute('aria-label', 'Lesson animation'); el.style.display = 'none'; el.__i = -1; stage.appendChild(el); pool.push(el); }
+    for (var pi = 0; pi < 2; pi++) { var el = document.createElement('video'); el.muted = true; el.setAttribute('playsinline', ''); el.preload = 'auto'; el.setAttribute('aria-label', 'Lesson animation'); el.__i = -1; stage.appendChild(el); pool.push(el); }
     var warmed = {};
     function warm(j) { if (j >= chunks.length || warmed[j] || !window.fetch) return; warmed[j] = 1; try { fetch(base + '/' + j + '.mp4').catch(function () {}); } catch (e) { /* ignore */ } }
     function useClip(i) {
@@ -74701,10 +74701,10 @@ window.WARM_BANK[853] = {
       if (el.__i !== i) { el.__i = i; el.src = base + '/' + i + '.mp4'; }
       o.pause();
       /* Show the new clip only once its first picture is ready, so there is never a blank flash between parts. */
-      if (el.readyState >= 2 || !prevEl || prevEl === el) { o.style.display = 'none'; el.style.display = 'block'; }
-      else { var done = false, h = function () { if (done) return; done = true; el.removeEventListener('loadeddata', h); el.removeEventListener('playing', h); if (vid === el) { o.style.display = 'none'; el.style.display = 'block'; } }; el.addEventListener('loadeddata', h); el.addEventListener('playing', h); setTimeout(h, 400); }
+      function front() { if (vid === el) { o.classList.remove('gp-top'); el.classList.add('gp-top'); } if (i + 1 < chunks.length && o.__i !== i + 1 && vid === el) { o.__i = i + 1; o.src = base + '/' + (i + 1) + '.mp4'; } }
+      if (el.readyState >= 2 || !prevEl || prevEl === el) { vid = el; front(); }
+      else { var done = false, h = function () { if (done) return; done = true; el.removeEventListener('loadeddata', h); el.removeEventListener('playing', h); front(); }; el.addEventListener('loadeddata', h); el.addEventListener('playing', h); setTimeout(h, 400); }
       vid = el;
-      if (i + 1 < chunks.length && o.__i !== i + 1) { o.__i = i + 1; o.src = base + '/' + (i + 1) + '.mp4'; }
       for (var w = i + 2; w <= i + 5; w++) warm(w);
       return el;
     }
@@ -74809,7 +74809,7 @@ window.WARM_BANK[853] = {
       }
       function go1() {
         if (my !== token) return;
-        if (vid.currentTime > 0.02) seek(0); started = true; t0 = Date.now(); var tStart = Date.now(); play();
+        if (vid.currentTime > 0.25) seek(0); started = true; t0 = Date.now(); var tStart = Date.now(); play();
         var words = text.split(/\s+/).length, ur = Math.min(1.1, (H.rateCur ? H.rateCur() : 1) * 0.82), d0 = words / (2.6 * ur);
         rate(noVoice ? 1 : span / d0);
         poll = setInterval(function () {
