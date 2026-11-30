@@ -90,7 +90,7 @@
         host.innerHTML = (vis ? '<div class="visual" style="max-width:340px;margin:0 auto;width:100%">' + vis + '</div>' : '') + say(OPEN_A[(offset + k) % OPEN_A.length]) +
           (s.say || []).map(say).join('') + tag('Let’s work some out together') + say('Press <b>Show step</b> and I will take you through it one step at a time.') +
           card('', 'w0');
-        var fin = s.ex ? plain(s.ex.final).replace(/\.$/, '') : '', firstEx = s.ex ? { q: s.ex.q, pic: '', steps: s.ex.steps, answer: 'The answer is ' + plain(s.ex.final) + '.', accept: accOf(fin) } : null;
+        var fin = s.ex ? plain(s.ex.final).replace(/\.$/, '') : '', firstEx = s.ex ? { q: s.ex.q, pic: '', steps: s.ex.steps, answer: 'The answer is ' + plain(s.ex.final) + '.', accept: accOf(fin), free: !accOf(fin) } : null;
         worked(host.querySelector('#w0'), mixFor(n, tags.slice(0, 4), firstEx), true);
       }
     };

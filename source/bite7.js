@@ -37,6 +37,7 @@
     var ex = gen(); if (!ex) { host.style.display = 'none'; return; }
     var shown = 0, fb = '', typed = '', done = false;
     function grade(val) {
+      if (ex.free) { typed = val; fb = '<div class="fb say" style="margin-top:10px"><strong>Thank you.</strong> Compare your answer with ours: ' + ex.answer + ' Press Show step to see how it works.</div>'; draw(true); speakBack('[data-fb]'); return; }
       var ok = false;
       try { ok = ex.test ? !!ex.test(val) : H.matches(ex.accept, val); } catch (e) { ok = false; }
       done = ok; typed = val;
@@ -46,7 +47,7 @@
     }
     function speakBack(sel) { try { if (H.readActive && H.readActive() && H.narPlayFn) { var r = host.querySelector(sel); if (r && (r.matches('.say') || r.querySelector('.say'))) H.narPlayFn(true, r); } } catch (e) { } }
     function draw(keepFb) {
-      var canAnswer = ex.options || ex.test || ex.accept, acc = ex.accept || {}, mc = !!ex.options;
+      var canAnswer = ex.options || ex.test || ex.accept || ex.free, acc = ex.accept || {}, mc = !!ex.options;
       var inputHtml = '';
       if (canAnswer && mc) inputHtml = '<div class="row" style="gap:8px;margin-top:10px">' + ex.options.map(function (o, i) { return '<button class="btn ghost" type="button" data-o="' + i + '"' + (done ? ' disabled' : '') + '>' + o + '</button>'; }).join('') + '</div>';
       else if (canAnswer) inputHtml = '<form class="ans" data-f style="margin-top:10px"><label class="eyebrow" for="wIn" style="width:100%">Your answer' + (acc.unit ? ' (' + esc2(acc.unit) + ')' : '') + '</label><input id="wIn" type="text" inputmode="' + (ex.text || acc.kind === 'text' || acc.kind === 'time' || acc.kind === 'frac' ? 'text' : 'decimal') + '" autocomplete="off" value="' + esc2(typed) + '"' + (done ? ' disabled' : '') + ' placeholder="' + esc2(ex.placeholder || acc.placeholder || 'Type your answer') + '"><button class="btn" type="submit"' + (done ? ' disabled' : '') + '>Check</button></form>';
