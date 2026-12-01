@@ -335,6 +335,16 @@
     var o = [String(answer)]; (wrong || []).forEach(function (w) { w = String(w); if (o.indexOf(w) < 0 && o.length < 4) o.push(w); });
     return { type: 'mc', tag: tag, text: text, answer: String(answer), options: keep ? BT.orderOpts(o, keep) : shuffle(o), hints: hints || ['Look carefully at each choice.'], explain: explain || '', pic: pic || '' };
   };
+  /* Low, Medium and High are cut from one ranked pool of all three authored lists (the author's own level counts as a nudge), so Low is never harder than High. */
+  FL.levelPick = function (gens, lv, want, n, extra) {
+    if (!S.h.tieredPick || want < 20 || !(n >= 400 && n < 500)) return null;   /* P4 only */
+    var seenF = [], all = [];
+    ['low', 'medium', 'high'].forEach(function (k, i) {
+      var arr = (gens[k] || []).concat(extra && extra[k] ? extra[k] : []);
+      arr.forEach(function (f) { if (seenF.indexOf(f) >= 0) return; seenF.push(f); var w = function () { return f(); }; w.__bias = i * (extra ? 4 : 2.5); all.push(w); });
+    });
+    return S.h.tieredPick(all, lv, want, n || 0, false, false);
+  };
   /* gens: { low: [makers], medium: [...], high: [...] }; each set is 20 questions at the chosen level */
   function practiseStep(gens) {
     return { id: 'practise', label: 'Practise', type: 'quiz', best: true, tag: 'Your turn', title: 'Practise', lead: '100 questions in each set at your level. Use the hints one at a time.',
