@@ -102,8 +102,9 @@
   function pool(t, l) {
     var k = t.n + '|' + l; if (bank[k] && bank[k].length) return bank[k];
     var st = t.steps.filter(function (s) { return s.id === 'practise'; })[0], set = A.store.settings, keep = set.difficulty;
-    set.difficulty = LV[l]; S.__wantCount = 20;
-    try { bank[k] = H.shuffle(st.make().slice()); } catch (e) { bank[k] = []; } finally { S.__wantCount = 0; set.difficulty = keep; }
+    var keepTab = A.state ? A.state.tab : null;
+    set.difficulty = LV[l]; S.__wantCount = 20; S.h.setTab(t.n);   /* the questions are built for this topic and level */
+    try { bank[k] = H.shuffle(st.make().slice()); } catch (e) { bank[k] = []; } finally { S.__wantCount = 0; set.difficulty = keep; if (keepTab != null) S.h.setTab(keepTab); }
     return bank[k];
   }
   function take(t, l, seen) {

@@ -1029,30 +1029,30 @@ var SLIDE_MORE = {"1.learn1": [{"more": ["Our number system uses only ten digits
   }
   /* How hard a question looks: big numbers, many numbers, long wording, decimals, fractions, powers and several operations all raise the score.
      Each topic is calibrated on its own questions, so Low, Medium and High really get easier, middle and harder questions. */
-  function qScore(q) {
+  function qScore(q, story) {
     var raw = plainQuestionText(q.text) + ' ' + plainQuestionText(q.data), nums = raw.match(/\d+(?:[.,]\d+)?/g) || [];
     var maxd = 0, k; for (k = 0; k < nums.length; k++) maxd = Math.max(maxd, nums[k].replace(/[.,]/g, '').length);
     var ops = (raw.match(/[+−\-×÷*\/^√²³=]/g) || []).length;
     var ans = String(q.answer == null ? '' : q.answer);
-    var s = maxd * 1.2 + Math.min(nums.length, 6) * 0.5 + raw.length / 45 + Math.min(ops, 6) * 0.6 + (/\d[.,]\d/.test(raw) ? 1 : 0) + (/\d\s*\/\s*\d|fraction|percent|%/.test(raw) ? 1 : 0) + (/[²³√^]|square|cube|root|power|index|indices/.test(raw) ? 1 : 0) + Math.min(ans.length, 8) * 0.15;
+    var s = maxd * 1.2 + Math.min(nums.length, 6) * 0.5 + raw.length / (story ? 130 : 45) + Math.min(ops, 6) * 0.6 + (/\d[.,]\d/.test(raw) ? 1 : 0) + (/\d\s*\/\s*\d|fraction|percent|%/.test(raw) ? 1 : 0) + (/[²³√^]|square|cube|root|power|index|indices/.test(raw) ? 1 : 0) + Math.min(ans.length, 8) * 0.15 + ((/(^|[\s(=,:])[\-\u2212]\d/.test(raw) || /^[\-\u2212]/.test(ans)) ? 1.2 : 0);
     return s;
   }
   var calibCache = {};
-  function calibration(topicNumber, makers) {
-    var key = String(topicNumber) + ':' + (makers.length);
+  function calibration(topicNumber, makers, story) {
+    var key = String(topicNumber) + ':' + (makers.length) + (story ? 's' : '');
     if (calibCache[key]) return calibCache[key];
     var all = makers.slice(), wide = S.extraMakers ? (S.extraMakers(topicNumber, 'wide') || []) : []; all = all.concat(wide);
-    var sc = [], i, q; var tc = Date.now(); for (i = 0; i < 360 && all.length && Date.now() - tc < 500; i++) { try { q = all[i % all.length](); sc.push(qScore(q)); } catch (e) {} }
+    var sc = [], i, q; var tc = Date.now(); for (i = 0; i < 360 && all.length && Date.now() - tc < 500; i++) { try { q = all[i % all.length](); sc.push(qScore(q, story)); } catch (e) {} }
     sc.sort(function (a, b) { return a - b; });
     var at = function (f) { return sc.length ? sc[Math.min(sc.length - 1, Math.floor(f * sc.length))] : 0; };
-    return (calibCache[key] = { p35: at(.35), p40: at(.4), p62: at(.62), p65: at(.65), flat: !sc.length || at(.9) - at(.1) < 0.6 });
+    return (calibCache[key] = { story: !!story, p35: at(.35), p40: at(.4), p62: at(.62), p65: at(.65), flat: !sc.length || at(.9) - at(.1) < 0.6 });
   }
   function inBand(q, level, cal) {
-    if (cal.flat) return true; var s = qScore(q);
+    if (cal.flat) return true; var s = qScore(q, cal.story);
     return level === 'low' ? s <= cal.p40 : level === 'high' ? s >= cal.p62 : (s >= cal.p35 && s <= cal.p65);
   }
   function bandGap(q, level, cal) {
-    var s = qScore(q); return level === 'low' ? Math.max(0, s - cal.p40) : level === 'high' ? Math.max(0, cal.p62 - s) : Math.max(0, cal.p35 - s, s - cal.p65);
+    var s = qScore(q, cal.story); return level === 'low' ? Math.max(0, s - cal.p40) : level === 'high' ? Math.max(0, cal.p62 - s) : Math.max(0, cal.p35 - s, s - cal.p65);
   }
   /* A generator that the topic's own tags call easy never feeds High, and one tagged hard never feeds Low. */
   function tierWrong(make, level, n) {
@@ -1062,13 +1062,44 @@ var SLIDE_MORE = {"1.learn1": [{"more": ["Our number system uses only ten digits
     if (level === 'low') return h.indexOf(nm) !== -1 && e.indexOf(nm) === -1;
     return false;
   }
+  /* Low, Medium and High are cut from the same ranked pool of distinct questions: Low takes the easiest slice, High the hardest, Medium the middle,
+     then the chosen questions are shuffled so every set of 20 mixes the topic's question types. */
+  function tieredPick(all, level, count, topicNumber, story, banned) {
+    if (!all.length) return null;
+    var cand = [], seen = Object.create(null), tries = 0, want = count * 5, t0 = Date.now(), maxT = Math.max(want * 3, 900);
+    while (cand.length < want && tries < maxT && Date.now() - t0 < 1000) {
+      tries++; var q, mk = pick(all); try { q = mk(); } catch (e) { continue; }
+      var sg = questionSignature(q); if (seen[sg]) continue;
+      if (banned && S.h.isBanned && S.h.isBanned(topicNumber, q)) continue;
+      seen[sg] = true; cand.push({ q: q, s: qScore(q, story) + (mk.__bias || 0) + Math.random() * 0.02 });
+    }
+    if (cand.length < count) return null;
+    cand.sort(function (a, b) { return a.s - b.s; });
+    var M = cand.length, w = Math.min(1, Math.max(count / M, 0.45)), W = Math.max(count, Math.round(w * M)), start;
+    start = level === 'low' ? 0 : level === 'high' ? M - W : Math.round((M - W) / 2);
+    cand.forEach(function (c, ci) { c.i = ci; });
+    var inside = shuffle(cand.slice(start, start + W)), outside = cand.slice(0, start).concat(cand.slice(start + W));
+    outside.sort(function (x, y) { return (x.i < start ? start - x.i : x.i - start - W + 1) - (y.i < start ? start - y.i : y.i - start - W + 1); });
+    /* no single kind of question may fill more than about a quarter of the bank, so every skill in the topic is practised */
+    var cap = Math.max(4, Math.ceil(count * 0.25)), kinds = Object.create(null), out2 = [], skipped = [];
+    function kind(q) { return String(q.text).replace(/<[^>]+>/g, ' ').replace(/[\d.,\/]+/g, '#').replace(/\s+/g, ' ').slice(0, 48) + '|' + (q.type || ''); }
+    inside.concat(outside).forEach(function (c) {
+      if (out2.length >= count) return; var k = kind(c.q);
+      if ((kinds[k] || 0) >= cap) { skipped.push(c); return; }
+      kinds[k] = (kinds[k] || 0) + 1; out2.push(c);
+    });
+    skipped.forEach(function (c) { if (out2.length < count) out2.push(c); });
+    return shuffle(out2).map(function (c) { return c.q; });
+  }
+  S.h.tieredPick = tieredPick;
   S.h.freshWarmupSet = function (m, n) { return freshWarmupSet(m, n); };
   S.h.qScore = qScore; S.h.setLevel = function (l) { store.settings.difficulty = l; }; S.h.setTab = function (t) { state.tab = t; };
   S.h.buildPracticeSet = function (makers, count) {
     if (S.__wantCount) count = S.__wantCount;
     var level = store.settings.difficulty || 'medium';
     var topicNumber = Number(state.tab);
-    var cal = makers.storyMode ? null : calibration(topicNumber, makers);
+    var stc = makers.storyMode && S.storyFor && S.storyFor(topicNumber);
+    var cal = makers.storyMode ? (stc ? calibration(topicNumber, stc.easy.concat(stc.hard), true) : null) : calibration(topicNumber, makers);
     S.h.lastCal = cal; var scored = !!(cal && !cal.flat);   /* scored topics pick by measured difficulty, so every generator is available to every level */
     var allowed = scored ? null : (level === 'low' ? EASY_POOL[topicNumber] : (level === 'high' ? HARD_POOL[topicNumber] : null));
     var pool = allowed ? makers.filter(function (make) {
@@ -1079,9 +1110,21 @@ var SLIDE_MORE = {"1.learn1": [{"more": ["Our number system uses only ten digits
     if (!makers.storyMode && count >= 50 && S.extraMakers) { var extra = S.extraMakers(topicNumber, scored ? 'wide' : level); if (extra && extra.length) { newPool = extra.filter(function (f) { return f.__gap; }); pool = pool.concat(extra.filter(function (f) { return !f.__gap; })); } }
     if (!bonus || !newPool.length) { pool = pool.concat(newPool); newPool = []; bonus = 0; }
     var st = makers.storyMode && S.storyFor && S.storyFor(topicNumber);
-    if (st) pool = level === 'low' ? st.easy.slice() : level === 'high' ? st.hard.slice() : st.easy.concat(st.hard);
+    if (st) pool = (cal && !cal.flat) ? st.easy.concat(st.hard) : (level === 'low' ? st.easy.slice() : level === 'high' ? st.hard.slice() : st.easy.concat(st.hard));
     var out = [], seen = Object.create(null), near = Object.create(null), attempts = 0, maxAttempts = makers.storyMode ? count * 45 : count * 14;
     if (!pool.length) return out;   /* nothing to build from: never loop forever */
+    if (cal && !cal.flat && count >= 20) {
+      var tp = tieredPick(pool.concat(newPool), level, count, topicNumber, !!cal.story, !makers.storyMode);
+      S.h.lastTier = tp ? tp.length : 'none';
+      if (tp && tp.length >= count) {
+        out = tp; tp.forEach(function (q) { seen[questionSignature(q)] = true; });
+        if (bonus) {   /* the 50 extra newer-type questions keep their old rule */
+          var added0 = 0, tries0 = 0;
+          while (added0 < bonus && tries0 < bonus * 40) { tries0++; var nq0 = pick(newPool)(), nsig0 = questionSignature(nq0); if (!seen[nsig0]) { seen[nsig0] = true; out.push(nq0); added0++; } }
+        }
+        return out;
+      }
+    }
     // Each level/topic set contains 150 distinct prompts wherever the generators allow it.
     var t0 = Date.now();
     while (out.length < count && attempts < maxAttempts && (makers.storyMode || Date.now() - t0 < 700)) {
@@ -1090,12 +1133,12 @@ var SLIDE_MORE = {"1.learn1": [{"more": ["Our number system uses only ten digits
         attempts++;
         var q = make(), sig = questionSignature(q);
         if (!makers.storyMode && S.h.isBanned && S.h.isBanned(topicNumber, q)) return;
-        if (!makers.storyMode) { var wrong = tierWrong(make, level, topicNumber); if (wrong || !inBand(q, level, cal)) { if (!seen[sig] && !near[sig]) near[sig] = { q: q, sg: sig, d: bandGap(q, level, cal) + (wrong ? 4 : 0) }; return; } }
+        if (!makers.storyMode || (cal && !cal.flat)) { var wrong = makers.storyMode ? false : tierWrong(make, level, topicNumber); if (wrong || !inBand(q, level, cal)) { if (!seen[sig] && !near[sig]) near[sig] = { q: q, sg: sig, d: bandGap(q, level, cal) + (wrong ? 4 : 0) }; return; } }
         if (!seen[sig]) { seen[sig] = true; out.push(q); }
       });
     }
     // Not enough distinct questions inside the band: take the closest ones (never an easy question for High or a hard one for Low).
-    if (out.length < count && !makers.storyMode) {
+    if (out.length < count && (!makers.storyMode || (cal && !cal.flat))) {
       Object.keys(near).map(function (k) { return near[k]; }).sort(function (a, b) { return a.d - b.d; }).forEach(function (n) { var sg = n.sg || questionSignature(n.q); if (out.length < count && !seen[sg]) { seen[sg] = true; out.push(n.q); } });
     }
     // A finite generator pool can run short of distinct questions: top up with reasoning puzzles before any repeat.
@@ -13344,6 +13387,89 @@ S.extraMakers = function (n, level) {
     var nE = list.filter(function (x) { return x[1] === 'e'; }).length, lv = G.lvOf(Number(n)), pick1 = list.filter(function (x) { return level === 'low' ? (x[1] === 'e' || (x[1] === 'm' && nE < 3)) : level === 'high' ? x[1] !== 'e' : true; });
     if (!pick1.length) pick1 = list;
     return pick1.map(function (e) { var f = function () { return e[0](lv); }; Object.defineProperty(f, 'name', { value: e[0].name }); f.__gap = true; return f; }).concat(base);
+  };
+})();
+</script>
+<script>
+/* levels_new.js: extra practice questions that fill topics where a level was thin or a lesson part had no questions
+   (millions, quadrilaterals, probability words, bar models, take-home pay, vectors, factors and multiples, cube stacks, mm to km).
+   Added through S.extraMakers beside the existing makers. Nothing is removed. */
+(function () {
+  'use strict';
+  var S = window.Studio; if (!S || !S.kit) return;
+  var H = S.h, Q = S.kit.Q, rnd = H.rnd, pick = H.pick, shuffle = H.shuffle, T = H.trimNum, M = '−';
+  function mcStr(ans, wrong) { var out = [ans]; wrong.forEach(function (w) { if (out.length < 4 && out.indexOf(w) < 0) out.push(w); }); var i = 1; while (out.length < 4) { var f = String(ans) + String(i++); if (out.indexOf(f) < 0) out.push(f); } return { options: shuffle(out), answer: ans }; }
+  function mk(o, m) { o.type = 'mc'; o.options = m.options; o.answer = m.answer; return Q(o); }
+  function comma(n) { return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ','); }
+  function gbp(x) { return '£' + (Math.round(x * 100) % 100 === 0 ? String(Math.round(x)) : (Math.round(x * 100) / 100).toFixed(2)); }
+
+  /* numbers in the millions: place value, rounding, comparing */
+  function gMillions() {
+    var k = pick(['digit', 'round', 'compare', 'read', 'add']), n = rnd(1000000, 9899999);
+    if (k === 'digit') { var s = String(n), pos = rnd(0, s.length - 1), names = ['millions', 'hundred thousands', 'ten thousands', 'thousands', 'hundreds', 'tens', 'ones'], d = s[pos];
+      return mk({ tag: 'Place value to millions', text: 'In <b>' + comma(n) + '</b>, which place does the digit <b>' + d + '</b> (the ' + (pos + 1 === 1 ? 'first' : 'one in position ' + (pos + 1) + ' from the left') + ') sit in?', hints: ['Name the places from the right: ones, tens, hundreds, thousands, ten thousands, hundred thousands, millions.'], explain: 'The digit is in the ' + names[pos] + ' place.' }, mcStr(names[pos], names.filter(function (x) { return x !== names[pos]; }))); }
+    if (k === 'round') { var to = pick([10000, 100000, 1000000]), r = Math.round(n / to) * to;
+      return Q({ tag: 'Rounding large numbers', text: 'Round <b>' + comma(n) + '</b> to the nearest <b>' + comma(to) + '</b>.', answer: String(r), hints: ['Look at the digit just to the right of the place you are rounding to.', '5 or more rounds up.'], explain: comma(n) + ' rounds to ' + comma(r) + '.' }); }
+    if (k === 'compare') { var m2 = n + pick([-1, 1]) * rnd(1, 9) * pick([1000, 10000, 100000]);
+      return mk({ tag: 'Comparing large numbers', text: 'Which is <b>bigger</b>: <b>' + comma(n) + '</b> or <b>' + comma(m2) + '</b>?', hints: ['Compare digits from the left, one place at a time.'], explain: 'The bigger number is ' + comma(Math.max(n, m2)) + '.' }, mcStr(comma(Math.max(n, m2)), [comma(Math.min(n, m2)), 'They are equal', 'Cannot tell'])); }
+    if (k === 'read') { var a = rnd(1, 9), b = rnd(1, 9) * 100000, c = rnd(0, 9) * 1000, v = a * 1000000 + b + c;
+      return Q({ tag: 'Writing large numbers', text: 'Write <b>' + a + ' million, ' + b / 100000 + ' hundred thousand' + (c ? ' and ' + c / 1000 + ' thousand' : '') + '</b> as a number.', answer: String(v), hints: ['1 million = 1,000,000 and 1 hundred thousand = 100,000.'], explain: 'It is ' + comma(v) + '.' }); }
+    var x = rnd(2, 9) * 100000, y = rnd(2, 9) * 100000 + rnd(1, 9) * 10000;
+    return Q({ tag: 'Large number calculations', text: 'A city has <b>' + comma(x + 1000000) + '</b> people. <b>' + comma(y) + '</b> more people move there. How many people live there now?', answer: String(x + 1000000 + y), hints: ['Add the two numbers, starting from the ones.'], explain: comma(x + 1000000) + ' + ' + comma(y) + ' = ' + comma(x + 1000000 + y) + '.' });
+  }
+  /* quadrilaterals */
+  function gQuad() {
+    var Z = [['square', 'four equal sides and four right angles'], ['rectangle', 'opposite sides equal and four right angles'], ['rhombus', 'four equal sides but no right angles'], ['parallelogram', 'two pairs of parallel sides, opposite sides equal, no right angles'], ['trapezium', 'exactly one pair of parallel sides'], ['kite', 'two pairs of equal sides next to each other']];
+    var z = pick(Z);
+    return mk({ tag: 'Quadrilaterals', text: 'Which quadrilateral has <b>' + z[1] + '</b>?', hints: ['A quadrilateral has 4 sides.', 'Think about which sides are equal or parallel.'], explain: 'A ' + z[0] + ' has ' + z[1] + '.' }, mcStr(z[0], Z.map(function (q) { return q[0]; }).filter(function (q) { return q !== z[0]; })));
+  }
+  /* probability words */
+  function gProbWords() {
+    var E = [['A fair coin lands on heads or tails.', 'certain'], ['You roll a 7 on a normal dice.', 'impossible'], ['You get heads when you flip a fair coin.', 'even chance'], ['The sun will rise tomorrow.', 'certain'], ['You roll a 6 on a normal dice.', 'unlikely'], ['You roll a number less than 6 on a normal dice.', 'likely'], ['A bag has only red balls. You pick a blue ball.', 'impossible'], ['A bag has 9 red and 1 blue ball. You pick red.', 'likely']];
+    var e = pick(E); return mk({ tag: 'Probability words', text: e[0] + ' Which word best describes the chance?', hints: ['Use impossible, unlikely, even chance, likely or certain.'], explain: 'It is ' + e[1] + '.' }, mcStr(e[1], ['impossible', 'unlikely', 'even chance', 'likely', 'certain'].filter(function (x) { return x !== e[1]; })));
+  }
+  /* bar models */
+  function gBarModel() {
+    var a = rnd(12, 60), b = rnd(8, 50), k = pick(['total', 'part', 'times']);
+    if (k === 'total') return Q({ tag: 'Bar models', text: 'A bar model shows two parts, <b>' + a + '</b> and <b>' + b + '</b>. What is the whole bar worth?', answer: String(a + b), hints: ['Add the parts to find the whole.'], explain: a + ' + ' + b + ' = ' + (a + b) + '.' });
+    if (k === 'part') return Q({ tag: 'Bar models', text: 'A bar model shows a whole of <b>' + (a + b) + '</b> split into two parts. One part is <b>' + a + '</b>. What is the other part?', answer: String(b), hints: ['Subtract the known part from the whole.'], explain: (a + b) + ' − ' + a + ' = ' + b + '.' });
+    var u = rnd(3, 12), n = rnd(2, 5); return Q({ tag: 'Bar models', text: 'In a bar model, Sam has <b>' + n + ' times</b> as many stickers as Ria. Ria has <b>' + u + '</b>. How many do they have altogether?', answer: String(u * (n + 1)), hints: ['Draw one block for Ria and ' + n + ' blocks for Sam.', 'Count all the blocks.'], explain: 'There are ' + (n + 1) + ' blocks of ' + u + ', so ' + u * (n + 1) + '.' });
+  }
+  /* take-home pay */
+  function gTakeHome() {
+    var g = rnd(15, 45) * 100, tax = Math.round(g * pick([0.1, 0.15, 0.2])), ni = Math.round(g * pick([0.05, 0.08])), k = pick(['net', 'ded']);
+    if (k === 'net') return Q({ tag: 'Take-home pay', text: 'Mia earns <b>' + gbp(g) + '</b> a month before deductions. She pays <b>' + gbp(tax) + '</b> income tax and <b>' + gbp(ni) + '</b> National Insurance. What is her take-home pay?', answer: String(g - tax - ni), hints: ['Take-home pay = gross pay − all deductions.'], explain: gbp(g) + ' − ' + gbp(tax) + ' − ' + gbp(ni) + ' = ' + gbp(g - tax - ni) + '.' });
+    return Q({ tag: 'Take-home pay', text: 'A worker’s gross pay is <b>' + gbp(g) + '</b> and take-home pay is <b>' + gbp(g - tax - ni) + '</b>. How much was deducted in total?', answer: String(tax + ni), hints: ['Deductions = gross pay − take-home pay.'], explain: gbp(g) + ' − ' + gbp(g - tax - ni) + ' = ' + gbp(tax + ni) + '.' });
+  }
+  /* vectors */
+  function gVector() {
+    var k = pick(['add', 'scale', 'mag', 'sub']), a = rnd(-6, 6), b = rnd(-6, 6), c = rnd(-6, 6), d = rnd(-6, 6);
+    function col(x, y) { return '(' + (x < 0 ? M + Math.abs(x) : x) + ', ' + (y < 0 ? M + Math.abs(y) : y) + ')'; }
+    if (k === 'add') return mk({ tag: 'Vectors', text: 'Work out the column vector sum: <b>' + col(a, b) + ' + ' + col(c, d) + '</b>', hints: ['Add the top numbers, then add the bottom numbers.'], explain: 'Top: ' + (a + c) + ', bottom: ' + (b + d) + '.' }, mcStr(col(a + c, b + d), [col(a - c, b - d), col(b + d, a + c), col(a + d, b + c)]));
+    if (k === 'sub') return mk({ tag: 'Vectors', text: 'Work out <b>' + col(a, b) + ' − ' + col(c, d) + '</b>', hints: ['Subtract the top numbers, then the bottom numbers.'], explain: 'Top: ' + (a - c) + ', bottom: ' + (b - d) + '.' }, mcStr(col(a - c, b - d), [col(a + c, b + d), col(c - a, d - b), col(b - d, a - c)]));
+    if (k === 'scale') { var s = rnd(2, 5); return mk({ tag: 'Vectors', text: 'Work out <b>' + s + '</b> × <b>' + col(a, b) + '</b>', hints: ['Multiply each number in the vector by ' + s + '.'], explain: 'Top: ' + s * a + ', bottom: ' + s * b + '.' }, mcStr(col(s * a, s * b), [col(s + a, s + b), col(s * a, b), col(a, s * b)])); }
+    var t = pick([[3, 4, 5], [6, 8, 10], [5, 12, 13], [8, 15, 17]]); return Q({ tag: 'Vectors', text: 'What is the length (magnitude) of the vector <b>(' + t[0] + ', ' + t[1] + ')</b>?', answer: String(t[2]), hints: ['Use Pythagoras: length = √(x² + y²).'], explain: '√(' + t[0] * t[0] + ' + ' + t[1] * t[1] + ') = √' + t[2] * t[2] + ' = ' + t[2] + '.' });
+  }
+  /* easy factors and multiples */
+  function gFactBasic() {
+    var n = rnd(2, 9), m = rnd(2, 10), k = pick(['is', 'fac', 'div']);
+    if (k === 'is') { var yes = Math.random() < 0.5, v = yes ? n * m : n * m + rnd(1, n - 1 || 1); return mk({ tag: 'Multiples', text: 'Is <b>' + v + '</b> a multiple of <b>' + n + '</b>?', hints: ['Count in ' + n + 's, or divide ' + v + ' by ' + n + '.'], explain: v + ' ÷ ' + n + (v % n === 0 ? ' = ' + v / n + ', so yes.' : ' leaves a remainder, so no.') }, mcStr(v % n === 0 ? 'Yes' : 'No', [v % n === 0 ? 'No' : 'Yes'])); }
+    if (k === 'fac') { var f = [], x = pick([12, 18, 20, 24, 30]); for (var i = 1; i <= x; i++) if (x % i === 0) f.push(i); return Q({ tag: 'Factors', text: 'How many factors does <b>' + x + '</b> have?', answer: String(f.length), hints: ['Find the pairs of numbers that multiply to ' + x + '.'], explain: 'The factors of ' + x + ' are ' + f.join(', ') + ', so there are ' + f.length + '.' }); }
+    var d = pick([2, 3, 5, 10]), cand = rnd(20, 99); return mk({ tag: 'Divisibility', text: 'Which of these is divisible by <b>' + d + '</b>?', hints: [d === 2 ? 'Even numbers end in 0, 2, 4, 6 or 8.' : d === 5 ? 'Numbers divisible by 5 end in 0 or 5.' : d === 10 ? 'Numbers divisible by 10 end in 0.' : 'Add the digits: if the total is in the ' + d + ' times table, the number is divisible by ' + d + '.'], explain: 'Check each number for divisibility by ' + d + '.' }, (function () { var r = [], w = [], v; while (r.length < 1) { v = rnd(20, 99); if (v % d === 0) r.push(v); } while (w.length < 3) { v = rnd(20, 99); if (v % d !== 0 && w.indexOf(String(v)) < 0) w.push(String(v)); } return mcStr(String(r[0]), w); })());
+  }
+  /* simple cube stacks */
+  function gStackEasy() {
+    var a = rnd(2, 5), b = rnd(2, 4), c = rnd(2, 4); return Q({ tag: 'Cube stacks', text: 'A block is built from cubes: <b>' + a + '</b> cubes long, <b>' + b + '</b> cubes wide and <b>' + c + '</b> cubes high. How many cubes is that?', answer: String(a * b * c), hints: ['Find the cubes in one layer (long × wide), then multiply by the number of layers.'], explain: a + ' × ' + b + ' = ' + a * b + ' in a layer, and ' + a * b + ' × ' + c + ' = ' + a * b * c + '.' });
+  }
+  var MAP = {};
+  function add(ids, f) { ids.forEach(function (id) { MAP[id] = (MAP[id] || []).concat([f]); }); }
+  add([501, 1, 701, 801], gMillions); add([507, 7], gQuad); add([508, 8], gProbWords); add([9], gBarModel);
+  add([842, 824], gTakeHome); add([853, 833], gVector); add([510, 10, 710], gFactBasic); add([513, 13, 713, 813, 833, 853], gStackEasy);
+  var prev = S.extraMakers;
+  S.extraMakers = function (n, level) {
+    var base = prev ? (prev(n, level) || []) : [], list = MAP[Number(n)];
+    if (!list) return base;
+    return list.map(function (g) { var f = function () { return g(); }; Object.defineProperty(f, 'name', { value: g.name }); return f; }).concat(base);
   };
 })();
 </script>
@@ -39541,8 +39667,9 @@ S.extraMakers = function (n, level) {
   function pool(t, l) {
     var k = t.n + '|' + l; if (bank[k] && bank[k].length) return bank[k];
     var st = t.steps.filter(function (s) { return s.id === 'practise'; })[0], set = A.store.settings, keep = set.difficulty;
-    set.difficulty = LV[l]; S.__wantCount = 20;
-    try { bank[k] = H.shuffle(st.make().slice()); } catch (e) { bank[k] = []; } finally { S.__wantCount = 0; set.difficulty = keep; }
+    var keepTab = A.state ? A.state.tab : null;
+    set.difficulty = LV[l]; S.__wantCount = 20; S.h.setTab(t.n);   /* the questions are built for this topic and level */
+    try { bank[k] = H.shuffle(st.make().slice()); } catch (e) { bank[k] = []; } finally { S.__wantCount = 0; set.difficulty = keep; if (keepTab != null) S.h.setTab(keepTab); }
     return bank[k];
   }
   function take(t, l, seen) {
@@ -40190,11 +40317,22 @@ S.extraMakers = function (n, level) {
     var o = [String(answer)]; (wrong || []).forEach(function (w) { w = String(w); if (o.indexOf(w) < 0 && o.length < 4) o.push(w); });
     return { type: 'mc', tag: tag, text: text, answer: String(answer), options: keep ? BT.orderOpts(o, keep) : shuffle(o), hints: hints || ['Look carefully at each choice.'], explain: explain || '', pic: pic || '' };
   };
+  /* Low, Medium and High are cut from one ranked pool of all three authored lists (the author's own level counts as a nudge), so Low is never harder than High. */
+  FL.levelPick = function (gens, lv, want, n, extra) {
+    if (!S.h.tieredPick || want < 20 || !(n >= 400 && n < 500)) return null;   /* P4 only */
+    var seenF = [], all = [];
+    ['low', 'medium', 'high'].forEach(function (k, i) {
+      var arr = (gens[k] || []).concat(extra && extra[k] ? extra[k] : []);
+      arr.forEach(function (f) { if (seenF.indexOf(f) >= 0) return; seenF.push(f); var w = function () { return f(); }; w.__bias = i * 2.5; all.push(w); });
+    });
+    return S.h.tieredPick(all, lv, want, n || 0, false, false);
+  };
   /* gens: { low: [makers], medium: [...], high: [...] }; each set is 20 questions at the chosen level */
   function practiseStep(gens) {
     return { id: 'practise', label: 'Practise', type: 'quiz', best: true, tag: 'Your turn', title: 'Practise', lead: '100 questions in each set at your level. Use the hints one at a time.',
       make: function () {
         var lv = (S.app && S.app.store.settings.difficulty) || 'medium', list = gens[lv] || gens.medium, want = S.__wantCount || 100, out = [], seen = {}, tries = 0;
+        var tp = FL.levelPick(gens, lv, want, S.app && Number(S.app.state && S.app.state.tab)); if (tp) return tp;
         while (out.length < want && tries < want * 40) { tries++; var q = pick(list)(), key = q.text + '|' + q.answer; if (seen[key] && tries < want * 30) continue; seen[key] = 1; out.push(q); }
         return out;
       } };
@@ -40206,6 +40344,7 @@ S.extraMakers = function (n, level) {
     make: function () { var fs = shuffle((gens.low || []).slice()), out = []; for (var i = 0; out.length < 4 && i < 12; i++) out.push(fs[i % fs.length]()); return out; } }; }
   function lifeStep(life, lead, n) { return { id: 'practical', label: 'Real-life problem', type: 'quiz', tag: 'Real-life problems', title: 'Real-life problems', lead: '30 situation questions on ' + lead + '. Think about which skill from this topic the problem needs. Low, Medium and High change how many steps each problem has.',
     make: function () { var lv = (S.app && S.app.store.settings.difficulty) || 'medium', list = life[lv] || life.medium, out = [], seen = {}, tries = 0, want = Math.max(30, S.__wantCount || 30);
+      var tp = FL.levelPick(life, lv, want, n, (FL.lifeExtra && FL.lifeExtra[n]) || null); if (tp) return tp;
       while (out.length < 30 && tries < 900) { tries++; var q = pick(list)(), key = q.text + '|' + q.answer; if (seen[key]) continue; seen[key] = 1; out.push(q); }
       if (out.length < want) { var ex = (FL.lifeExtra && FL.lifeExtra[n] && FL.lifeExtra[n][lv]) || [], all = list.concat(ex); tries = 0;
         while (out.length < want && tries < 6000) { tries++; var q2 = pick(all)(), k2 = q2.text + '|' + q2.answer; if (seen[k2]) continue; seen[k2] = 1; out.push(q2); } }
@@ -47916,6 +48055,24 @@ S.extraMakers = function (n, level) {
     if (a >= 0 && b >= 0 && c >= 0 && a < b && b < c) { var A = e[a], B = e[b], C = e[c]; e[a] = B; e[b] = C; e[c] = A; }
   }
   if (S.arrange) S.arrange(t);
+})();
+</script>
+<script>
+/* levels_p4.js: P4 407 mm, m and km conversions added to the topic's own Low, Medium and High lists. */
+(function () {
+  'use strict';
+  var S = window.Studio; if (!S || !S.kit || !window.FL) return;
+  var H = S.h, Q = S.kit.Q, rnd = H.rnd, pick = H.pick, shuffle = H.shuffle;
+  function mcStr(ans, wrong) { var out = [ans]; wrong.forEach(function (w) { if (out.length < 4 && out.indexOf(w) < 0) out.push(w); }); var i = 1; while (out.length < 4) { var f = String(ans) + String(i++); if (out.indexOf(f) < 0) out.push(f); } return { options: shuffle(out), answer: ans }; }
+  function mk(o, m) { o.type = 'mc'; o.options = m.options; o.answer = m.answer; return Q(o); }
+  /* P4 mm to km: added to the topic's own Low, Medium and High lists */
+  function gMmKm() {
+    var k = pick(['mm', 'm', 'km']);
+    if (k === 'mm') { var m = rnd(2, 9); return Q({ tag: 'Length units', text: 'Convert <b>' + m * 1000 + ' mm</b> to metres.', answer: String(m), hints: ['1000 mm = 1 m.'], explain: m * 1000 + ' ÷ 1000 = ' + m + ' m.' }); }
+    if (k === 'm') { var km = rnd(2, 9); return Q({ tag: 'Length units', text: 'Convert <b>' + km + ' km</b> to metres.', answer: String(km * 1000), hints: ['1 km = 1000 m.'], explain: km + ' × 1000 = ' + km * 1000 + ' m.' }); }
+    return mk({ tag: 'Length units', text: 'Which is the best unit to measure the distance from London to Glasgow?', hints: ['Think about how long the distance is.'], explain: 'A very long distance is measured in kilometres (km).' }, mcStr('km', ['mm', 'cm', 'm']));
+  }
+  try { if (window.FL && FL.GENS && FL.GENS[407]) { ['low', 'medium', 'high'].forEach(function (l) { (FL.GENS[407][l] = FL.GENS[407][l] || []).push(gMmKm); }); } } catch (e) { }
 })();
 </script>
 <script>

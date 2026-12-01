@@ -340,6 +340,7 @@
     return { id: 'practise', label: 'Practise', type: 'quiz', best: true, tag: 'Your turn', title: 'Practise', lead: '100 questions in each set at your level. Use the hints one at a time.',
       make: function () {
         var lv = (S.app && S.app.store.settings.difficulty) || 'medium', list = gens[lv] || gens.medium, want = S.__wantCount || 100, out = [], seen = {}, tries = 0;
+        var tp = FL.levelPick(gens, lv, want, S.app && Number(S.app.state && S.app.state.tab)); if (tp) return tp;
         while (out.length < want && tries < want * 40) { tries++; var q = pick(list)(), key = q.text + '|' + q.answer; if (seen[key] && tries < want * 30) continue; seen[key] = 1; out.push(q); }
         return out;
       } };
@@ -351,6 +352,7 @@
     make: function () { var fs = shuffle((gens.low || []).slice()), out = []; for (var i = 0; out.length < 4 && i < 12; i++) out.push(fs[i % fs.length]()); return out; } }; }
   function lifeStep(life, lead, n) { return { id: 'practical', label: 'Real-life problem', type: 'quiz', tag: 'Real-life problems', title: 'Real-life problems', lead: '30 situation questions on ' + lead + '. Think about which skill from this topic the problem needs. Low, Medium and High change how many steps each problem has.',
     make: function () { var lv = (S.app && S.app.store.settings.difficulty) || 'medium', list = life[lv] || life.medium, out = [], seen = {}, tries = 0, want = Math.max(30, S.__wantCount || 30);
+      var tp = FL.levelPick(life, lv, want, n, (FL.lifeExtra && FL.lifeExtra[n]) || null); if (tp) return tp;
       while (out.length < 30 && tries < 900) { tries++; var q = pick(list)(), key = q.text + '|' + q.answer; if (seen[key]) continue; seen[key] = 1; out.push(q); }
       if (out.length < want) { var ex = (FL.lifeExtra && FL.lifeExtra[n] && FL.lifeExtra[n][lv]) || [], all = list.concat(ex); tries = 0;
         while (out.length < want && tries < 6000) { tries++; var q2 = pick(all)(), k2 = q2.text + '|' + q2.answer; if (seen[k2]) continue; seen[k2] = 1; out.push(q2); } }
