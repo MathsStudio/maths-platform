@@ -1558,7 +1558,15 @@ var SLIDE_MORE = {"1.learn1": [{"more": ["Our number system uses only ten digits
       var mine = steps.filter(function (x) { return x.group === part && x.type !== 'finish'; }), done = mine.filter(function (x) { return isDone(t.n, x.id); }).length;
       var label = done === 0 ? 'Start' : (done >= mine.length ? 'Go again' : 'Continue');
       return '<div class="card partcard"><div class="partico" aria-hidden="true">' + icon + '</div><h2 class="say">' + title + '</h2><p class="lead say">' + text + '</p>' +
-        '<ul class="sumlist pick">' + mine.map(function (x) { var d = isDone(t.n, x.id); return '<li' + (d ? ' class="ok"' : '') + '><button class="sumbtn" type="button" data-step="' + steps.indexOf(x) + '" aria-label="Open ' + x.label.replace(/"/g, '') + (d ? ' (done)' : '') + '"><span aria-hidden="true">' + (d ? '\u2713' : '\u25cb') + '</span>' + x.label + '</button></li>'; }).join('') + '</ul>' +
+        (function () {
+          function li(x, lab) { var d = isDone(t.n, x.id); return '<li' + (d ? ' class="ok"' : '') + '><button class="sumbtn" type="button" data-step="' + steps.indexOf(x) + '" aria-label="Open ' + (lab || x.label).replace(/"/g, '') + (d ? ' (done)' : '') + '"><span aria-hidden="true">' + (d ? '\u2713' : '\u25cb') + '</span>' + (lab || x.label) + '</button></li>'; }
+          var gh = '<p class="say" style="margin:14px 0 6px;font-weight:700;font-size:15px;color:var(--muted,#51607a);text-align:left;width:100%;max-width:420px">';
+          var w = part === 'learn' ? mine.filter(function (x) { return x.id === 'watch'; }) : [];
+          if (!w.length) return '<ul class="sumlist pick">' + mine.map(function (x) { return li(x); }).join('') + '</ul>';
+          var rest = mine.filter(function (x) { return x.id !== 'watch'; });
+          return gh + 'Watch lesson</p><ul class="sumlist pick">' + w.map(function (x) { return li(x, 'Watch the video lessons'); }).join('') + '</ul>' +
+            (rest.length ? gh + 'Step-by-step lessons</p><ul class="sumlist pick">' + rest.map(function (x) { return li(x); }).join('') + '</ul>' : '');
+        })() +
         '<p class="note" style="min-height:0">' + done + ' of ' + mine.length + ' done</p><button class="btn" data-part="' + part + '" type="button">' + label + '</button></div>';
     }
     var lp = progOf(t), lpct = lp.total ? Math.round(lp.done / lp.total * 100) : 0;
