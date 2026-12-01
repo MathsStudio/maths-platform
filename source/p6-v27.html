@@ -1567,7 +1567,7 @@ var SLIDE_MORE = {"1.learn1": [{"more": ["Our number system uses only ten digits
           return gh + 'Watch lesson</p><ul class="sumlist pick">' + w.map(function (x) { return li(x, 'Watch the video lessons'); }).join('') + '</ul>' +
             (rest.length ? gh + 'Step-by-step lessons</p><ul class="sumlist pick">' + rest.map(function (x) { return li(x); }).join('') + '</ul>' : '');
         })() +
-        '<p class="note" style="min-height:0">' + done + ' of ' + mine.length + ' done</p><button class="btn" data-part="' + part + '" type="button">' + label + '</button></div>';
+        '<p class="note" style="min-height:0">' + (function () { var m2 = part === 'learn' ? mine.filter(function (x) { return x.id !== 'watch'; }) : mine, d2 = m2.filter(function (x) { return isDone(t.n, x.id); }).length; return d2 + ' of ' + m2.length + ' done'; })() + '</p><button class="btn" data-part="' + part + '" type="button">' + label + '</button></div>';
     }
     var lp = progOf(t), lpct = lp.total ? Math.round(lp.done / lp.total * 100) : 0;
     var lpanel = '<div class="partbar"><div class="bar" style="flex:1" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="' + lpct + '" aria-label="Topic progress"><i style="width:' + lpct + '%"></i></div><span class="note" style="min-height:0;white-space:nowrap">' + lp.done + ' of ' + lp.total + ' done · ' + lpct + '%</span></div>';

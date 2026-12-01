@@ -184,7 +184,7 @@
 
   P(406, 'learn3', { ch: 'owl', bg: 'day',
     way: 'am is from midnight to noon. pm is from noon to midnight. The clock goes round twice a day.|' + '<div style="display:flex;gap:10px;justify-content:center;align-items:center"><div style="text-align:center;font-weight:800">' + FL.p4.clk(9, 0, 130) + '9 am: morning</div><div style="text-align:center;font-weight:800">' + FL.p4.clk(9, 0, 130) + '9 pm: night</div></div>',
-    ex: ['You wake up at 7:00. am or pm?|That is in the morning.|7:00 am|' + FL.p4.clk(7, 0, 150) + ', 'You have dinner at 6:30. am or pm?|That is in the evening.|6:30 pm|' + FL.p4.clk(6, 30, 150) + '],
+    ex: ['You wake up at 7:00. am or pm?|That is in the morning.|7:00 am|' + FL.p4.clk(7, 0, 150) + '', 'You have dinner at 6:30. am or pm?|That is in the evening.|6:30 pm|' + FL.p4.clk(6, 30, 150) + ''],
     mist: '12 noon is 12:00 pm, and 12 midnight is 12:00 am.|noon = pm,midnight = am',
     real: 'School ends at 3:15 in the afternoon. am or pm?|pm|am|After noon.|3:15 pm',
     qs: ['Breakfast at 8:00. am or pm?|am|pm|Morning.', 'Lunch at 12:30. am or pm?|pm|am|After noon.', 'Bedtime at 8:30 at night. am or pm?|pm|am|Night.', 'Waking at 6:45. am or pm?|am|pm|Morning.', 'Which is later: 10 am or 10 pm?|10 pm|10 am|Evening.', 'Which is earlier: 9 am or 9 pm?|9 am|9 pm|Morning.', 'What time is noon?|12:00 pm|12:00 am,1:00 pm,11:00 am|Middle of the day.', 'What time is midnight?|12:00 am|12:00 pm,1:00 am,11:00 pm|Middle of the night.'],
