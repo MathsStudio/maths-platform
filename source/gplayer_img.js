@@ -56,8 +56,6 @@
     function ccSet(on) { ccOn = on; ccBtn.setAttribute('aria-pressed', on ? 'true' : 'false'); try { localStorage.setItem('ms_cc2', on ? '1' : '0'); } catch (e) { /* ignore */ } capShow(shown); }
     ccBtn.addEventListener('click', function () { ccSet(!ccOn); });
     ccBtn.setAttribute('aria-pressed', ccOn ? 'true' : 'false');
-    /* Trial: subtitles are offered on P5 topic 1 only for now. */
-    if (!/\/p5-501\//.test(ep.video || '')) { ccOn = false; ccBtn.hidden = true; ccBtn.style.display = 'none'; }
     /* Natural pacing: a short rest after every sentence, and a longer one when the slide changes
        (the new slide appears first, then a moment later the voice starts). */
     function slideChg(j) { return j + 1 < chunks.length && chunks[j + 1].sl !== chunks[j].sl; }
@@ -221,8 +219,8 @@
     }
     function stop() { token++; clearTimeout(timer); clearInterval(tick); playing = false; try { vid.pause(); vid.playbackRate = 1; } catch (e) { /* ignore */ } root.classList.remove('gp-talk'); try { if (okVoice) speechSynthesis.cancel(); } catch (e) { /* ignore */ } setPb(idx > 0 ? 'Keep watching' : 'Play the lesson'); }
     function go(i) { var was = playing; stop(); idx = Math.max(0, Math.min(chunks.length - 1, i)); if (was) { playing = true; setPb('Pause'); cur = { stop: stop }; say(idx); } else show(idx); }
-    /* Trial (P5 topic 1): the space bar pauses and resumes the lesson, also in full screen. */
-    if (/\/p5-501\//.test(ep.video || '')) {
+    /* The space bar pauses and resumes the lesson, also in full screen. */
+    {
       var spaceKey = function (ev) {
         if (!root.isConnected) { document.removeEventListener('keydown', spaceKey, true); document.removeEventListener('keyup', spaceUp, true); return; }
         if (ev.code !== 'Space' && ev.key !== ' ') return;
