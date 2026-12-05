@@ -221,6 +221,19 @@
     }
     function stop() { token++; clearTimeout(timer); clearInterval(tick); playing = false; try { vid.pause(); vid.playbackRate = 1; } catch (e) { /* ignore */ } root.classList.remove('gp-talk'); try { if (okVoice) speechSynthesis.cancel(); } catch (e) { /* ignore */ } setPb(idx > 0 ? 'Keep watching' : 'Play the lesson'); }
     function go(i) { var was = playing; stop(); idx = Math.max(0, Math.min(chunks.length - 1, i)); if (was) { playing = true; setPb('Pause'); cur = { stop: stop }; say(idx); } else show(idx); }
+    /* Trial (P5 topic 1): the space bar pauses and resumes the lesson, also in full screen. */
+    if (/\/p5-501\//.test(ep.video || '')) {
+      var spaceKey = function (ev) {
+        if (!root.isConnected) { document.removeEventListener('keydown', spaceKey, true); document.removeEventListener('keyup', spaceUp, true); return; }
+        if (ev.code !== 'Space' && ev.key !== ' ') return;
+        var t = ev.target, tn = t && t.tagName;
+        if (tn === 'INPUT' || tn === 'TEXTAREA' || tn === 'SELECT' || (t && t.isContentEditable)) return;
+        var r = root.getBoundingClientRect(); if (!playing && !root.classList.contains('full') && (r.bottom < 0 || r.top > window.innerHeight)) return;
+        ev.preventDefault(); ev.stopPropagation(); if (!ev.repeat) pb.click();
+      };
+      var spaceUp = function (ev) { if ((ev.code === 'Space' || ev.key === ' ') && root.isConnected) { var tn = ev.target && ev.target.tagName; if (tn !== 'INPUT' && tn !== 'TEXTAREA' && tn !== 'SELECT') ev.preventDefault(); } };
+      document.addEventListener('keydown', spaceKey, true); document.addEventListener('keyup', spaceUp, true);
+    }
     pb.addEventListener('click', function () { if (playing) { stop(); return; } cur = { stop: stop }; playing = true; setPb('Pause'); say(idx); });
     seekBar.addEventListener('input', function () { dragging = true; cnt.textContent = fmt(seekBar.value / 1000 * total) + ' / ' + fmt(total); });
     seekBar.addEventListener('change', function () { var x = seekBar.value / 1000 * total; dragging = false; go(partAt(x)); });
