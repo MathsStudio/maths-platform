@@ -15,6 +15,7 @@
     '.gp-rot{display:none;position:absolute;left:max(12px,env(safe-area-inset-left));top:max(12px,env(safe-area-inset-top));z-index:2;width:44px;height:44px;padding:0;border-radius:50%;border:0;background:#fff;color:#221a3a;font:700 26px system-ui,sans-serif;align-items:center;justify-content:center;box-shadow:0 2px 10px rgba(0,0,0,.3);cursor:pointer}.gp.full .gp-rot{display:flex}',
     '.gp.full.rot .gp-frame{inset:auto;top:0;left:0;width:100vh;height:100vw;transform-origin:top left;transform:translateX(100vw) rotate(90deg)}',
     '@supports(height:100dvh){.gp.full.rot .gp-frame{width:100dvh;height:100dvw;transform:translateX(100dvw) rotate(90deg)}}',
+    '.gp-fbar{display:none}.gp.full .gp-fbar{display:flex;position:absolute;left:0;right:0;bottom:0;z-index:6;align-items:center;gap:12px;padding:30px max(16px,env(safe-area-inset-right)) max(12px,env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left));background:linear-gradient(transparent,rgba(0,0,0,.8));color:#fff;opacity:0;transition:opacity .25s;pointer-events:none}.gp.full .gp-fbar.on{opacity:1;pointer-events:auto}.gp-fseek{flex:1 1 auto;min-width:0;height:24px;margin:0;accent-color:#881cd6;cursor:pointer}.gp-fcnt{font:600 14px system-ui,sans-serif;white-space:nowrap}.gp.full .gp-sub{transition:bottom .25s}.gp.full.bar .gp-sub{bottom:76px}',
     '.gp-sub{position:absolute;left:50%;bottom:4%;transform:translateX(-50%);z-index:5;width:max-content;max-width:92%;padding:.35em .7em;border-radius:8px;background:rgba(0,0,0,.78);color:#fff;font:600 clamp(14px,2.6vw,26px)/1.35 system-ui,sans-serif;text-align:center;pointer-events:none}.gp-sub[hidden]{display:none}.gp.full .gp-sub{font-size:clamp(16px,3.4vw,32px)}',
     '.gp-ctl [data-cc][aria-pressed="true"]{background:#881cd6!important;color:#fff!important;border-color:#881cd6!important}',
     '.gp-br{flex:0 0 100%;height:0;margin:0;padding:0}.gp-seek{flex:1 1 160px;min-width:0;height:28px;margin:0;accent-color:#881cd6;cursor:pointer;touch-action:none}',
@@ -35,7 +36,7 @@
     }
     var list = (meta.titles && meta.titles.length > 1) ? '<details class="gp-list"' + (window.innerWidth > 700 ? ' open' : '') + '><summary class="gp-list-h">Questions in this Watch lesson</summary><ul>' +
       meta.titles.map(function (tt, j) { return '<li><button type="button" class="gp-q' + (j === meta.q ? ' on' : '') + (seen(j) ? ' seen' : '') + '" data-q="' + j + '"' + (j === meta.q ? ' aria-current="true"' : '') + '><span class="gp-dot" aria-hidden="true">' + (seen(j) ? '✓' : j === meta.q ? '▶' : '') + '</span>' + (seen(j) ? '<span class="sr-only">Watched: </span>' : '') + tt + '</button></li>'; }).join('') + '</ul></details>' : '';
-    host.innerHTML = list + '<div class="gp"><div class="gp-frame"><div class="gpi" role="img" aria-label="Lesson slide"></div><div class="gp-sub" aria-live="off" hidden></div><button class="gp-fpp" type="button" aria-label="Pause"></button><button class="gp-rot" type="button" aria-label="Rotate to landscape"></button><button class="gp-close" type="button" aria-label="Close full screen">✕</button></div>' +
+    host.innerHTML = list + '<div class="gp"><div class="gp-frame"><div class="gpi" role="img" aria-label="Lesson slide"></div><div class="gp-sub" aria-live="off" hidden></div><button class="gp-fpp" type="button" aria-label="Pause"></button><button class="gp-rot" type="button" aria-label="Rotate to landscape"></button><button class="gp-close" type="button" aria-label="Close full screen">✕</button><div class="gp-fbar"><input class="gp-fseek" type="range" min="0" max="1000" value="0" step="1" aria-label="Video position"><span class="gp-fcnt">0:00 / 0:00</span></div></div>' +
       '<div class="gp-ctl"><button class="btn" type="button" data-p></button>' +
       '<button class="btn ghost" type="button" data-r aria-label="Start again"><span class="gp-ic" aria-hidden="true">↺</span><span class="gp-tx">Start again</span></button>' +
       '<button class="btn ghost" type="button" data-pl aria-label="Previous lesson"><span class="gp-ic" aria-hidden="true">⏮</span><span class="gp-tx">⏮ Previous lesson</span></button>' +
@@ -63,7 +64,14 @@
     chunks.forEach(function (c, j) { cum.push(cum[j] + Math.max(0.3, c.b - c.a) + restAfter(j)); });
     var total = cum[chunks.length] || 1;
     function fmt(x) { x = Math.max(0, Math.round(x)); return Math.floor(x / 60) + ':' + ('0' + (x % 60)).slice(-2); }
-    function showTime(x) { cnt.textContent = fmt(x) + ' / ' + fmt(total); if (!dragging) seekBar.value = Math.round(Math.min(1, x / total) * 1000); }
+    var fseek = frame.querySelector('.gp-fseek'), fcnt = frame.querySelector('.gp-fcnt'), fbar = frame.querySelector('.gp-fbar'), fTimer = null;
+    function showTime(x) { var tt = fmt(x) + ' / ' + fmt(total); cnt.textContent = tt; fcnt.textContent = tt; if (!dragging) { seekBar.value = Math.round(Math.min(1, x / total) * 1000); fseek.value = seekBar.value; } }
+    /* Full screen: the position bar and time left appear when the cursor moves (or the screen is touched), then fade away. */
+    function flashBar(hold) {
+      if (!root.classList.contains('full')) return;
+      fbar.classList.add('on'); root.classList.add('bar'); clearTimeout(fTimer);
+      fTimer = setTimeout(function () { if (dragging || fbar.matches(':hover')) return flashBar(); fbar.classList.remove('on'); root.classList.remove('bar'); }, hold || 2800);
+    }
     function partAt(x) { for (var j = chunks.length - 1; j >= 0; j--) if (x >= cum[j] - 0.001) return j; return 0; }
     var tick = null, idx = 0, playing = false, token = 0, timer = null, shown = -1, vid = null, pool = [];
     /* Each part is its own short clip (no jumping about inside one long file, which some servers cannot do), and the next clip is loaded in advance. */
@@ -115,6 +123,7 @@
     }
     function setFull(on, wantLand) {
       root.classList.toggle('full', on);
+      if (on) setTimeout(function () { flashBar(2500); }, 150); else { fbar.classList.remove('on'); root.classList.remove('bar'); }
       if (!on) { unlockLand(); }
       try {
         if (on && document.documentElement.requestFullscreen) document.documentElement.requestFullscreen().then(function () { if (wantLand) lockLand(); }).catch(function () { if (wantLand) lockLand(); });
@@ -233,6 +242,18 @@
       document.addEventListener('keydown', spaceKey, true); document.addEventListener('keyup', spaceUp, true);
     }
     pb.addEventListener('click', function () { if (playing) { stop(); return; } cur = { stop: stop }; playing = true; setPb('Pause'); say(idx); });
+    fseek.addEventListener('input', function () { dragging = true; var tt = fmt(fseek.value / 1000 * total) + ' / ' + fmt(total); cnt.textContent = tt; fcnt.textContent = tt; flashBar(); });
+    fseek.addEventListener('change', function () { var x = fseek.value / 1000 * total; dragging = false; go(partAt(x)); flashBar(); });
+    /* Mouse: the bar shows only while the cursor is in the bottom part of the screen, and goes away when the cursor moves up. Touch: a tap shows it for a few seconds. */
+    function barHide() { clearTimeout(fTimer); fbar.classList.remove('on'); root.classList.remove('bar'); }
+    function barShow() { fbar.classList.add('on'); root.classList.add('bar'); }
+    frame.addEventListener('mousemove', function (e) {
+      if (!root.classList.contains('full')) return;
+      var r = frame.getBoundingClientRect(), y = root.classList.contains('rot') ? (e.clientX - r.left) / r.width : (e.clientY - r.top) / r.height;
+      if (y > 0.82 || dragging) { clearTimeout(fTimer); barShow(); } else barHide();
+    }, { passive: true });
+    frame.addEventListener('mouseleave', function () { if (!dragging) barHide(); });
+    frame.addEventListener('touchstart', function () { flashBar(); }, { passive: true });
     seekBar.addEventListener('input', function () { dragging = true; cnt.textContent = fmt(seekBar.value / 1000 * total) + ' / ' + fmt(total); });
     seekBar.addEventListener('change', function () { var x = seekBar.value / 1000 * total; dragging = false; go(partAt(x)); });
     root.querySelector('[data-nl]').addEventListener('click', nextLesson);
