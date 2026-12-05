@@ -74922,7 +74922,7 @@ window.WARM_BANK[853] = {
     '.gp-rot{display:none;position:absolute;left:max(12px,env(safe-area-inset-left));top:max(12px,env(safe-area-inset-top));z-index:2;width:44px;height:44px;padding:0;border-radius:50%;border:0;background:#fff;color:#221a3a;font:700 26px system-ui,sans-serif;align-items:center;justify-content:center;box-shadow:0 2px 10px rgba(0,0,0,.3);cursor:pointer}.gp.full .gp-rot{display:flex}',
     '.gp.full.rot .gp-frame{inset:auto;top:0;left:0;width:100vh;height:100vw;transform-origin:top left;transform:translateX(100vw) rotate(90deg)}',
     '@supports(height:100dvh){.gp.full.rot .gp-frame{width:100dvh;height:100dvw;transform:translateX(100dvw) rotate(90deg)}}',
-    '.gp-sub{position:absolute;left:50%;bottom:4%;transform:translateX(-50%);z-index:5;width:max-content;max-width:92%;padding:.35em .7em;border-radius:8px;background:rgba(0,0,0,.78);color:#fff;font:600 clamp(14px,2.6vw,26px)/1.35 system-ui,sans-serif;text-align:center;pointer-events:none}.gp-sub[hidden]{display:none}.gp.full .gp-sub{font-size:clamp(16px,3.4vw,32px)}',
+    '.gp-sub{position:absolute;left:50%;bottom:12%;transform:translateX(-50%);z-index:5;width:max-content;max-width:92%;padding:.35em .7em;border-radius:8px;background:rgba(0,0,0,.78);color:#fff;font:600 clamp(14px,2.6vw,26px)/1.35 system-ui,sans-serif;text-align:center;pointer-events:none}.gp-sub[hidden]{display:none}.gp.full .gp-sub{font-size:clamp(16px,3.4vw,32px)}',
     '.gp-ctl [data-cc][aria-pressed="true"]{background:#881cd6!important;color:#fff!important;border-color:#881cd6!important}',
     '.gp-br{flex:0 0 100%;height:0;margin:0;padding:0}.gp-seek{flex:1 1 160px;min-width:0;height:28px;margin:0;accent-color:#881cd6;cursor:pointer;touch-action:none}',
     '.gp-ctl .gp-cnt{white-space:nowrap}.gp-ctl [data-l] .gp-ic{display:inline!important}',
@@ -74956,11 +74956,11 @@ window.WARM_BANK[853] = {
     var root = host.querySelector('.gp'), frame = root.querySelector('.gp-frame'), stage = root.querySelector('.gpi');
     var pb = root.querySelector('[data-p]'), seekBar = root.querySelector('.gp-seek'), cnt = root.querySelector('.gp-cnt'), note = root.querySelector('[data-note]');
     var cum = [0], dragging = false;
-    /* Subtitles (CC): the written narration of the part being read; off by default, the choice is remembered. */
+    /* Subtitles (CC): the written narration of the part being read; on by default, the choice is remembered. */
     var capEl = frame.querySelector('.gp-sub'), ccBtn = root.querySelector('[data-cc]'), ccOn = false;
-    try { ccOn = localStorage.getItem('ms_cc') === '1'; } catch (e) { /* ignore */ }
+    try { ccOn = localStorage.getItem('ms_cc2') !== '0'; } catch (e) { /* ignore */ }
     function capShow(i) { if (ccOn && i >= 0 && chunks[i]) { capEl.textContent = chunks[i].say; capEl.hidden = false; } else { capEl.hidden = true; } }
-    function ccSet(on) { ccOn = on; ccBtn.setAttribute('aria-pressed', on ? 'true' : 'false'); try { localStorage.setItem('ms_cc', on ? '1' : '0'); } catch (e) { /* ignore */ } capShow(shown); }
+    function ccSet(on) { ccOn = on; ccBtn.setAttribute('aria-pressed', on ? 'true' : 'false'); try { localStorage.setItem('ms_cc2', on ? '1' : '0'); } catch (e) { /* ignore */ } capShow(shown); }
     ccBtn.addEventListener('click', function () { ccSet(!ccOn); });
     ccBtn.setAttribute('aria-pressed', ccOn ? 'true' : 'false');
     /* Trial: subtitles are offered on P5 topic 1 only for now. */
