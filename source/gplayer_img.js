@@ -19,7 +19,7 @@
     '.gp-sub{position:absolute;left:50%;bottom:4%;transform:translateX(-50%);z-index:5;width:max-content;max-width:92%;padding:.35em .7em;border-radius:8px;background:rgba(0,0,0,.78);color:#fff;font:600 clamp(14px,2.6vw,26px)/1.35 system-ui,sans-serif;text-align:center;pointer-events:none}.gp-sub[hidden]{display:none}.gp.full{--sw:min(100vw,177.78vh)}.gp.full{--sw:min(100dvw,177.78dvh)}.gp.full.rot{--sw:min(100vh,177.78vw)}.gp.full.rot{--sw:min(100dvh,177.78dvw)}.gp.full .gp-sub{font-size:clamp(16px,calc(var(--sw)*.03),32px);max-width:calc(var(--sw)*.94)}',
     '.gp-ctl [data-cc][aria-pressed="true"]{background:#881cd6!important;color:#fff!important;border-color:#881cd6!important}',
     '.gp-br{flex:0 0 100%;height:0;margin:0;padding:0}.gp-seek{flex:1 1 160px;min-width:0;height:28px;margin:0;accent-color:#881cd6;cursor:pointer;touch-action:none}',
-    '.gp-ctl .gp-seek{order:-3}.gp-ctl .gp-cnt{order:-2}.gp-ctl .gp-br{order:-1}.gp:not(.full) .gp-sub{position:static;transform:none;left:auto;bottom:auto;width:auto;max-width:none;margin:8px 0 0;min-height:2.9em;display:flex;align-items:center;justify-content:center;box-sizing:border-box;font-size:clamp(15px,1.7vw,20px)}.gp:not(.full) .gp-sub[hidden]{display:none}.gp.cc-on:not(.full) .gp-sub[hidden]{display:flex;visibility:hidden}',
+    '.gp-ctl .gp-seek{order:-3}.gp-ctl .gp-cnt{order:-2}.gp-ctl .gp-br{order:-1}.gp:not(.full) .gp-sub{bottom:1.5%;max-width:96%;padding:.25em .6em;font-size:clamp(12px,1.55vw,17px);line-height:1.3}',
     '.gp-ctl .gp-cnt{white-space:nowrap}.gp-ctl [data-l] .gp-ic{display:inline!important}',
     '@media (max-width:600px){.gp-br{display:none}.gp-ctl .gp-seek{grid-column:1/-1;width:100%;height:34px}.gp-ctl .gp-cnt{grid-column:1/-1;text-align:right;font-size:15px}.gp-ctl{grid-template-columns:2fr repeat(5,1fr)!important}}',
     ''
@@ -54,10 +54,10 @@
     /* Subtitles (CC): the written narration of the part being read; on by default, the choice is remembered. */
     var capEl = frame.querySelector('.gp-sub'), ccBtn = root.querySelector('[data-cc]'), ccOn = false;
     try { ccOn = localStorage.getItem('ms_cc2') !== '0'; } catch (e) { /* ignore */ }
-    function capShow(i) { root.classList.toggle('cc-on', ccOn); if (ccOn && i >= 0 && chunks[i]) { capEl.textContent = chunks[i].say; capEl.hidden = false; } else { capEl.hidden = true; } }
+    function capShow(i) { if (ccOn && i >= 0 && chunks[i]) { capEl.textContent = chunks[i].say; capEl.hidden = false; } else { capEl.hidden = true; } }
     function ccSet(on) { ccOn = on; ccBtn.setAttribute('aria-pressed', on ? 'true' : 'false'); try { localStorage.setItem('ms_cc2', on ? '1' : '0'); } catch (e) { /* ignore */ } capShow(shown); }
     ccBtn.addEventListener('click', function () { ccSet(!ccOn); });
-    ccBtn.setAttribute('aria-pressed', ccOn ? 'true' : 'false'); frame.after(capEl); root.classList.toggle('cc-on', ccOn);
+    ccBtn.setAttribute('aria-pressed', ccOn ? 'true' : 'false');
     /* Natural pacing: a short rest after every sentence, and a longer one when the slide changes
        (the new slide appears first, then a moment later the voice starts). */
     function slideChg(j) { return j + 1 < chunks.length && chunks[j + 1].sl !== chunks[j].sl; }
@@ -123,7 +123,7 @@
       } catch (e) { fallback(); }
     }
     function setFull(on, wantLand) {
-      root.classList.toggle('full', on); if (on) frame.appendChild(capEl); else frame.after(capEl);
+      root.classList.toggle('full', on);
       if (on) setTimeout(function () { flashBar(2500); }, 150); else { fbar.classList.remove('on'); root.classList.remove('bar'); }
       if (!on) { unlockLand(); }
       try {
