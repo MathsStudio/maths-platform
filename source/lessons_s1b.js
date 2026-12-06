@@ -376,11 +376,11 @@
   L.use(804, ['What are percentages?', 'Percentages of amounts', 'Percentage increase and decrease', 'Percentages of a set and of a measure']);
   L.use(805, ['Simplifying and sharing in a ratio', 'Direct proportion', 'Ratio with different units']);
   L.use(806, ['What is financial maths?', 'What is budgeting?', 'Wages and overtime', 'VAT and simple interest', 'Best buys, interest and exchange']);
-  L.use(807, ['Speed, distance and time', 'Distance–time graphs', 'Sensible estimates and rounding with units', 'Calendars and time zones', 'Coins and perimeter puzzles']);
-  L.use(808, ['How do you choose appropriate units of measurement?', 'How do you convert between standard units of measurement?', 'How do you calculate perimeter?', 'Area of triangles, parallelograms and trapeziums', 'Volume of a prism', 'Sensible estimates and rounding with units', 'Coins and perimeter puzzles']);
-  L.use(809, ['Simplifying and expanding', 'Formulae and equations', 'Expressions from words and shapes']);
-  L.use(810, ['How do you label, draw and measure angles?', 'Angle rules', 'Parallel lines', 'Solid shapes and reflections', 'Polygon angles, bearings and coordinates']);
-  L.use(811, ['What are two-dimensional shapes?', 'What are the properties of 2D shapes?', 'Four-quadrant coordinates and reflection', 'Symmetry and scale drawings', 'Solid shapes and reflections', 'Polygon angles, bearings and coordinates']);
-  L.use(812, ['What is data handling?', 'How do you collect and record data?', 'Averages and the spread of data', 'Probability and relative frequency', 'Two-way tables, Venn diagrams and pie charts']);
-  L.use(813, ['Nets and surface area', 'Views and cross-sections', 'Painted cubes and stacks']);
+  L.use(807, ['How do you work out speed, distance and time?', 'How do you read distance–time graphs?', 'How do you find average speed and change speed units?', 'How do you use calendars and time zones?', 'How do you solve coin puzzles?']);
+  L.use(808, ['How do you choose appropriate units of measurement?', 'How do you convert between standard units of measurement?', 'How do you calculate perimeter?', 'How do you find the area of triangles, parallelograms and trapeziums?', 'How do you find the volume of a prism?', 'How do you make sensible estimates with units?', 'How do you solve perimeter and area puzzles?']);
+  L.use(809, ['How do you simplify and expand expressions?', 'How do you use formulae and equations?', 'How do you write expressions from words and shapes?']);
+  L.use(810, ['How do you label, draw and measure angles?', 'What are the angle rules?', 'How do you use angles in parallel lines?', 'How do you find angles in polygons?', 'How do you use bearings?']);
+  L.use(811, ['What are two-dimensional shapes?', 'What are the properties of 2D shapes?', 'How do you use four-quadrant coordinates and reflection?', 'How do you find lines and order of rotational symmetry?', 'How do you use scale drawings and maps?', 'What are solid shapes?']);
+  L.use(812, ['What is data handling?', 'How do you collect and record data?', 'How do you find averages and the spread of data?', 'How do you work out probability and relative frequency?', 'How do you use two-way tables, Venn diagrams and pie charts?']);
+  L.use(813, ['How do you use nets and surface area?', 'How do you read views and cross-sections?', 'How do you solve painted cube and stack puzzles?']);
 })();
