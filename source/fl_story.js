@@ -292,7 +292,7 @@
 
   /* ---------- reading aloud, word by word ---------- */
   var reading = false;   /* once a child taps Read to me, the next pages are read too */
-  function voice() { try { var vs = speechSynthesis.getVoices().filter(function (v) { return /^en/i.test(v.lang); }), name = S.app && S.app.store.settings.voice; return vs.filter(function (v) { return v.name === name; })[0] || vs.filter(function (v) { return /en[-_]GB/i.test(v.lang); })[0] || vs[0] || null; } catch (e) { return null; } }
+  function voice() { try { var pv = S.h && S.h.pickVoice ? S.h.pickVoice() : null; if (pv) return pv; } catch (e) { /* ignore */ } try { var vs = speechSynthesis.getVoices().filter(function (v) { return /^en/i.test(v.lang); }), name = S.app && S.app.store.settings.voice; return vs.filter(function (v) { return v.name === name; })[0] || vs.filter(function (v) { return /en[-_]GB/i.test(v.lang); })[0] || vs[0] || null; } catch (e) { return null; } }
   function stop() { try { speechSynthesis.cancel(); } catch (e) {} }
   function speak(text, box, done) {
     stop(); if (!('speechSynthesis' in window)) { if (done) done(); return; }

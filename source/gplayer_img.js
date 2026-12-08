@@ -87,7 +87,7 @@
       /* Show the new clip only once its first picture is ready, so there is never a blank flash between parts. */
       function front() { if (vid === el) { o.classList.remove('gp-top'); el.classList.add('gp-top'); } if (i + 1 < chunks.length && o.__i !== i + 1 && vid === el) { o.__i = i + 1; o.src = base + '/' + (i + 1) + '.mp4'; } }
       if (el.readyState >= 2 || !prevEl || prevEl === el) { vid = el; front(); }
-      else { var done = false, h = function () { if (done) return; done = true; el.removeEventListener('loadeddata', h); el.removeEventListener('playing', h); front(); }; el.addEventListener('loadeddata', h); el.addEventListener('playing', h); setTimeout(h, 400); }
+      else { var done = false, h = function () { if (done) return; done = true; el.removeEventListener('loadeddata', h); el.removeEventListener('playing', h); front(); }; el.addEventListener('loadeddata', h); el.addEventListener('playing', h); setTimeout(h, 5000); }
       vid = el;
       for (var w = i + 2; w <= i + 5; w++) warm(w);
       return el;
@@ -163,7 +163,7 @@
     function say(i) {
       shown = i; var my = ++token; useClip(i); clearTimeout(timer); var c = chunks[i], speechDone = false, atSb = false, vDone = false, fin = false, started = false, noVoice = !okVoice, poll = null, t0 = 0;
       var sb = c.think ? c.b - 5 : c.b, span = Math.max(0.3, sb - c.a), text = (S.speakable ? S.speakable(c.say) : c.say);
-      showTime(cum[i]); capShow(i);
+      showTime(cum[i]); capEl.hidden = true;
       var old = frame.querySelector('.gp-end'); if (old) old.remove();
       function rate(r) { try { vid.playbackRate = Math.max(0.25, Math.min(4, r)); } catch (e) { /* ignore */ } }
       function play() { var pr = vid.play(); if (pr && pr.catch) pr.catch(function () {}); }
@@ -193,7 +193,7 @@
         if (started || my !== token) return; started = true; t0 = Date.now(); play();
       }
       function go1() {
-        if (my !== token) return;
+        if (my !== token) return; capShow(i);
         if (vid.currentTime > 0.25) seek(0); started = true; t0 = Date.now(); var tStart = Date.now(); play();
         var words = text.split(/\s+/).length, ur = Math.min(1.1, (H.rateCur ? H.rateCur() : 1) * 0.82), d0 = words / (2.6 * ur);
         rate(noVoice ? 1 : span / d0);
@@ -225,7 +225,7 @@
           speechSynthesis.speak(ut);
         } catch (e) { speechDone = true; begin(); }
       }
-      if (vid.readyState >= 1) go1(); else vid.addEventListener('loadedmetadata', function h() { vid.removeEventListener('loadedmetadata', h); go1(); });
+      if (vid.readyState >= 2) go1(); else { var gone = false, gh = function () { if (gone) return; gone = true; vid.removeEventListener('loadeddata', gh); vid.removeEventListener('canplay', gh); go1(); }; vid.addEventListener('loadeddata', gh); vid.addEventListener('canplay', gh); setTimeout(gh, 5000); }
     }
     function stop() { token++; clearTimeout(timer); clearInterval(tick); playing = false; try { vid.pause(); vid.playbackRate = 1; } catch (e) { /* ignore */ } root.classList.remove('gp-talk'); try { if (okVoice) speechSynthesis.cancel(); } catch (e) { /* ignore */ } setPb(idx > 0 ? 'Keep watching' : 'Play the lesson'); }
     function go(i) { var was = playing; stop(); idx = Math.max(0, Math.min(chunks.length - 1, i)); if (was) { playing = true; setPb('Pause'); cur = { stop: stop }; say(idx); } else show(idx); }

@@ -18,7 +18,7 @@
   FL.topic({ n: 301, year: 'P3', short: 'Numbers', title: 'Numbers to 100 and beyond', blurb: 'Hunt for treasure with Captain Pip: number patterns, hundreds, tens and ones, comparing and rounding.',
     lessons: [
       FL.LS('How can I use number patterns to work out a sequence?', 'P3', 'how to find the rule in a pattern and use it to fill in missing numbers.', {
-        intro: ['Captain Pip', 'Treasure numbers', "Ahoy! I'm Captain Pip. My treasure map has number patterns. Find the jump and you will find the treasure!", FL.says('pirate', '5, 10, 15, 20 … what next?')],
+        intro: ['Captain Pip', 'Treasure numbers', "Hello! I'm Captain Pip. My treasure map has number patterns. Find the jump and you will find the treasure!", FL.says('pirate', '5, 10, 15, 20 … what next?')],
         ex: [['Counting in fives', 'Up by 5', [["Five, ten, fifteen, twenty. Each jump is five. Next is twenty-five.", E('5, 10, 15, 20, 25', 'g')]]],
           ['Counting back', 'Down by 10', [["Ninety, eighty, seventy. Each jump is ten back. Next is sixty.", E('90, 80, 70, 60', 'g')]]],
           ['A missing number', 'Fill the gap', [["Two, four, blank, eight. The jump is two, so the gap is six.", E('2, 4, 6, 8', 'g')]]]],
@@ -85,7 +85,7 @@
   FL.topic({ n: 302, year: 'P3', short: 'Adding', title: 'Adding and subtracting', blurb: 'Hop along with Frankie the frog: reordering, bridging through 10, counting on and partitioning.',
     lessons: [
       LS('How can reordering numbers help me add them?', 'how changing the order of numbers can make adding easier.', {
-        intro: ['Frankie the frog', 'Easy order', "Ribbit! I'm Frankie. When I add lots of numbers, I change the order to make it easier. The answer stays the same!", FL.says('frog', '3 + 8 + 7 = ?')],
+        intro: ['Frankie the frog', 'Easy order', "Hello! I'm Frankie. When I add lots of numbers, I change the order to make it easier. The answer stays the same!", FL.says('frog', '3 + 8 + 7 = ?')],
         ex: [['Make ten', '3 + 8 + 7', [["Three and seven make ten. Ten plus eight is eighteen.", E('3 + 7 = 10, 10 + 8 = 18', 'g')]]],
           ['Doubles', '6 + 5 + 6', [["Six and six is twelve. Twelve plus five is seventeen.", E('6 + 6 + 5 = 17', 'g')]]],
           ['Bigger first', '4 + 23', [["Start with the bigger number: twenty-three plus four is twenty-seven.", E('23 + 4 = 27', 'g')]]]],

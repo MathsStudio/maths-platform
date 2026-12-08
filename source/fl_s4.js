@@ -30,13 +30,13 @@
 
   /* ================= 401 Place value: Professor Owl's number lab ================= */
   FL.addStory(401, {
-    story: { title: 'Professor Owl’s Number Lab', endPic: P('room', 'owl', big('Puzzle solved!'), 'Hoo-ray!'), endText: 'Professor Owl solved every puzzle in the lab. Thank you for your help, young scientist!',
+    story: { title: 'Professor Owl’s Number Lab', endPic: P('room', 'owl', big('Puzzle solved!'), 'Well done!'), endText: 'Professor Owl solved every puzzle in the lab. Thank you for your help, young scientist!',
       pages: [
-        pg(P('room', 'owl', '', 'Hoo!'), 'Welcome to my number lab! I am Professor Owl, and today we will solve number puzzles.'),
+        pg(P('room', 'owl', '', 'Hello!'), 'Welcome to my number lab! I am Professor Owl, and today we will solve number puzzles.'),
         pg(P('room', 'owl', big('25, 50, 75, ?')), 'My first test tube has a pattern: 25, 50, 75 …', Q('What comes next?', [80, 100, 125], 100, 'The jump is 25.')),
         pg(P('room', 'owl', hto(4, 5, 2)), 'My machine prints four hundred and fifty-two. Four hundreds, five tens and two ones.', Q('What is the 5 worth?', [5, 50, 500], 50, 'The 5 is in the tens column.')),
         pg(P('room', 'owl', K.scale(300, 400, 10, 362, '')), 'Three hundred and sixty-two beetles crawled into the lab! About how many is that?', Q('Round 362 to the nearest 100.', [300, 360, 400], 400, 'Look at the tens: six, so round up.')),
-        pg(P('night', 'owl', FL.thermo(-3)), 'Brrr! The freezer in my lab is three degrees below zero: minus three.'),
+        pg(P('night', 'owl', FL.thermo(-3)), 'The freezer in my lab is three degrees below zero: minus three.'),
         pg(P('night', 'owl', FL.thermo(2)), 'I warm it up by five degrees. Minus three, minus two, minus one, zero, one, two.', Q('What temperature is it now?', ['−8°C', '2°C', '5°C'], '2°C', 'Count up five from minus three.'))
       ] },
     learn: [
@@ -346,9 +346,9 @@
 
   /* ================= 407 Measurement: Frankie's garden ================= */
   FL.addStory(407, {
-    story: { title: 'Frankie’s Pond Garden', endPic: P('pond', 'frog', K.gridShape(K.rectCells(5, 4), 7, 6), 'Ribbit!'), endText: 'Frankie’s pond garden is finished. Thank you for helping him measure!',
+    story: { title: 'Frankie’s Pond Garden', endPic: P('pond', 'frog', K.gridShape(K.rectCells(5, 4), 7, 6), 'All done!'), endText: 'Frankie’s pond garden is finished. Thank you for helping him measure!',
       pages: [
-        pg(P('pond', 'frog', '', 'Ribbit!'), 'Frankie the frog is building a pond garden. He needs to measure everything.'),
+        pg(P('pond', 'frog', '', 'All done!'), 'Frankie the frog is building a pond garden. He needs to measure everything.'),
         pg(P('pond', 'frog', K.gridShape(K.rectCells(4, 3), 6, 5)), 'The lawn covers three rows of four squares. Area is the space inside.', Q('What is the area?', ['7 squares', '12 squares', '14 squares'], '12 squares', 'Three rows of four.')),
         pg(P('pond', 'frog', big('4 m 20 cm = 420 cm')), 'The fence is four metres twenty long. One metre is one hundred centimetres, so that is four hundred and twenty centimetres.'),
         pg(P('pond', 'frog', K.rectPic(6, 4, 'm')), 'The fence goes all the way round the garden. That distance is the perimeter.', Q('What is the perimeter?', ['10 m', '20 m', '24 m'], '20 m', 'Six, four, six and four.')),
@@ -394,7 +394,7 @@
   FL.addStory(408, {
     story: { title: 'Captain Pip’s Treasure Island', endPic: P('sea', 'pirate', FL.grid(2, 3, '💎'), 'Found it!'), endText: 'Captain Pip found the diamond at C4. Thank you, shipmate!',
       pages: [
-        pg(P('sea', 'pirate', '', 'Ahoy!'), 'Captain Pip has landed on Treasure Island. The map has a grid, a compass and lots of shapes.'),
+        pg(P('sea', 'pirate', '', 'Hello!'), 'Captain Pip has landed on Treasure Island. The map has a grid, a compass and lots of shapes.'),
         pg(P('sea', 'pirate', ROW(['hexagon', 'hexagon', 'hexagon'], 60)), 'The cave floor is tiled with hexagons. They fit together with no gaps: they tessellate.'),
         pg(P('sea', 'pirate', FL.grid(2, 3, '💎')), 'The map says the diamond is along the bottom, then up.', Q('What is the grid reference of the diamond?', ['C4', '4C', 'D3'], 'C4', 'Along to C, up to 4.')),
         pg(P('sea', 'pirate', FL.compass('N')), 'Pip faces North. She turns a quarter turn clockwise.', Q('Which way does she face now?', ['East', 'South', 'West'], 'East', 'Clockwise: North, East, South, West.')),

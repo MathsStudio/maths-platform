@@ -55,7 +55,7 @@
   FL.topic({ n: 401, year: 'P4', short: 'Place value', title: 'Place value and number', blurb: 'Explore Professor Owl’s number lab: patterns, numbers to 1000, rounding and numbers below zero.',
     lessons: [
       FL.LS('How can I use number patterns to work out a sequence?', 'P4', 'how to find the rule in bigger patterns, including 3s, 4s, 25s and 100s.', {
-        intro: ['Professor Owl', 'Pattern puzzles', "Hoo! I'm Professor Owl. My lab has number patterns everywhere. Find the rule and you can predict what comes next!", FL.says('owl', '25, 50, 75 … what next?')],
+        intro: ['Professor Owl', 'Pattern puzzles', "Hello! I'm Professor Owl. My lab has number patterns everywhere. Find the rule and you can predict what comes next!", FL.says('owl', '25, 50, 75 … what next?')],
         ex: [['Counting in 25s', 'Up by 25', [["Twenty-five, fifty, seventy-five, one hundred. Each jump is twenty-five.", E('25, 50, 75, 100', 'g')]]],
           ['Counting in 3s', 'Up by 3', [["Three, six, nine, twelve, fifteen. The rule is add three.", E('3, 6, 9, 12, 15', 'g')]]],
           ['Counting back', 'Down by 100', [["Nine hundred, eight hundred, seven hundred. The rule is take away one hundred.", E('900, 800, 700, 600', 'g')]]]],
@@ -85,7 +85,7 @@
         deep: ['Rounding helps to estimate and check answers.', 'For the nearest 100, only the tens digit decides.']
       }),
       LS('How can a thermometer help me understand negative numbers?', 'how numbers continue below zero.', {
-        intro: ['Brrr!', 'Below zero', "On a cold day, the temperature can fall below zero. Numbers below zero are negative numbers, like minus three.", thermo(-3)],
+        intro: ['It is cold!', 'Below zero', "On a cold day, the temperature can fall below zero. Numbers below zero are negative numbers, like minus three.", thermo(-3)],
         ex: [['Read it', 'Minus 4', [["The red line stops four below zero: minus four degrees.", thermo(-4)]]],
           ['Warmer', 'From −2 up 5', [["From minus two, count up five: minus one, zero, one, two, three.", E('−2 + 5 = 3', 'g')]]],
           ['Colder', 'From 3 down 6', [["From three, count down six: two, one, zero, minus one, minus two, minus three.", E('3 − 6 = −3', 'g')]]]],

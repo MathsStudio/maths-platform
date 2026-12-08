@@ -215,7 +215,7 @@
   FL.topic({ n: 204, year: 'P2', short: 'Time', title: 'Time', blurb: 'Spend a busy day with Ollie the owl: o’clock and half past, days and months, and how long things take.',
     lessons: [
       LS('How to tell the time', 'how to read o’clock and half past on a clock.', {
-        intro: ['Ollie the owl', 'The clock', "Hoo! I'm Ollie the owl. A clock has two hands. The short hand shows the hour. The long hand shows the minutes.", FL.says('owl', 'Short hand: hour. Long hand: minutes.')],
+        intro: ['Ollie the owl', 'The clock', "Hello! I'm Ollie the owl. A clock has two hands. The short hand shows the hour. The long hand shows the minutes.", FL.says('owl', 'Short hand: hour. Long hand: minutes.')],
         ex: [['O’clock', 'Long hand on 12', [["When the long hand points to twelve, it is o'clock. The short hand points to three. It is three o'clock.", '<div style="max-width:200px;margin:0 auto">' + V.clock(3, 0) + '</div>']]],
           ['Half past', 'Long hand on 6', [["When the long hand points to six, it is half past. The short hand is just past four. It is half past four.", '<div style="max-width:200px;margin:0 auto">' + V.clock(4, 30) + '</div>']]],
           ['Another one', 'Seven o’clock', [["Long hand on twelve, short hand on seven. Seven o'clock: time for breakfast!", '<div style="max-width:200px;margin:0 auto">' + V.clock(7, 0) + '</div>']]]],
