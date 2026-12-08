@@ -265,6 +265,6 @@
       stop(); H.__gpAutoplay = true; if (H.slideJump) H.slideJump(j);
     }); });
     cur = { stop: stop }; show(0); host.__storyShow = show; host.__storyN = chunks.length;
-    if (H.__gpAutoplay) { H.__gpAutoplay = false; setTimeout(function () { if (root.isConnected && !playing) pb.click(); }, 350); }
+    { H.__gpAutoplay = false; setTimeout(function () { if (root.isConnected && !playing) pb.click(); }, 350); }
   };
 })();
