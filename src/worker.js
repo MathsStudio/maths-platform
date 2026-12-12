@@ -510,8 +510,9 @@ async function passesOf(env, user) {
 }
 /* the Manage subscription page: shows each monthly plan with its live state from Stripe, and lets the customer cancel or keep it */
 async function monthlyPlans(env, user) {
-  const passes = (await passesOf(env, user)).filter(x => x.sub_id), out = [];
+  const passes = await passesOf(env, user), out = [];
   for (const x of passes) {
+    if (!x.sub_id) { out.push({ year: x.year, until: x.until || 0, oneoff: true }); continue; }   /* a 12-month pass paid once: shown, but nothing to cancel */
     const sub = env.STRIPE_SECRET_KEY ? await stripeGet(env, '/v1/subscriptions/' + encodeURIComponent(x.sub_id)) : null, end = periodEnd(sub);
     if (sub && (sub.status === 'canceled' || sub.status === 'incomplete_expired')) continue;
     const cancelling = !!(sub && (sub.cancel_at_period_end || sub.cancel_at));

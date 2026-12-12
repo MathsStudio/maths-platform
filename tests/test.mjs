@@ -268,6 +268,8 @@ ok(row.sub_id === 'sub_test_1' && row.cust_id === 'cus_test_1' && Math.abs(row.u
 r = await call('/account/'); ok(/S2 unlocked · until/.test(r.text) && /Manage subscription/.test(r.text), 'account shows the end date and the manage button');
 ok(/href="\/account\/subscription"/.test(r.text) && !/receipts/i.test(r.text), 'the button is called Manage subscription and links to the in-site page');
 r = await call('/account/portal', { method: 'POST', body: {} }); ok(r.status === 303 && r.loc === '/account/subscription', 'the old billing-portal link goes to the in-site page');
+sqlite.prepare("INSERT INTO purchases (user_id, year, until, created_at) VALUES (?, 'P7', ?, ?)").run(uid, nowS() + 300 * 86400, new Date().toISOString());
+r = await call('/account/subscription'); ok(/P7 · 12-month pass/.test(r.text) && /does not renew/.test(r.text) && !/name="year" value="P7"/.test(r.text), 'subscription page also lists a one-off 12-month pass, with no cancel button');
 r = await call('/account/subscription'); ok(r.status === 200 && /S2 · £2.99 a month/.test(r.text) && /Active\./.test(r.text) && /Cancel subscription/.test(r.text) && /different from a refund/.test(r.text), 'subscription page shows the monthly plan with a cancel option');
 sent.length = 0; r = await call('/account/subscription/cancel', { method: 'POST', body: { year: 'S2' } }); ok(r.status === 303 && subPost === null, 'cancelling without ticking the box changes nothing');
 r = await call('/account/subscription/cancel', { method: 'POST', body: { year: 'S2', sure: '1' } }); ok(r.status === 303 && /done=cancelled/.test(r.loc) && /cancel_at_period_end=true/.test(subPost), 'cancel stops the subscription at the end of the paid month through Stripe');
@@ -279,7 +281,7 @@ r = await call('/account/subscription/cancel', { method: 'POST', headers: { Orig
 { env.STRIPE_WEBHOOK_SECRET = 'whsec_t'; const pl = JSON.stringify({ type: 'customer.subscription.deleted', data: { object: { id: 'sub_test_1' } } }), t = String(nowS());
   const key = await crypto.subtle.importKey('raw', new TextEncoder().encode('whsec_t'), { name: 'HMAC', hash: 'SHA-256' }, false, ['sign']), sig = [...new Uint8Array(await crypto.subtle.sign('HMAC', key, new TextEncoder().encode(t + '.' + pl)))].map(x => x.toString(16).padStart(2, '0')).join('');
   const wr = await worker.fetch(new Request(B + '/api/stripe-webhook', { method: 'POST', headers: { 'Stripe-Signature': 't=' + t + ',v1=' + sig, 'CF-Connecting-IP': '2.2.2.2' }, body: pl }), env);
-  const ru = sqlite.prepare("SELECT until FROM purchases WHERE user_id=? AND year='S2'").get(uid); ok(wr.status === 200 && ru.until <= nowS(), 'when Stripe says the subscription ended, access stops by itself'); sqlite.prepare("UPDATE purchases SET until=? WHERE user_id=? AND year='S2'").run(nowS() + 30 * 86400, uid); }
+  const ru = sqlite.prepare("SELECT until FROM purchases WHERE user_id=? AND year='S2'").get(uid); ok(wr.status === 200 && ru.until <= nowS(), 'when Stripe says the subscription ended, access stops by itself'); sqlite.prepare("UPDATE purchases SET until=? WHERE user_id=? AND year='S2'").run(nowS() + 30 * 86400, uid); sqlite.prepare("DELETE FROM purchases WHERE user_id=? AND year='P7'").run(uid); }
 // refund request button
 { const em = sqlite.prepare('SELECT email FROM users WHERE id=?').get(uid).email;
   r = await call('/account/'); ok(/Request a refund/.test(r.text) && /<option>S2<\/option>/.test(r.text), 'account shows the refund request button for a paid year');
