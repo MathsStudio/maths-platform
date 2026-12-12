@@ -102,3 +102,21 @@ export function purchaseMail(o) {
       '<p style="color:#5b6788;font-size:13px;margin-top:26px;border-top:1px solid #e3e8f4;padding-top:14px">Questions? Reply to this email or write to info@mathsstudio.co.uk. You are getting this email because of a purchase on mathsstudio.co.uk.</p></div>'
   };
 }
+
+/* sent to the customer (never to the owner) when a monthly plan is cancelled or kept from the account page */
+export function cancelMail(o) {
+  const site = o.site, acct = site + '/account/subscription', when = d => new Date(d * 1000).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
+  const kept = o.kept, end = o.until ? when(o.until) : '';
+  const subject = kept ? 'Your MathsStudio ' + o.year + ' subscription will carry on' : 'Your MathsStudio ' + o.year + ' subscription is cancelled';
+  const line = kept ? 'You chose to keep your ' + o.year + ' subscription. It carries on as normal and renews each month.'
+    : 'Your ' + o.year + ' subscription is cancelled. No more payments will be taken.' + (end ? ' You keep full access until ' + end + '.' : '');
+  return {
+    subject,
+    text: 'Hello,\n\n' + line + '\n\n' + (kept ? '' : 'Changed your mind? You can keep it until then: ' + acct + '\n\n') + 'Cancelling is not the same as a refund. If you want to ask for money back, use Request a refund on your account page: ' + site + '/account/\n\nQuestions? Reply to this email or write to info@mathsstudio.co.uk.\n\nMathsStudio',
+    html: '<div style="font-family:Arial,Helvetica,sans-serif;font-size:16px;color:#14213d;line-height:1.55;max-width:540px"><div style="font-weight:700;font-size:20px;margin-bottom:14px">MathsStudio</div>' +
+      '<p style="margin:0 0 14px;font-size:20px;font-weight:700">' + (kept ? 'Your subscription carries on' : 'Your subscription is cancelled') + '</p><p style="margin:0 0 14px">' + esc(line) + '</p>' +
+      (kept ? '' : '<p style="margin:0 0 14px;font-size:15px">Changed your mind? <a href="' + esc(acct) + '" style="color:#2b5fd9">Keep your subscription</a> before ' + esc(end || 'the end date') + '.</p>') +
+      '<p style="margin:0 0 10px;font-size:15px">Cancelling is not the same as a refund. To ask for money back, use <b>Request a refund</b> on <a href="' + esc(site + '/account/') + '" style="color:#2b5fd9">your account page</a>.</p>' +
+      '<p style="color:#5b6788;font-size:13px;margin-top:26px;border-top:1px solid #e3e8f4;padding-top:14px">Questions? Reply to this email or write to info@mathsstudio.co.uk.</p></div>'
+  };
+}

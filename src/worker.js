@@ -1,6 +1,6 @@
 import { page, json, redirect, withHeaders, sameOrigin, validEmail, randomToken, sha256, safeEqual, parseCookies, cookie, hashPassword, checkPassword } from './util.js';
 import * as db from './db.js';
-import { sendMail, sendBatch, adminResetMail, newsletterMail, personalMail, purchaseMail, verifyMail, loginMail, resetMail } from './mail.js';
+import { sendMail, sendBatch, adminResetMail, newsletterMail, personalMail, purchaseMail, cancelMail, verifyMail, loginMail, resetMail } from './mail.js';
 import * as pg from './pages.js';
 import { parseMail, readRaw } from './inbound.js';
 
@@ -508,14 +508,38 @@ async function passesOf(env, user) {
   await syncSubs(env, user.id).catch(() => {});
   return await db.userPasses(env, user.id);
 }
-async function portal(request, env, user) {
-  if (!env.STRIPE_SECRET_KEY || !user) return redirect('/account/');
-  const cust = await db.customerId(env, user.id); if (!cust) return redirect('/account/');
-  const f = new URLSearchParams(); f.set('customer', cust); f.set('return_url', new URL(request.url).origin + '/account/');
-  const r = await fetch('https://api.stripe.com/v1/billing_portal/sessions', { method: 'POST', headers: { Authorization: 'Bearer ' + env.STRIPE_SECRET_KEY, 'Content-Type': 'application/x-www-form-urlencoded' }, body: f });
-  const j = await r.json().catch(() => ({}));
-  if (!r.ok || !j.url) return page(pg.message('Could not open billing', 'We could not open the billing page just now. Please try again in a minute, or email us.'), 502);
-  return redirect(j.url);
+/* the Manage subscription page: shows each monthly plan with its live state from Stripe, and lets the customer cancel or keep it */
+async function monthlyPlans(env, user) {
+  const passes = (await passesOf(env, user)).filter(x => x.sub_id), out = [];
+  for (const x of passes) {
+    const sub = env.STRIPE_SECRET_KEY ? await stripeGet(env, '/v1/subscriptions/' + encodeURIComponent(x.sub_id)) : null, end = periodEnd(sub);
+    if (sub && (sub.status === 'canceled' || sub.status === 'incomplete_expired')) continue;
+    const cancelling = !!(sub && (sub.cancel_at_period_end || sub.cancel_at));
+    out.push({ year: x.year, until: end || (x.until ? x.until - GRACE : 0), next: end || 0, cancelling });
+  }
+  return out;
+}
+async function subscriptionPage(request, env, user) {
+  if (!user) return redirect('/login/');
+  const flash = new URL(request.url).searchParams.get('done') || '';
+  return page(pg.subscription(await monthlyPlans(env, user), flash), 200, { 'Cache-Control': 'private, no-store' });
+}
+/* cancel (stops payments from now on, keeps the month already paid for) or keep a monthly plan. Automatic: nothing for the owner to do. */
+async function changeSubscription(request, env, user, cancel) {
+  if (!user) return redirect('/login/');
+  if (!sameOrigin(request)) return new Response('Bad request', { status: 400 });
+  const b = await readForm(request), year = String(b.year || ''), back = d => redirect('/account/subscription?done=' + d);
+  if (cancel && b.sure !== '1') return back('');
+  const pass = (await passesOf(env, user)).find(x => x.year === year && x.sub_id);
+  if (!pass || !env.STRIPE_SECRET_KEY) return back('error');
+  if (!(await db.rateOk(env, 'subchange:' + user.id, 20, 3600))) return back('error');
+  const f = new URLSearchParams(); f.set('cancel_at_period_end', cancel ? 'true' : 'false');
+  const r = await fetch('https://api.stripe.com/v1/subscriptions/' + encodeURIComponent(pass.sub_id), { method: 'POST', headers: { Authorization: 'Bearer ' + env.STRIPE_SECRET_KEY, 'Content-Type': 'application/x-www-form-urlencoded' }, body: f });
+  const sub = await r.json().catch(() => ({}));
+  if (!r.ok || sub.object !== 'subscription') return back('error');
+  const end = periodEnd(sub);
+  try { const m = cancelMail({ site: env.SITE_URL || new URL(request.url).origin, year, kept: !cancel, until: end }); await sendMail(env, user.email, m.subject, m.text, m.html); } catch (e) { /* the change is done even if the email fails */ }
+  return back(cancel ? 'cancelled' : 'kept');
 }
 async function confirmPay(request, env, user) {
   if (!env.STRIPE_SECRET_KEY) return json({ error: 'Payments are not open yet.' }, 503);
@@ -544,6 +568,9 @@ async function stripeWebhook(request, env) {
   if (ev.type === 'checkout.session.completed' || ev.type === 'checkout.session.async_payment_succeeded') {
     const o = ev.data && ev.data.object || {}, md = o.metadata || {}, uid = Number(md.user_id), year = String(md.year || '');
     if (o.payment_status === 'paid' && uid && PAY_YEARS.includes(year)) await grantFromSession(env, o, uid, year);
+  }
+  if (ev.type === 'customer.subscription.deleted') {   /* the plan is over (period ended after a cancel, or cancelled in Stripe): stop access, no action needed from the owner */
+    const o = ev.data && ev.data.object || {}; if (o.id) await db.endSub(env, o.id);
   }
   return json({ received: true });
 }
@@ -608,7 +635,10 @@ export default {
         return withHeaders(res, { 'Cache-Control': 'private, no-store, no-transform', 'X-Robots-Tag': 'noindex' });
       }
       if (p === '/account' || p === '/account/') return user ? page(pg.account(user, await passesOf(env, user), !!(await db.customerId(env, user.id)))) : redirect('/login/');
-      if (p === '/account/portal' && m === 'POST') return await portal(request, env, user);
+      if (p === '/account/portal') return redirect('/account/subscription');   /* old link, now the in-site page */
+      if (p === '/account/subscription' && m === 'GET') return await subscriptionPage(request, env, user);
+      if (p === '/account/subscription/cancel' && m === 'POST') return await changeSubscription(request, env, user, true);
+      if (p === '/account/subscription/resume' && m === 'POST') return await changeSubscription(request, env, user, false);
       if (p === '/account/marketing' && m === 'POST') {
         if (!user) return redirect('/login/'); const b = await readForm(request), on = b.on === '1';
         if (on) await env.DB.prepare('UPDATE users SET marketing = 1, marketing_at = ?, marketing_text = ?, unsub_at = NULL WHERE id = ?').bind(new Date().toISOString(), db.MARKETING_TEXT, user.id).run();

@@ -247,12 +247,12 @@ r = await adminPost({ action: 'send', subject: 'P5 news', body: 'x', confirm: '1
   q = await worker.fetch(new Request(B + '/admin', { headers: { Authorization: 'Basic ' + btoa('a:pw'), 'CF-Connecting-IP': '9.9.9.9' } }), env); ok(q.status === 200 && /href="\/admin\/logout"/.test(await q.text()), 'after log out the right password still works, and the page has a Log out button'); }
 globalThis.fetch = rf;
 // monthly subscription
-const nowS = () => Math.floor(Date.now() / 1000); let subState = { id: 'sub_test_1', status: 'active', customer: 'cus_test_1', current_period_end: nowS() + 30 * 86400 }; let portalBody = null;
+const nowS = () => Math.floor(Date.now() / 1000); let subState = { object: 'subscription', id: 'sub_test_1', status: 'active', customer: 'cus_test_1', current_period_end: nowS() + 30 * 86400 }; let portalBody = null; let subPost = null;
 globalThis.fetch = async (u, o) => {
   u = String(u);
   if (u.includes('api.stripe.com/v1/checkout/sessions/cs_')) return new Response(JSON.stringify(sess), { status: 200 });
   if (u.includes('api.stripe.com/v1/checkout/sessions')) { stripeBody = String(o.body); return new Response(JSON.stringify({ url: 'https://checkout.stripe.test/s2' }), { status: 200 }); }
-  if (u.includes('api.stripe.com/v1/subscriptions/')) return new Response(JSON.stringify(subState), { status: 200 });
+  if (u.includes('api.stripe.com/v1/subscriptions/')) { if (o && o.method === 'POST') { subPost = String(o.body); subState.cancel_at_period_end = /cancel_at_period_end=true/.test(subPost); } return new Response(JSON.stringify(subState), { status: 200 }); }
   if (u.includes('api.stripe.com/v1/billing_portal/sessions')) { portalBody = String(o.body); return new Response(JSON.stringify({ url: 'https://billing.stripe.test/p1' }), { status: 200 }); }
   return realFetch(u, o);
 };
@@ -266,7 +266,20 @@ let row = sqlite.prepare("SELECT until, sub_id, cust_id FROM purchases WHERE use
 { const mm = sent.filter(m => /Payment received/.test(m.subject) && /S2/.test(m.subject)); ok(mm.length === 1 && /renews each month/.test(mm[0].text) && /year=S2/.test(mm[0].text), 'monthly payment sends a confirmation email that mentions renewal'); }
 ok(row.sub_id === 'sub_test_1' && row.cust_id === 'cus_test_1' && Math.abs(row.until - (subState.current_period_end + 2 * 86400)) < 5, 'monthly access runs to period end plus 2 days grace');
 r = await call('/account/'); ok(/S2 unlocked · until/.test(r.text) && /Manage subscription/.test(r.text), 'account shows the end date and the manage button');
-r = await call('/account/portal', { method: 'POST', body: {} }); ok(r.status === 303 && r.loc === 'https://billing.stripe.test/p1' && /customer=cus_test_1/.test(portalBody), 'manage button opens the Stripe billing portal');
+ok(/href="\/account\/subscription"/.test(r.text) && !/receipts/i.test(r.text), 'the button is called Manage subscription and links to the in-site page');
+r = await call('/account/portal', { method: 'POST', body: {} }); ok(r.status === 303 && r.loc === '/account/subscription', 'the old billing-portal link goes to the in-site page');
+r = await call('/account/subscription'); ok(r.status === 200 && /S2 · £2.99 a month/.test(r.text) && /Active\./.test(r.text) && /Cancel subscription/.test(r.text) && /different from a refund/.test(r.text), 'subscription page shows the monthly plan with a cancel option');
+sent.length = 0; r = await call('/account/subscription/cancel', { method: 'POST', body: { year: 'S2' } }); ok(r.status === 303 && subPost === null, 'cancelling without ticking the box changes nothing');
+r = await call('/account/subscription/cancel', { method: 'POST', body: { year: 'S2', sure: '1' } }); ok(r.status === 303 && /done=cancelled/.test(r.loc) && /cancel_at_period_end=true/.test(subPost), 'cancel stops the subscription at the end of the paid month through Stripe');
+ok(sent.length === 1 && sent[0].to[0] !== 'info@mathsstudio.co.uk' && /cancelled/i.test(sent[0].subject) && /No more payments/.test(sent[0].text), 'cancel emails only the customer, not the owner');
+r = await call('/account/subscription?done=cancelled'); ok(/No more payments will be taken/.test(r.text) && /Keep my subscription/.test(r.text) && !/Cancel subscription<\/button>/.test(r.text), 'after cancelling the page shows the end date and a keep button');
+r = await call('/account/subscription/resume', { method: 'POST', body: { year: 'S2' } }); ok(r.status === 303 && /done=kept/.test(r.loc) && /cancel_at_period_end=false/.test(subPost), 'keep my subscription undoes the cancel');
+r = await call('/account/subscription/cancel', { method: 'POST', body: { year: 'P5', sure: '1' } }); ok(/done=error/.test(r.loc), 'cannot cancel a year that has no subscription');
+r = await call('/account/subscription/cancel', { method: 'POST', headers: { Origin: 'https://evil.test' }, body: { year: 'S2', sure: '1' } }); ok(r.status === 400 || r.status === 403, 'cancel from another website is refused');
+{ env.STRIPE_WEBHOOK_SECRET = 'whsec_t'; const pl = JSON.stringify({ type: 'customer.subscription.deleted', data: { object: { id: 'sub_test_1' } } }), t = String(nowS());
+  const key = await crypto.subtle.importKey('raw', new TextEncoder().encode('whsec_t'), { name: 'HMAC', hash: 'SHA-256' }, false, ['sign']), sig = [...new Uint8Array(await crypto.subtle.sign('HMAC', key, new TextEncoder().encode(t + '.' + pl)))].map(x => x.toString(16).padStart(2, '0')).join('');
+  const wr = await worker.fetch(new Request(B + '/api/stripe-webhook', { method: 'POST', headers: { 'Stripe-Signature': 't=' + t + ',v1=' + sig, 'CF-Connecting-IP': '2.2.2.2' }, body: pl }), env);
+  const ru = sqlite.prepare("SELECT until FROM purchases WHERE user_id=? AND year='S2'").get(uid); ok(wr.status === 200 && ru.until <= nowS(), 'when Stripe says the subscription ended, access stops by itself'); sqlite.prepare("UPDATE purchases SET until=? WHERE user_id=? AND year='S2'").run(nowS() + 30 * 86400, uid); }
 // refund request button
 { const em = sqlite.prepare('SELECT email FROM users WHERE id=?').get(uid).email;
   r = await call('/account/'); ok(/Request a refund/.test(r.text) && /<option>S2<\/option>/.test(r.text), 'account shows the refund request button for a paid year');

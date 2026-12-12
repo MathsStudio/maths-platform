@@ -100,3 +100,6 @@ body.plain{background:var(--tint);min-height:100vh}
 
 .adm .em{margin-top:16px}.emto{border:2px solid var(--field);border-radius:12px;padding:10px 12px;margin:0;min-width:0}.emto legend{font-weight:800;font-size:13px;padding:0 4px}.emfind{margin-bottom:8px}.emlist{max-height:240px;overflow:auto;display:grid;gap:2px}.empick{display:flex!important;align-items:center;gap:10px;font-weight:600!important;padding:6px 4px;border-radius:8px;min-width:0}.empick:hover{background:#f3f6fd}.empick input{width:18px!important;height:18px;min-height:0!important;flex:0 0 auto;margin:0}.empick span{flex:1;min-width:0;overflow-wrap:anywhere}.empick small{color:#5b6788;font-weight:600;white-space:nowrap}
 .admact{display:flex;gap:8px;flex-wrap:wrap}.admact .btn{margin:0}
+
+.acct .sub{border:1px solid var(--line);border-radius:16px;padding:16px 18px;margin:0 0 14px}.acct .sub h2{margin:0 0 6px;font-size:20px}.acct .subst{margin:0 0 12px}.acct .sub .btn{width:100%;min-height:48px;font-size:15px;margin:0}.acct .sub .canc{border-top:0;padding:0}.acct .sub .canc summary{font-size:15px;color:var(--soft)}.acct .sub .canc form{margin-top:12px}.acct .sub .canc .chk{display:flex;gap:8px;align-items:center;margin:0 0 12px;font-weight:700}.acct .subnote{color:var(--soft);font-size:15px;margin:16px 0 4px}.acct .manage a.btn{width:100%}
+.acct .subs .msg{margin:0 0 14px}

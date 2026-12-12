@@ -151,6 +151,11 @@ export async function userPasses(env, userId) {
   const r = await env.DB.prepare('SELECT year, until, sub_id, created_at FROM purchases WHERE user_id = ? AND until > ? ORDER BY year').bind(userId, Math.floor(Date.now() / 1000)).all();
   return r.results || [];
 }
+/* a subscription that Stripe says is over: access stops now (it never goes past a period that was paid for, because Stripe only sends this at the end of the period or after a manual cancel) */
+export async function endSub(env, subId) {
+  const t = Math.floor(Date.now() / 1000);
+  await env.DB.prepare('UPDATE purchases SET until = MIN(until, ?), synced_at = ? WHERE sub_id = ?').bind(t, t, subId).run();
+}
 export async function customerId(env, userId) {
   const r = await env.DB.prepare('SELECT cust_id FROM purchases WHERE user_id = ? AND cust_id IS NOT NULL ORDER BY until DESC LIMIT 1').bind(userId).first();
   return r && r.cust_id;
