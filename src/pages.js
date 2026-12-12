@@ -65,19 +65,19 @@ export function account(u, passes, canManage) {
     '<form method="post" action="/account/delete"><label class="chk"><input type="checkbox" name="sure" value="1" required> I want to delete my account</label><button class="btn danger-btn" type="submit">Delete my account</button></form></details></div>');
 }
 /* plans: [{ year, until, live: true|false, cancelling: true|false, next }] */
-export function subscription(plans, flash) {
+export function subscription(plans, flash, why) {
   const d = x => new Date(x * 1000).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
   const note = { cancelled: ['ok', 'Your subscription is cancelled. No more payments will be taken, and you keep access until the date shown below. We have emailed you to confirm.'], kept: ['ok', 'Your subscription will carry on and renew each month.'], error: ['err', 'We could not change your subscription just now. Nothing has been changed. Please try again in a minute, or email info@mathsstudio.co.uk.'] }[flash];
   const cards = plans.map(x => {
     const y = esc(x.year), hid = '<input type="hidden" name="year" value="' + y + '">';
     if (x.cancelling) return '<section class="sub"><h2>' + y + ' · £2.99 a month</h2><p class="subst">Cancelled. <b>No more payments will be taken.</b> You keep full access until <b>' + esc(d(x.until)) + '</b>.</p>' +
       '<form method="post" action="/account/subscription/resume">' + hid + '<button class="btn alt" type="submit">Keep my subscription</button></form></section>';
-    return '<section class="sub"><h2>' + y + ' · £2.99 a month</h2><p class="subst">Active. ' + (x.next ? 'Your next payment is on <b>' + esc(d(x.next)) + '</b>.' : 'It renews each month.') + '</p>' +
+    return '<section class="sub"><h2>' + y + ' · £2.99 a month</h2><p class="subst">' + (x.unknown ? 'We could not check this plan with our payment provider just now, so the details below may be out of date.' : 'Active. ' + (x.next ? 'Your next payment is on <b>' + esc(d(x.next)) + '</b>.' : 'It renews each month.')) + '</p>' +
       '<details class="canc"><summary>Cancel subscription</summary><p>If you cancel, <b>no more payments are taken from now on</b>. You keep full access until the end of the month you have already paid for' + (x.next ? ' (' + esc(d(x.next)) + ')' : '') + ', and it stops by itself after that. There is nothing else to do.</p>' +
       '<form method="post" action="/account/subscription/cancel">' + hid + '<label class="chk"><input type="checkbox" name="sure" value="1" required> I want to cancel my ' + y + ' subscription</label><button class="btn danger-btn" type="submit">Cancel subscription</button></form></details></section>';
   }).join('');
   return shell('Manage subscription', '<div class="card acct subs"><h1>Manage subscription</h1>' +
-    (note ? '<div class="msg ' + note[0] + '" role="' + (note[0] === 'err' ? 'alert' : 'status') + '">' + note[1] + '</div>' : '') +
+    (note ? '<div class="msg ' + note[0] + '" role="' + (note[0] === 'err' ? 'alert' : 'status') + '">' + note[1] + (note[0] === 'err' && why ? '<br><small>Reason: ' + esc(why) + '</small>' : '') + '</div>' : '') +
     (cards || '<p>You have no monthly subscription. Your access, if you have any, is a 12-month pass that does not renew by itself, so there is nothing to cancel.</p>') +
     '<p class="subnote">Cancelling is different from a refund. Cancelling stops future payments. To ask for your money back, use <b>Request a refund</b> on your account page.</p>' +
     '<p class="manage"><a class="btn alt" href="/account/">Back to your account</a></p></div>');

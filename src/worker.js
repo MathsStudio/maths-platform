@@ -515,28 +515,29 @@ async function monthlyPlans(env, user) {
     const sub = env.STRIPE_SECRET_KEY ? await stripeGet(env, '/v1/subscriptions/' + encodeURIComponent(x.sub_id)) : null, end = periodEnd(sub);
     if (sub && (sub.status === 'canceled' || sub.status === 'incomplete_expired')) continue;
     const cancelling = !!(sub && (sub.cancel_at_period_end || sub.cancel_at));
-    out.push({ year: x.year, until: end || (x.until ? x.until - GRACE : 0), next: end || 0, cancelling });
+    out.push({ year: x.year, until: end || (x.until ? x.until - GRACE : 0), next: end || 0, cancelling, unknown: !sub, status: sub ? sub.status : '' });
   }
   return out;
 }
 async function subscriptionPage(request, env, user) {
   if (!user) return redirect('/login/');
   const flash = new URL(request.url).searchParams.get('done') || '';
-  return page(pg.subscription(await monthlyPlans(env, user), flash), 200, { 'Cache-Control': 'private, no-store' });
+  return page(pg.subscription(await monthlyPlans(env, user), flash, new URL(request.url).searchParams.get('why') || ''), 200, { 'Cache-Control': 'private, no-store' });
 }
 /* cancel (stops payments from now on, keeps the month already paid for) or keep a monthly plan. Automatic: nothing for the owner to do. */
 async function changeSubscription(request, env, user, cancel) {
   if (!user) return redirect('/login/');
   if (!sameOrigin(request)) return new Response('Bad request', { status: 400 });
-  const b = await readForm(request), year = String(b.year || ''), back = d => redirect('/account/subscription?done=' + d);
+  const b = await readForm(request), year = String(b.year || ''), back = (d, why) => redirect('/account/subscription?done=' + d + (why ? '&why=' + encodeURIComponent(String(why).slice(0, 160)) : ''));
   if (cancel && b.sure !== '1') return back('');
   const pass = (await passesOf(env, user)).find(x => x.year === year && x.sub_id);
-  if (!pass || !env.STRIPE_SECRET_KEY) return back('error');
+  if (!pass) return back('error', 'There is no monthly subscription for ' + year + ' on this account.');
+  if (!env.STRIPE_SECRET_KEY) return back('error', 'Payments are not set up on the server.');
   if (!(await db.rateOk(env, 'subchange:' + user.id, 20, 3600))) return back('error');
   const f = new URLSearchParams(); f.set('cancel_at_period_end', cancel ? 'true' : 'false');
   const r = await fetch('https://api.stripe.com/v1/subscriptions/' + encodeURIComponent(pass.sub_id), { method: 'POST', headers: { Authorization: 'Bearer ' + env.STRIPE_SECRET_KEY, 'Content-Type': 'application/x-www-form-urlencoded' }, body: f });
   const sub = await r.json().catch(() => ({}));
-  if (!r.ok || sub.object !== 'subscription') return back('error');
+  if (!r.ok || sub.object !== 'subscription') { console.error('subscription change failed', year, r.status, JSON.stringify(sub && sub.error || sub).slice(0, 300)); return back('error', (sub && sub.error && sub.error.message) || ('Stripe answered with status ' + r.status)); }
   const end = periodEnd(sub);
   try { const m = cancelMail({ site: env.SITE_URL || new URL(request.url).origin, year, kept: !cancel, until: end }); await sendMail(env, user.email, m.subject, m.text, m.html); } catch (e) { /* the change is done even if the email fails */ }
   return back(cancel ? 'cancelled' : 'kept');
